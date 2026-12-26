@@ -6,6 +6,13 @@ export function PrintPlan() {
   const p = usePlan()
   if (p.home || p.mode === 'example' || !p.ids.length) return null
   const { t, number, percent, areaName, result, model, ids, scope, names, objective, current } = p
+  // A fragment alone is treated as an internal PDF bookmark by Chromium.
+  const printLink = (href: string) => {
+    const dest = new URL(href, location.href)
+    if (dest.searchParams.has('blatt')) dest.searchParams.delete('blatt')
+    else dest.searchParams.set('blatt', '1')
+    return dest.href
+  }
   const base = p.localSites.filter((s) => !isNew(s.walk)).length
   const total = p.localSites.length
   return (
@@ -69,7 +76,7 @@ export function PrintPlan() {
             return (
               <tr key={id}>
                 <th scope="row">
-                  <a href={location.href.split('#')[0] + p.siteLink(id)}>
+                  <a href={printLink(p.siteLink(id))}>
                     {i + 1}. {pretty(s)}
                   </a>
                   <small>
@@ -95,6 +102,17 @@ export function PrintPlan() {
           'Rows show what would be lost if a site were removed. Totals also include shared play areas and residential cells, counting each once.',
         )}
       </p>
+      {scope === 'Berlin' && current === 'reach' && (
+        <>
+          <h3>{t('Priorität für die Wegeprüfung', 'Priority for route checks')}</h3>
+          <p>
+            {t(
+              'Zuerst Sewanstraße (5) prüfen. Die Wege vom Erieseering, von der Ontarioseestraße und der Dathepromenade messen im Modell 287, 292 und 295 m. Danach am Spektegrünzug (4) die zwei Wege über 280 m abgehen. An der Friedenstraße (1) und Krautstraße (2) öffentliche Durchgänge klären, an der Waldstraße (3) die freie Gehwegbreite prüfen.',
+              'Start at Sewanstraße (5). Routes from Erieseering, Ontarioseestraße and Dathepromenade measure 287, 292 and 295 m in the model. Next, walk both routes over 280 m at Spektegrünzug (4). Verify public access at Friedenstraße (1) and Krautstraße (2), and clear pavement width at Waldstraße (3).',
+            )}
+          </p>
+        </>
+      )}
       <h3>{t('Vor Ort prüfen', 'On-site checks')}</h3>
       <p>
         {t(
@@ -109,8 +127,10 @@ export function PrintPlan() {
         )}
       </p>
       <div className="printSources">
-        <a href={p.sharedUrl()}>{t('Interaktiven Plan öffnen', 'Open interactive plan')}</a> ·{' '}
-        <a href="./hinweise.txt">{t('Quellen und Lizenzen', 'Sources and licences')}</a>
+        <a href={printLink(p.sharedUrl())}>
+          {t('Interaktiven Plan öffnen', 'Open interactive plan')}
+        </a>{' '}
+        · <a href="./hinweise.txt">{t('Quellen und Lizenzen', 'Sources and licences')}</a>
         <br />
         StadtQuelle Berlin · CC BY 4.0 · Geoportal Berlin · DL-DE-Zero 2.0
         <br />

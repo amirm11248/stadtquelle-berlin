@@ -62,3 +62,11 @@ https://21st.dev/@shadcnstore/components/motion-sliding-tabs
 Adapted for map controls, button semantics, responsive sizing and reduced motion.
 Hairline by Lucas Marques, figure engine. Berlin scene created for StadtQuelle.
 https://github.com/lucasmarkes/hairline
+
+Luftbild und Sichtprüfung / Aerial image and visual checks
+Geoportal Berlin · Digitale farbige Orthophotos 2025 (DOP20RGBI)
+Senatsverwaltung für Stadtentwicklung, Bauen und Wohnen Berlin
+https://daten.berlin.de/datensaetze/digitale-farbige-orthophotos-2025-dop20rgbi-wms-6529de5a
+https://www.govdata.de/dl-de/zero-2-0
+DL-DE-Zero 2.0 · Abruf 26.12.2026 · WMS-Ausschnitt, separate Routenebene.
+Retrieved 26 December 2026. WMS extract with a separate modelled route overlay.

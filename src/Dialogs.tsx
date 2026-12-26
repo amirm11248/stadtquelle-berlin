@@ -295,6 +295,14 @@ function Method() {
           )}
         </p>
         <ul>
+          <li>
+            <a href="https://daten.berlin.de/datensaetze/digitale-farbige-orthophotos-2025-dop20rgbi-wms-6529de5a">
+              {t(
+                'Luftbild 2025 · Sichtprüfung am 26.12.2026',
+                '2025 aerial imagery · visual checks on 26 Dec 2026',
+              )}
+            </a>
+          </li>
           {datasets.map(([name, path, service], i) => (
             <li key={path}>
               <a

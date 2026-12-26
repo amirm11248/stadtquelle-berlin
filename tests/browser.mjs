@@ -250,6 +250,15 @@ try {
   await intro.reload()
   await intro.locator('.welcome').waitFor()
   await checkAccessibility(intro)
+  assert.equal(await intro.locator('.routePhoto img').evaluate((el) => el.naturalWidth), 1150)
+  await button(intro, 'Luftlinie · 246 m').press('Enter')
+  assert.equal(await intro.locator('.walkTrace').count(), 0)
+  await button(intro, 'Modellweg · 528 m').press('Enter')
+  assert.equal(await intro.locator('.walkTrace').count(), 1)
+  for (const name of ['pruefblatt', 'briefing']) {
+    const res = await intro.request.get(url + name + '.pdf')
+    assert.equal((await res.body()).toString('ascii', 0, 4), '%PDF')
+  }
   await intro.getByRole('link', { name: 'Bezirke vergleichen' }).click()
   assert.equal(await intro.evaluate(() => document.activeElement.id), 'studyTitle')
   assert.match(await intro.locator('.shiftNote').innerText(), /25 Flächen/)

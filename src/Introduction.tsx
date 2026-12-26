@@ -1,5 +1,6 @@
 import { ArrowRight, Map, Footprints, ArrowLeftRight } from 'lucide-react'
-import { Berlin } from './Ink'
+import { useState } from 'react'
+import { pixels } from './routePixels'
 import { changes, evaluate, isNew, local } from './model'
 import { usePlan } from './state'
 
@@ -7,6 +8,7 @@ export function Introduction() {
   const p = usePlan()
   const { t, model, names, number } = p
   const { reach } = model.plans.Berlin
+  const airCount = model.sites.filter((s) => s.air <= 300).length
   const covered = model.sites.filter((site) => !isNew(site.walk)).length
   const route =
     model.examples.find((e) => model.sites[e.id].name.includes('Hagenower Ring 54')) ??
@@ -24,35 +26,43 @@ export function Introduction() {
     <main className="welcome" id="planung" tabIndex={-1}>
       <div className="cover">
         <div className="welcomeWidth">
-          <h1>
-            {t(
-              'Wo helfen fünf neue Trinkbrunnen in Berlin am meisten?',
-              'Where would five new drinking fountains help Berlin most?',
-            )}
-          </h1>
-          <p>
-            {t(
-              `Im Sommermodell haben ${covered} von ${number(model.sites.length)} Berliner Spielflächen einen Trinkbrunnen in höchstens 300 Metern Fußweg. Fünf neue Brunnen könnten bis zu ${reach.total} weitere Flächen erreichen. Wo würdest du sie aufstellen?`,
-              `Only ${covered} of the ${number(model.sites.length)} Berlin play areas in our summer model are within a 300-metre walk of a drinking fountain. Five new fountains could bring water that close to ${reach.total} more play areas. Choose your own sites on the map.`,
-            )}
-          </p>
-          <button onClick={() => p.go('map')}>
-            <Map />
-            {t('Karte öffnen', 'Open map')}
-          </button>
-          <a
-            className="districtJump"
-            href="#studyTitle"
-            onClick={(e) => {
-              e.preventDefault()
-              const study = document.getElementById('studyTitle')
-              study?.focus({ preventScroll: true })
-              study?.scrollIntoView({ block: 'start' })
-            }}
-          >
-            {t('Bezirke vergleichen', 'Compare districts')}
-          </a>
-          <Berlin />
+          <div className="routeLead">
+            <div className="routePlace">Hagenower Ring · Berlin-Lichtenberg</div>
+            <h1>
+              {air} m {t('Luftlinie.', 'direct.')}
+              <br />
+              {walk} m {t('zu Fuß.', 'on foot.')}
+            </h1>
+            <p>
+              {t(
+                'Der Brunnen wirkt vom Spielplatz aus nah. Doch zwischen beiden stehen Wohnhäuser. Im Berliner Fußgängernetz ist der Weg mehr als doppelt so lang wie die Luftlinie.',
+                'The drinking fountain looks close to the playground. On Berlin’s pedestrian network, the route is more than twice as long as the straight line.',
+              )}
+            </p>
+            <strong>
+              {t(
+                'Wo helfen fünf neue Brunnen in Berlin am meisten?',
+                'Where would five new fountains help Berlin most?',
+              )}
+            </strong>
+            <button onClick={() => p.go('map')}>
+              <Map />
+              {t('Karte öffnen', 'Open map')}
+            </button>
+            <a
+              className="districtJump"
+              href="#studyTitle"
+              onClick={(e) => {
+                e.preventDefault()
+                const study = document.getElementById('studyTitle')
+                study?.focus({ preventScroll: true })
+                study?.scrollIntoView({ block: 'start' })
+              }}
+            >
+              {t('Bezirke vergleichen', 'Compare districts')}
+            </a>
+          </div>
+          <RoutePhoto air={air} walk={walk} />
         </div>
       </div>
       <div className="welcomeWidth">
@@ -64,21 +74,21 @@ export function Introduction() {
             </h2>
             <p>
               {t(
-                `Am ${site.name.split(' 54')[0]} in ${site.district} scheint der Brunnen nah. Im Wegenetz ist die Strecke zum selben Brunnen mehr als doppelt so lang wie die Luftlinie.`,
-                `At ${site.name.split(' 54')[0]} in ${site.district}, the fountain looks close to the playground. The walking route tells a different story.`,
+                `Von ${number(model.sites.length)} Spielflächen liegen ${airCount} im 300-Meter-Radius eines Brunnens. Misst man den Fußweg, bleiben ${covered}. Fünf neue Brunnen könnten im Sommermodell bis zu ${reach.total} weitere Flächen erreichen.`,
+                `Of ${number(model.sites.length)} play areas, ${airCount} lie within a 300-metre radius of a fountain. Only ${covered} qualify on foot. Five new fountains could serve up to ${reach.total} more in the summer model.`,
               )}
             </p>
             <div className="distances">
               {[
-                [t('Luftlinie', 'Straight line'), air],
-                [t('Fußweg', 'Walking route'), walk],
-              ].map(([label, distance]) => (
+                [t('Luftlinie', 'Straight line'), airCount],
+                [t('Fußweg', 'Walking route'), covered],
+              ].map(([label, n]) => (
                 <div key={label}>
                   {label}
                   <span>
-                    <i style={{ width: (Number(distance) / walk) * 100 + '%' }} />
+                    <i style={{ width: (100 * Number(n)) / airCount + '%' }} />
                   </span>
-                  <b>{distance} m</b>
+                  <b>{n}</b>
                 </div>
               ))}
             </div>
@@ -139,6 +149,7 @@ export function Introduction() {
             </button>
           </section>
         </div>
+        <Review />
         <Districts />
         <div className="sourceNote">
           <p>
@@ -264,6 +275,146 @@ function Districts() {
           })}
         </tbody>
       </table>
+    </section>
+  )
+}
+
+function RoutePhoto({ air, walk }: { air: number; walk: number }) {
+  const { t } = usePlan()
+  const [direct, set] = useState(false)
+  const path = pixels.map((pair) => pair.join(',')).join(' ')
+  return (
+    <figure className="routePhoto">
+      <img
+        src="./hagenower.jpg"
+        width="1150"
+        height="925"
+        alt={t(
+          'Luftbild am Hagenower Ring. Wohnhäuser liegen zwischen Spielfläche und Brunnen.',
+          'Hagenower Ring aerial view. Residential buildings stand between the playground and fountain.',
+        )}
+      />
+      <svg viewBox="0 0 460 370" aria-hidden="true">
+        <g fill="none" strokeLinecap="round" strokeLinejoin="round">
+          <line
+            x1={pixels[0][0]}
+            y1={pixels[0][1]}
+            x2={pixels.at(-1)![0]}
+            y2={pixels.at(-1)![1]}
+            stroke="white"
+            strokeWidth={direct ? 5 : 3}
+            strokeDasharray="7 7"
+          />
+          {!direct && (
+            <>
+              <polyline points={path} stroke="#09253f" strokeWidth="9" />
+              <polyline
+                className="walkTrace"
+                points={path}
+                pathLength="1"
+                stroke="#62ffde"
+                strokeWidth="5"
+              />
+            </>
+          )}
+        </g>
+        {[
+          [pixels[0], t('Spielplatz', 'Playground')],
+          [pixels.at(-1)!, t('Brunnen', 'Fountain')],
+        ].map(([pair, label], i) => {
+          const [x, y] = pair as number[]
+          return (
+            <g key={i} transform={`translate(${x} ${y})`}>
+              <circle r="8" fill="#1548f5" stroke="white" strokeWidth="3" />
+              <rect
+                x={i ? -103 : -55}
+                y={i ? -15 : -46}
+                width={i ? 90 : 110}
+                height="30"
+                fill="white"
+                rx="8"
+              />
+              <text
+                x={i ? -58 : 0}
+                y={i ? 5 : -26}
+                fontSize="15"
+                fontWeight="650"
+                fill="#112444"
+                textAnchor="middle"
+              >
+                {label}
+              </text>
+            </g>
+          )
+        })}
+      </svg>
+      <div role="group" aria-label={t('Strecke im Luftbild', 'Route on aerial image')}>
+        <button aria-pressed={direct} onClick={() => set(true)}>
+          {t('Luftlinie', 'Direct')} · {air} m
+        </button>
+        <button aria-pressed={!direct} onClick={() => set(false)}>
+          {t('Modellweg', 'Model route')} · {walk} m
+        </button>
+      </div>
+    </figure>
+  )
+}
+
+function Review() {
+  const { model, t, number } = usePlan()
+  const { reach, homes } = model.plans.Berlin
+  return (
+    <section className="fieldReview">
+      <div>
+        <h2>{t('Wo sollte Berlin zuerst nachsehen?', 'Where should Berlin check first?')}</h2>
+        <p>
+          {t(
+            'Wir würden mit der Sewanstraße beginnen. Drei der fünf zusätzlich erreichten Flächen liegen nur rund 5 bis 13 Meter unter der Weggrenze. Schon ein versetzter Eingang könnte das Ergebnis ändern.',
+            'Start with Sewanstraße. Three of its five additional play areas are only about 5 to 13 metres inside the walking limit. A different entrance could change the result.',
+          )}
+        </p>
+        <a href={t('./pruefblatt.pdf', './briefing.pdf')} download>
+          {t(
+            'Fünf Standorte mit Prüfauftrag herunterladen (PDF)',
+            'Download the five-site field brief (PDF)',
+          )}
+        </a>
+      </div>
+      <div>
+        <h2>{t('Was ändert sich beim Ziel Wohnen?', 'What if residents come first?')}</h2>
+        <p>
+          {t(
+            `Der Plan für ${reach.total} Spielflächen erreicht Wohnzellen mit ${number(reach.residents)} Menschen. Acht gleichwertige Varianten für Reichweite und Hitze unterscheiden sich bei der Wohnbevölkerung um bis zu 922 Menschen. Das Wohnziel erreicht ${number(homes.residents)} Menschen und ${homes.total} Flächen.`,
+            `The ${reach.total}-area plan serves cells with ${number(reach.residents)} residents. Eight plans tied on reach and heat differ by up to 922 residents. Prioritising residents reaches ${number(homes.residents)} people and ${homes.total} play areas.`,
+          )}
+        </p>
+        <a href="#ansicht=compare&von=reach&zu=homes" target="_blank" rel="noopener">
+          {t('Reichweite und Wohnen vergleichen', 'Compare reach and residents')}
+        </a>
+      </div>
+      <details>
+        <summary>
+          {t(
+            'Was zeigt der Luftbildvergleich von 2025?',
+            'What can the 2025 aerial imagery tell us?',
+          )}
+        </summary>
+        <p>
+          {t(
+            'Am Hagenower Ring und am Upstallweg kreuzt die Luftlinie Gebäude. Am Hagenower Ring sind nördlich der Häuser auch Wege sichtbar. Ob sie eine zugängliche Abkürzung bieten, bleibt offen. Die 528 Meter gelten für das verwendete Netz.',
+            'The direct lines at Hagenower Ring and Upstallweg cross buildings. Paths north of the houses at Hagenower Ring might offer a shortcut. Their accessibility remains unknown. The 528 metres refer to the modelled network.',
+          )}
+        </p>
+        <p>
+          {t(
+            'Für alle fünf Vorschläge wurden je 120 × 120 Meter im Luftbild betrachtet. An der Waldstraße und am Spektegrünzug sind Wegachsen sichtbar. An der Friedenstraße, Krautstraße und Sewanstraße erschweren Schatten oder Baumkronen die Beurteilung. Die Bildprüfung bestätigt weder Durchgänge noch Betrieb oder Baurecht.',
+            'We inspected a 120 × 120 metre aerial view around each of the five proposed sites. Paths are visible at Waldstraße and Spektegrünzug. Shadows or trees obscure parts of Friedenstraße, Krautstraße and Sewanstraße. Imagery cannot confirm public access, fountain operation or permission to build.',
+          )}
+        </p>
+        <a href="https://daten.berlin.de/datensaetze/digitale-farbige-orthophotos-2025-dop20rgbi-wms-6529de5a">
+          Geoportal Berlin · DOP20RGBI 2025 · DL-DE-Zero 2.0
+        </a>
+      </details>
     </section>
   )
 }

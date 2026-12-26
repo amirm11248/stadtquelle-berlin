@@ -85,3 +85,22 @@ npm run build
 ChatGPT und OpenAI Codex unterstützten Recherche, Konzept, Modellierung, Datenaufbereitung, Implementierung, Gestaltung, Texte und Tests. Die Berechnung läuft ohne KI.
 
 Alle Datenquellen stehen in [licenses/sources.txt](licenses/sources.txt), einschließlich der Aufbereitung. Eigener Code unter MIT, eigene Texte und Gestaltung unter CC BY 4.0. Fremdmaterial behält die jeweiligen Lizenzen. Die vollständigen Hinweise stehen in `public/hinweise.txt`.
+
+## Reichweite in einer anderen Stadt berechnen
+
+Das kleine Werkzeug `model/coverage.py` arbeitet unabhängig von Berlin. Mit NumPy und SciPy aus `model/requirements.txt` reicht eine CSV mit vorab berechneten Fußwegen. Ein Beispiel für ein Budget von zwei Standorten lässt sich im Projektverzeichnis ausführen.
+
+```sh
+python model/coverage.py model/example.csv --budget 2 --radius 300
+python model/test_coverage.py
+```
+
+Jede Zeile enthält einen möglichen Standort (`site`), eine Nachfragefläche (`area`), den Weg zwischen beiden (`walk_m`) und den kürzesten Weg der Fläche zu einem Bestandsbrunnen (`existing_m`). Die IDs sind frei wählbar. Strecken in Metern mit Dezimalpunkt angeben. Ein leeres Bestandsfeld bedeutet, dass es keinen Bestandsbrunnen innerhalb des untersuchten Radius gibt. Unbekannte oder ungeprüfte Bestandswege vorher klären. Alle erreichbaren Paare bis zur größten untersuchten Weggrenze müssen enthalten sein.
+
+Das Ergebnis im Beispiel umfasst Park, Playground und School. Plaza hat bereits Zugang. Die Optimierung zählt jede zusätzliche Fläche einmal und wählt bei Gleichstand die kleinere Zahl an Standorten. Das Werkzeug rechnet allein die Reichweite nach. Die Berliner Wärme- und Wohnziele und die weiteren Kriterien für Gleichstände stehen in `model/solve.py`. Der Test vergleicht die Maxima der 13 Gebiete für fünf Weggrenzen.
+
+## Luftbildprüfung und Prüfblatt
+
+Die Übersicht zeigt das Orthophoto DOP20RGBI 2025 mit einer separat gezeichneten Route im selben Koordinatensystem. `python model/orthophoto.py` lädt sieben Prüfausschnitte in den Cache und erzeugt das Titelbild und die Routenkoordinaten neu. Die Bildprüfung vom 26.12.2026 umfasste zwei Beispiele für Umwege und die fünf Reichweitenstandorte. Sie verändert die Berechnung nicht. Gebäude entlang der Luftlinie sind erkennbar, alternative Zugänge und Sperren bleiben vor Ort zu prüfen. Am Hagenower Ring verdienen insbesondere die nördlichen Wege eine Kontrolle.
+
+Die [deutsche](https://amirm11248.github.io/stadtquelle-berlin/pruefblatt.pdf) und [englische](https://amirm11248.github.io/stadtquelle-berlin/briefing.pdf) Druckfassung enthalten die fünf Standorte sowie eine nach Unsicherheit geordnete Ortsprüfung. Nach Änderungen mit `npm run build`, `node scripts/briefings.mjs` und `npm run release` neu erzeugen. Das Skript rendert lokal mit der öffentlichen Basisadresse für anklickbare Links. Für ein anderes Projekt die Adresse in `scripts/briefings.mjs` anpassen.
