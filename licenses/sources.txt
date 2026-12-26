@@ -1,0 +1,64 @@
+StadtQuelle Berlin · Hinweise zu Nutzung und Nachnutzung / Sources and licences
+
+English
+
+KiezFix Berlin contributors, 2026. Our code is available under the MIT licence.
+Our original text, illustrations and design are licensed under CC BY 4.0.
+Please credit StadtQuelle Berlin and link to the application.
+https://creativecommons.org/licenses/by/4.0/
+The terms of the individual data sources and libraries apply to those materials.
+
+The Geoportal Berlin datasets listed below were retrieved on 18 December 2026
+and are available under DL-DE-Zero 2.0. We filtered and combined the features,
+mapped them to the walking network and used them for the model, map and site checklist.
+
+Zensus 2022 © Statistische Ämter des Bundes und der Länder, 2024, DL-DE/BY-2.0.
+The grid counts refer to 15 May 2022. We selected cells by their centre in Berlin,
+transformed coordinates, linked cells to the walking network, then filtered and
+aggregated the results by walking distance.
+
+Geist by Vercel is licensed under the SIL Open Font License 1.1. The button is based
+on shadcn/ui. The number animation is based on the Magic UI Number Ticker.
+Source links and licence notices, including indirect dependencies, follow below.
+
+Deutsch
+
+KiezFix Berlin contributors, 2026. Eigener Programmcode steht unter der MIT-Lizenz.
+Eigene redaktionelle Texte, Grafiken und Gestaltung stehen unter CC BY 4.0.
+Namensnennung „StadtQuelle Berlin“ mit Verweis auf die Anwendung.
+https://creativecommons.org/licenses/by/4.0/deed.de
+Für Daten und Bibliotheken gelten die jeweiligen Bedingungen.
+
+Geoportal Berlin · Datensätze über daten.berlin.de · DL-DE-Zero 2.0
+https://www.govdata.de/dl-de/zero-2-0
+Abgerufen am 18.12.2026. Ausgewählt, räumlich verschnitten, auf das Wegenetz
+projiziert und als Modell, Vektorkarte und Prüfliste neu aufbereitet.
+https://daten.berlin.de/datensaetze/trinkwasserbrunnen-wfs-47dba2c3
+https://daten.berlin.de/datensaetze/grunanlagenbestand-berlin-einschliesslich-der-offentlichen-spielplatze-wfs-737fd0a4
+https://daten.berlin.de/datensaetze/fussgangernetz-wfs-f1995e5e
+https://daten.berlin.de/datensaetze/klimaanalysekarten-2022-umweltatlas-wfs-255aead2
+https://daten.berlin.de/datensaetze/alkis-berlin-bezirke-wfs-ced31d7d
+https://daten.berlin.de/datensaetze/ubergeordnetes-strassennetz-bestand-wfs-bd47aaa2
+https://daten.berlin.de/datensaetze/stadtstruktur-2020-umweltatlas-wfs-cca244ae
+
+Zensus 2022 · Bevölkerungszahlen in Gitterzellen, 15.05.2022
+© Statistische Ämter des Bundes und der Länder, 2024
+Datenlizenz Deutschland – Namensnennung – Version 2.0 (dl-de/by-2-0)
+https://www.govdata.de/dl-de/by-2-0
+https://www.destatis.de/static/DE/zensus/gitterdaten/Zensus2022_Bevoelkerungszahl.zip
+Geändert für StadtQuelle. Ausschnitt Berlin nach Zellmitte, Transformation,
+Zuordnung zum Wegenetz, Filter und Aggregation nach Modellreichweite.
+
+Komponenten und Schriften
+Geist von Vercel, SIL Open Font License 1.1. Button auf Basis von shadcn/ui.
+Zahlenanimation auf Basis des Number Ticker von Magic UI.
+
+Die folgenden Hinweise enthalten auch Lizenzen mittelbarer Abhängigkeiten.
+
+
+Interface components
+Sliding Tabs, ShadcnStore, adapted from Transitions.dev via 21st.dev
+https://21st.dev/@shadcnstore/components/motion-sliding-tabs
+Adapted for map controls, button semantics, responsive sizing and reduced motion.
+Hairline by Lucas Marques, figure engine. Berlin scene created for StadtQuelle.
+https://github.com/lucasmarkes/hairline

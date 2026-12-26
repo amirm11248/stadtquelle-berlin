@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.cache/
+.venv/
+.DS_Store
+__pycache__/
+*.zip
+Final Plan/
+.taste-skill/
+.ruff_cache/

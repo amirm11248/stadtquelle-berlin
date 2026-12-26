@@ -1,0 +1,96 @@
+.printPlan {
+  display: none;
+}
+@media print {
+  @page {
+    size: A4;
+    margin: 15mm;
+  }
+  body:has(.printPlan),
+  html:has(.printPlan),
+  body:has(.printPlan) #root,
+  body:has(.printPlan) #root > div {
+    height: auto !important;
+    overflow: visible !important;
+    background: white !important;
+    color: black !important;
+  }
+  body:has(.printPlan) > :not(#root),
+  #root:has(.printPlan) :is(header, main, .skip) {
+    display: none !important;
+  }
+  .printPlan {
+    display: block;
+    width: 100%;
+    font:
+      10.5pt/1.36 'Geist Variable',
+      sans-serif;
+    color: #14233b;
+  }
+  .printBrand {
+    display: flex;
+    justify-content: space-between;
+    color: #123ebf;
+    font-weight: 650;
+    border-bottom: 2pt solid;
+    padding-bottom: 3mm;
+  }
+  .printPlan h2 {
+    font-size: 21pt;
+    line-height: 1.15;
+    margin: 6mm 0 2mm;
+    letter-spacing: -0.03em;
+  }
+  .printPlan h3 {
+    font-size: 13pt;
+    margin: 5mm 0 2mm;
+    font-weight: 650;
+  }
+  .printPlan p {
+    font: inherit;
+    margin: 2mm 0;
+    color: inherit;
+  }
+  .printStats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin: 4mm 0;
+    border-block: 1px solid #9aacc2;
+    padding: 3mm 0;
+  }
+  .printStats b {
+    display: block;
+    font-size: 19pt;
+    color: #123ebf;
+  }
+  .printPlan table {
+    width: 100%;
+    font-size: 9.5pt;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+  }
+  .printPlan :is(th, td) {
+    text-align: right;
+    padding: 2mm 1mm;
+    border-bottom: 1px solid #b7c7da;
+  }
+  .printPlan th:first-child {
+    text-align: left;
+    width: 39%;
+  }
+  .printPlan small {
+    display: block;
+    font-size: 8pt;
+    font-weight: 400;
+  }
+  .printPlan a {
+    text-decoration: underline;
+    color: #123ebf;
+  }
+  .printSources {
+    font-size: 8pt;
+    margin-top: 5mm;
+    border-top: 1pt solid #8698aa;
+    padding-top: 3mm;
+  }
+}

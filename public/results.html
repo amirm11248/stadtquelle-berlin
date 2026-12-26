@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en" data-results="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>StadtQuelle Berlin · All results</title>
+<link rel="icon" href="./drop.svg">
+<script src="./preferences.js"></script>
+<style>
+:root{color-scheme:light;--surface:#ffffff;--ink:#121a2b;--text:#465164;--line:#d6dbe4;--blue:#1746e5;--stripe:#f1f3f7}
+:root.dark{color-scheme:dark;--surface:#171f30;--ink:#eef3fb;--text:#c0ccdf;--line:#34455b;--blue:#92b9ff;--stripe:#222e42}
+body{font:1rem/1.55 system-ui,sans-serif;max-width:54rem;padding:0 5vw 3rem;margin:auto;color:var(--ink);background:var(--surface)}
+header,footer{padding:1.2rem 0;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:.45rem;flex-wrap:wrap}
+header b{font-size:1.35rem;letter-spacing:-.05em}
+header a{margin-left:auto}
+.controls{display:flex;align-items:center;flex-wrap:wrap;gap:.45rem;margin-left:auto}
+select,button{background:var(--stripe);color:var(--ink);font:500 .9rem system-ui;min-height:2.5rem;padding:0 .6rem;border:1px solid var(--line);border-radius:.5rem;cursor:pointer}
+button[aria-pressed=true]{color:white;background:#1746e5;border-color:#1746e5}
+select{max-width:100%}
+footer{border-top:1px solid var(--line);border-bottom:0;display:block;font-size:.88rem;margin-top:3rem}
+a{color:var(--blue);text-underline-offset:.2em}
+h1,h2{letter-spacing:-.04em;line-height:1.1}h1{font-size:clamp(2rem,6vw,3rem)}
+h1,h2{font-family:inherit;letter-spacing:-.045em}h2{margin:2.5rem 0 .4rem}p{color:var(--text);max-width:75ch}section{break-inside:avoid}
+nav{display:flex;flex-wrap:wrap;gap:.45rem 1rem;margin:1.6rem 0}
+table{width:100%;font-variant-numeric:tabular-nums;border-collapse:collapse;line-height:1.35}
+td,th{padding:.75rem .45rem;text-align:right;border-bottom:1px solid var(--line)}
+thead{background:var(--stripe);color:var(--text)}th:first-child{text-align:left}
+tbody td:first-of-type{font-weight:bold;color:var(--blue)}
+@media(max-width:700px){.controls{width:100%;margin-left:0;justify-content:flex-start}select{font-size:.84rem}button,select{padding:0 .45rem}label{font-size:.875rem}}
+@media(max-width:540px){table{font-size:clamp(.72rem,3.3vw,.91rem)}td,th{padding:.7rem .16rem}body{padding:0 3vw}}
+@media print{header a,nav,footer a,.controls{display:none}body{padding:0}:root.dark{color-scheme:light!important;--surface:white;--ink:black;--text:black;--blue:black;--line:#aaa;--stripe:#eee}}
+</style>
+<noscript><style>
+.controls{display:none}
+@media screen and (prefers-color-scheme:dark){:root{color-scheme:dark;--surface:#171f30;--ink:#eef3fb;--text:#c0ccdf;--line:#34455b;--blue:#92b9ff;--stripe:#222e42}}
+</style></noscript></head>
+<body id="oben"><div id="report"><header>
+<img src="./drop.svg" alt="" width="27" height="32"><b>StadtQuelle</b> Berlin
+<a href="./">Back to map</a>
+<div class="controls">
+<button lang="de" aria-label="DE – Deutsch" data-language="de">DE</button>
+<button lang="en" aria-label="EN – English" data-language="en">EN</button>
+<button data-language="auto" aria-label="Auto – Use device language" title="Use device language">Auto</button>
+<label>Theme
+<select aria-label="Appearance">
+<option value="auto">Use device setting</option>
+<option value="light">Light</option>
+<option value="dark">Dark</option>
+</select></label></div>
+<noscript><a href="./ergebnisse.html" lang="de">Deutsch</a></noscript>
+</header><main><h1>Five fountains for Berlin</h1>
+<p>How many more play areas and residents would be within a 300 m walk of a drinking fountain?
+Each row shows the impact of five proposed fountains. Each district gets its own five sites,
+so adding the districts together would count many more than five fountains.</p>
+<p>Hot areas have a modelled heat exposure of at least 35 °C PET at 2 pm. PET is a measure of how hot it feels.
+Some areas have no clear reading. The last column estimates how many more residents would be served,
+using census grid cells. Routes and sites still need to be checked in person.</p><nav aria-label="Areas"><a href="#gebiet-0">Berlin</a>
+<a href="#gebiet-1">Charlottenburg-Wilmersdorf</a>
+<a href="#gebiet-2">Friedrichshain-Kreuzberg</a>
+<a href="#gebiet-3">Lichtenberg</a>
+<a href="#gebiet-4">Marzahn-Hellersdorf</a>
+<a href="#gebiet-5">Mitte</a>
+<a href="#gebiet-6">Neukölln</a>
+<a href="#gebiet-7">Pankow</a>
+<a href="#gebiet-8">Reinickendorf</a>
+<a href="#gebiet-9">Spandau</a>
+<a href="#gebiet-10">Steglitz-Zehlendorf</a>
+<a href="#gebiet-11">Tempelhof-Schöneberg</a>
+<a href="#gebiet-12">Treptow-Köpenick</a>
+</nav>
+<section><h2 id="gebiet-0">Berlin</h2>
+<p>201 of 1,648 play areas are already within reach.</p>
+<table aria-labelledby="gebiet-0"><thead><tr>
+<th scope="col">Goal</th>
+<th scope="col">New<br>areas</th>
+<th scope="col">Hot<br>areas</th>
+<th scope="col">PET<br>missing</th>
+<th scope="col">Residents<br>(est.)</th></tr></thead><tbody><tr><th scope="row">Reach</th><td>26</td><td>6</td><td>3</td><td>7,900</td></tr>
+<tr><th scope="row">Balance</th><td>21</td><td>11</td><td>0</td><td>4,900</td></tr>
+<tr><th scope="row">Heat</th><td>15</td><td>15</td><td>0</td><td>5,400</td></tr>
+<tr><th scope="row">Residents</th><td>8</td><td>4</td><td>0</td><td>22,500</td></tr>
+</tbody></table></section>
+<section><h2 id="gebiet-1">Charlottenburg-Wilmersdorf</h2>
+<p>14 of 112 play areas are already within reach.</p>
+<table aria-labelledby="gebiet-1"><thead><tr>
+<th scope="col">Goal</th>
+<th scope="col">New<br>areas</th>
+<th scope="col">Hot<br>areas</th>
+<th scope="col">PET<br>missing</th>
+<th scope="col">Residents<br>(est.)</th></tr></thead><tbody><tr><th scope="row">Reach</th><td>13</td><td>4</td><td>2</td><td>8,900</td></tr>
+<tr><th scope="row">Balance</th><td>12</td><td>5</td><td>1</td><td>11,200</td></tr>
+<tr><th scope="row">Heat</th><td>8</td><td>7</td><td>0</td><td>11,500</td></tr>
+<tr><th scope="row">Residents</th><td>8</td><td>4</td><td>1</td><td>14,400</td></tr>
+</tbody></table></section>
+<section><h2 id="gebiet-2">Friedrichshain-Kreuzberg</h2>
+<p>36 of 155 play areas are already within reach.</p>
+<table aria-labelledby="gebiet-2"><thead><tr>
+<th scope="col">Goal</th>
+<th scope="col">New<br>areas</th>
+<th scope="col">Hot<br>areas</th>
+<th scope="col">PET<br>missing</th>
+<th scope="col">Residents<br>(est.)</th></tr></thead><tbody><tr><th scope="row">Reach</th><td>21</td><td>7</td><td>0</td><td>12,500</td></tr>
+<tr><th scope="row">Balance</th><td>17</td><td>9</td><td>0</td><td>10,700</td></tr>
+<tr><th scope="row">Heat</th><td>13</td><td>10</td><td>0</td><td>10,600</td></tr>
+<tr><th scope="row">Residents</th><td>9</td><td>4</td><td>0</td><td>20,800</td></tr>
+</tbody></table></section>
+<section><h2 id="gebiet-3">Lichtenberg</h2>
+<p>30 of 151 play areas are already within reach.</p>
+<table aria-labelledby="gebiet-3"><thead><tr>
+<th scope="col">Goal</th>
+<th scope="col">New<br>areas</th>
+<th scope="col">Hot<br>areas</th>
+<th scope="col">PET<br>missing</th>
+<th scope="col">Residents<br>(est.)</th></tr></thead><tbody><tr><th scope="row">Reach</th><td>18</td><td>2</td><td>0</td><td>3,900</td></tr>
+<tr><th scope="row">Balance</th><td>15</td><td>7</td><td>0</td><td>6,700</td></tr>
+<tr><th scope="row">Heat</th><td>10</td><td>10</td><td>0</td><td>5,000</td></tr>
+<tr><th scope="row">Residents</th><td>5</td><td>0</td><td>0</td><td>11,900</td></tr>
+</tbody></table></section>
+<section><h2 id="gebiet-4">Marzahn-Hellersdorf</h2>
+<p>1 of 140 play areas are already within reach.</p>
+<table aria-labelledby="gebiet-4"><thead><tr>
+<th scope="col">Goal</th>
+<th scope="col">New<br>areas</th>
+<th scope="col">Hot<br>areas</th>
+<th scope="col">PET<br>missing</th>
+<th scope="col">Residents<br>(est.)</th></tr></thead><tbody><tr><th scope="row">Reach</th><td>18</td><td>7</td><td>0</td><td>8,000</td></tr>
+<tr><th scope="row">Balance</th><td>16</td><td>9</td><td>0</td><td>7,500</td></tr>
+<tr><th scope="row">Heat</th><td>14</td><td>10</td><td>0</td><td>5,600</td></tr>
+<tr><th scope="row">Residents</th><td>15</td><td>6</td><td>0</td><td>11,300</td></tr>
+</tbody></table></section>
+<section><h2 id="gebiet-5">Mitte</h2>
+<p>37 of 208 play areas are already within reach.</p>
+<table aria-labelledby="gebiet-5"><thead><tr>
+<th scope="col">Goal</th>
+<th scope="col">New<br>areas</th>
+<th scope="col">Hot<br>areas</th>
+<th scope="col">PET<br>missing</th>
+<th scope="col">Residents<br>(est.)</th></tr></thead><tbody><tr><th scope="row">Reach</th><td>19</td><td>9</td><td>5</td><td>12,200</td></tr>
+<tr><th scope="row">Balance</th><td>18</td><td>11</td><td>4</td><td>12,000</td></tr>
+<tr><th scope="row">Heat</th><td>18</td><td>11</td><td>4</td><td>12,000</td></tr>
+<tr><th scope="row">Residents</th><td>12</td><td>2</td><td>5</td><td>16,600</td></tr>
+</tbody></table></section>
+<section><h2 id="gebiet-6">Neukölln</h2>
+<p>15 of 113 play areas are already within reach.</p>
+<table aria-labelledby="gebiet-6"><thead><tr>
+<th scope="col">Goal</th>
+<th scope="col">New<br>areas</th>
+<th scope="col">Hot<br>areas</th>
+<th scope="col">PET<br>missing</th>
+<th scope="col">Residents<br>(est.)</th></tr></thead><tbody><tr><th scope="row">Reach</th><td>14</td><td>4</td><td>0</td><td>4,700</td></tr>
+<tr><th scope="row">Balance</th><td>12</td><td>8</td><td>0</td><td>4,900</td></tr>
+<tr><th scope="row">Heat</th><td>10</td><td>10</td><td>0</td><td>7,500</td></tr>
+<tr><th scope="row">Residents</th><td>7</td><td>6</td><td>0</td><td>19,800</td></tr>
+</tbody></table></section>
+<section><h2 id="gebiet-7">Pankow</h2>
+<p>22 of 192 play areas are already within reach.</p>
+<table aria-labelledby="gebiet-7"><thead><tr>
+<th scope="col">Goal</th>
+<th scope="col">New<br>areas</th>
+<th scope="col">Hot<br>areas</th>
+<th scope="col">PET<br>missing</th>
+<th scope="col">Residents<br>(est.)</th></tr></thead><tbody><tr><th scope="row">Reach</th><td>16</td><td>10</td><td>0</td><td>6,500</td></tr>
+<tr><th scope="row">Balance</th><td>13</td><td>12</td><td>0</td><td>4,300</td></tr>
+<tr><th scope="row">Heat</th><td>13</td><td>12</td><td>0</td><td>4,300</td></tr>
+<tr><th scope="row">Residents</th><td>12</td><td>6</td><td>0</td><td>16,300</td></tr>
+</tbody></table></section>
+<section><h2 id="gebiet-8">Reinickendorf</h2>
+<p>6 of 77 play areas are already within reach.</p>
+<table aria-labelledby="gebiet-8"><thead><tr>
+<th scope="col">Goal</th>
+<th scope="col">New<br>areas</th>
+<th scope="col">Hot<br>areas</th>
+<th scope="col">PET<br>missing</th>
+<th scope="col">Residents<br>(est.)</th></tr></thead><tbody><tr><th scope="row">Reach</th><td>11</td><td>8</td><td>0</td><td>6,200</td></tr>
+<tr><th scope="row">Balance</th><td>10</td><td>9</td><td>0</td><td>6,400</td></tr>
+<tr><th scope="row">Heat</th><td>10</td><td>9</td><td>0</td><td>6,400</td></tr>
+<tr><th scope="row">Residents</th><td>8</td><td>4</td><td>1</td><td>9,600</td></tr>
+</tbody></table></section>
+<section><h2 id="gebiet-9">Spandau</h2>
+<p>14 of 99 play areas are already within reach.</p>
+<table aria-labelledby="gebiet-9"><thead><tr>
+<th scope="col">Goal</th>
+<th scope="col">New<br>areas</th>
+<th scope="col">Hot<br>areas</th>
+<th scope="col">PET<br>missing</th>
+<th scope="col">Residents<br>(est.)</th></tr></thead><tbody><tr><th scope="row">Reach</th><td>15</td><td>6</td><td>3</td><td>2,900</td></tr>
+<tr><th scope="row">Balance</th><td>12</td><td>8</td><td>0</td><td>3,400</td></tr>
+<tr><th scope="row">Heat</th><td>12</td><td>8</td><td>0</td><td>3,400</td></tr>
+<tr><th scope="row">Residents</th><td>6</td><td>1</td><td>3</td><td>7,500</td></tr>
+</tbody></table></section>
+<section><h2 id="gebiet-10">Steglitz-Zehlendorf</h2>
+<p>6 of 122 play areas are already within reach.</p>
+<table aria-labelledby="gebiet-10"><thead><tr>
+<th scope="col">Goal</th>
+<th scope="col">New<br>areas</th>
+<th scope="col">Hot<br>areas</th>
+<th scope="col">PET<br>missing</th>
+<th scope="col">Residents<br>(est.)</th></tr></thead><tbody><tr><th scope="row">Reach</th><td>11</td><td>5</td><td>0</td><td>4,700</td></tr>
+<tr><th scope="row">Balance</th><td>9</td><td>6</td><td>0</td><td>4,800</td></tr>
+<tr><th scope="row">Heat</th><td>9</td><td>6</td><td>0</td><td>4,800</td></tr>
+<tr><th scope="row">Residents</th><td>8</td><td>1</td><td>0</td><td>12,600</td></tr>
+</tbody></table></section>
+<section><h2 id="gebiet-11">Tempelhof-Schöneberg</h2>
+<p>15 of 137 play areas are already within reach.</p>
+<table aria-labelledby="gebiet-11"><thead><tr>
+<th scope="col">Goal</th>
+<th scope="col">New<br>areas</th>
+<th scope="col">Hot<br>areas</th>
+<th scope="col">PET<br>missing</th>
+<th scope="col">Residents<br>(est.)</th></tr></thead><tbody><tr><th scope="row">Reach</th><td>15</td><td>4</td><td>2</td><td>6,500</td></tr>
+<tr><th scope="row">Balance</th><td>13</td><td>8</td><td>2</td><td>6,500</td></tr>
+<tr><th scope="row">Heat</th><td>13</td><td>8</td><td>2</td><td>6,500</td></tr>
+<tr><th scope="row">Residents</th><td>7</td><td>1</td><td>0</td><td>15,100</td></tr>
+</tbody></table></section>
+<section><h2 id="gebiet-12">Treptow-Köpenick</h2>
+<p>5 of 142 play areas are already within reach.</p>
+<table aria-labelledby="gebiet-12"><thead><tr>
+<th scope="col">Goal</th>
+<th scope="col">New<br>areas</th>
+<th scope="col">Hot<br>areas</th>
+<th scope="col">PET<br>missing</th>
+<th scope="col">Residents<br>(est.)</th></tr></thead><tbody><tr><th scope="row">Reach</th><td>17</td><td>2</td><td>0</td><td>3,700</td></tr>
+<tr><th scope="row">Balance</th><td>14</td><td>8</td><td>0</td><td>6,500</td></tr>
+<tr><th scope="row">Heat</th><td>12</td><td>9</td><td>0</td><td>6,700</td></tr>
+<tr><th scope="row">Residents</th><td>9</td><td>7</td><td>0</td><td>11,100</td></tr>
+</tbody></table></section></main>
+<footer><a href="#oben">Back to top</a> ·
+<a href="./hinweise.txt">Sources and licences</a> ·
+<a href="./stadtquelle-source.zip" download>Source code and calculations</a>
+<p>Geoportal Berlin · Data as of 18 December 2026 · Zensus 2022 © Statistische Ämter des Bundes und der Länder, 2024 · DL-DE/BY-2.0</p></footer></div>
+<template id="alternate"><header>
+<img src="./drop.svg" alt="" width="27" height="32"><b>StadtQuelle</b> Berlin
+<a href="./">Zur Karte</a>
+<div class="controls">
+<button lang="de" aria-label="DE – Deutsch" data-language="de">DE</button>
+<button lang="en" aria-label="EN – English" data-language="en">EN</button>
+<button data-language="auto" aria-label="Auto – Sprache wie auf dem Gerät" title="Sprache wie auf dem Gerät">Auto</button>
+<label>Design
+<select aria-label="Darstellung">
+<option value="auto">Wie auf dem Gerät</option>
+<option value="light">Hell</option>
+<option value="dark">Dunkel</option>
+</select></label></div>
+<noscript><a href="./results.html" lang="en">English</a></noscript>
+</header><main><h1>Fünf Brunnen für Berlin</h1>
+<p>Wie viele Spielflächen und Menschen erreichen erstmals einen Trinkbrunnen in höchstens 300 Metern Fußweg?
+Jede Zeile zeigt die Wirkung von fünf neuen Brunnen. Jeder Bezirk bekommt seine eigenen fünf Vorschläge.
+Die Bezirksergebnisse lassen sich deshalb nicht zum Berliner Ergebnis addieren.</p>
+<p>„Warm“ sind neue Flächen mit mindestens 35 °C PET im Klimamodell um 14 Uhr. PET ist ein Maß für die gefühlte Temperatur.
+Für einige Flächen fehlt ein eindeutiger Wert. Die letzte Spalte schätzt die zusätzliche Wohnbevölkerung anhand der Zensuszellen.
+Wege und Standorte müssen vor Ort geprüft werden.</p><nav aria-label="Gebiete"><a href="#gebiet-0">Berlin</a>
+<a href="#gebiet-1">Charlottenburg-Wilmersdorf</a>
+<a href="#gebiet-2">Friedrichshain-Kreuzberg</a>
+<a href="#gebiet-3">Lichtenberg</a>
+<a href="#gebiet-4">Marzahn-Hellersdorf</a>
+<a href="#gebiet-5">Mitte</a>
+<a href="#gebiet-6">Neukölln</a>
+<a href="#gebiet-7">Pankow</a>
+<a href="#gebiet-8">Reinickendorf</a>
+<a href="#gebiet-9">Spandau</a>
+<a href="#gebiet-10">Steglitz-Zehlendorf</a>
+<a href="#gebiet-11">Tempelhof-Schöneberg</a>
+<a href="#gebiet-12">Treptow-Köpenick</a>
+</nav>
+<section><h2 id="gebiet-0">Berlin</h2>
+<p>Bisher in Reichweite sind 201 von 1.648 Spielflächen.</p>
+<table aria-labelledby="gebiet-0"><thead><tr>
+<th scope="col">Ziel</th>
+<th scope="col">Neue<br>Flächen</th>
+<th scope="col">Davon<br>warm</th>
+<th scope="col">PET<br>fehlt</th>
+<th scope="col">Menschen<br>(ca.)</th></tr></thead><tbody><tr><th scope="row">Reichweite</th><td>26</td><td>6</td><td>3</td><td>7.900</td></tr>
+<tr><th scope="row">Kompromiss</th><td>21</td><td>11</td><td>0</td><td>4.900</td></tr>
+<tr><th scope="row">Hitze</th><td>15</td><td>15</td><td>0</td><td>5.400</td></tr>
+<tr><th scope="row">Wohnen</th><td>8</td><td>4</td><td>0</td><td>22.500</td></tr>
+</tbody></table></section>
+<section><h2 id="gebiet-1">Charlottenburg-Wilmersdorf</h2>
+<p>Bisher in Reichweite sind 14 von 112 Spielflächen.</p>
+<table aria-labelledby="gebiet-1"><thead><tr>
+<th scope="col">Ziel</th>
+<th scope="col">Neue<br>Flächen</th>
+<th scope="col">Davon<br>warm</th>
+<th scope="col">PET<br>fehlt</th>
+<th scope="col">Menschen<br>(ca.)</th></tr></thead><tbody><tr><th scope="row">Reichweite</th><td>13</td><td>4</td><td>2</td><td>8.900</td></tr>
+<tr><th scope="row">Kompromiss</th><td>12</td><td>5</td><td>1</td><td>11.200</td></tr>
+<tr><th scope="row">Hitze</th><td>8</td><td>7</td><td>0</td><td>11.500</td></tr>
+<tr><th scope="row">Wohnen</th><td>8</td><td>4</td><td>1</td><td>14.400</td></tr>
+</tbody></table></section>
+<section><h2 id="gebiet-2">Friedrichshain-Kreuzberg</h2>
+<p>Bisher in Reichweite sind 36 von 155 Spielflächen.</p>
+<table aria-labelledby="gebiet-2"><thead><tr>
+<th scope="col">Ziel</th>
+<th scope="col">Neue<br>Flächen</th>
+<th scope="col">Davon<br>warm</th>
+<th scope="col">PET<br>fehlt</th>
+<th scope="col">Menschen<br>(ca.)</th></tr></thead><tbody><tr><th scope="row">Reichweite</th><td>21</td><td>7</td><td>0</td><td>12.500</td></tr>
+<tr><th scope="row">Kompromiss</th><td>17</td><td>9</td><td>0</td><td>10.700</td></tr>
+<tr><th scope="row">Hitze</th><td>13</td><td>10</td><td>0</td><td>10.600</td></tr>
+<tr><th scope="row">Wohnen</th><td>9</td><td>4</td><td>0</td><td>20.800</td></tr>
+</tbody></table></section>
+<section><h2 id="gebiet-3">Lichtenberg</h2>
+<p>Bisher in Reichweite sind 30 von 151 Spielflächen.</p>
+<table aria-labelledby="gebiet-3"><thead><tr>
+<th scope="col">Ziel</th>
+<th scope="col">Neue<br>Flächen</th>
+<th scope="col">Davon<br>warm</th>
+<th scope="col">PET<br>fehlt</th>
+<th scope="col">Menschen<br>(ca.)</th></tr></thead><tbody><tr><th scope="row">Reichweite</th><td>18</td><td>2</td><td>0</td><td>3.900</td></tr>
+<tr><th scope="row">Kompromiss</th><td>15</td><td>7</td><td>0</td><td>6.700</td></tr>
+<tr><th scope="row">Hitze</th><td>10</td><td>10</td><td>0</td><td>5.000</td></tr>
+<tr><th scope="row">Wohnen</th><td>5</td><td>0</td><td>0</td><td>11.900</td></tr>
+</tbody></table></section>
+<section><h2 id="gebiet-4">Marzahn-Hellersdorf</h2>
+<p>Bisher in Reichweite sind 1 von 140 Spielflächen.</p>
+<table aria-labelledby="gebiet-4"><thead><tr>
+<th scope="col">Ziel</th>
+<th scope="col">Neue<br>Flächen</th>
+<th scope="col">Davon<br>warm</th>
+<th scope="col">PET<br>fehlt</th>
+<th scope="col">Menschen<br>(ca.)</th></tr></thead><tbody><tr><th scope="row">Reichweite</th><td>18</td><td>7</td><td>0</td><td>8.000</td></tr>
+<tr><th scope="row">Kompromiss</th><td>16</td><td>9</td><td>0</td><td>7.500</td></tr>
+<tr><th scope="row">Hitze</th><td>14</td><td>10</td><td>0</td><td>5.600</td></tr>
+<tr><th scope="row">Wohnen</th><td>15</td><td>6</td><td>0</td><td>11.300</td></tr>
+</tbody></table></section>
+<section><h2 id="gebiet-5">Mitte</h2>
+<p>Bisher in Reichweite sind 37 von 208 Spielflächen.</p>
+<table aria-labelledby="gebiet-5"><thead><tr>
+<th scope="col">Ziel</th>
+<th scope="col">Neue<br>Flächen</th>
+<th scope="col">Davon<br>warm</th>
+<th scope="col">PET<br>fehlt</th>
+<th scope="col">Menschen<br>(ca.)</th></tr></thead><tbody><tr><th scope="row">Reichweite</th><td>19</td><td>9</td><td>5</td><td>12.200</td></tr>
+<tr><th scope="row">Kompromiss</th><td>18</td><td>11</td><td>4</td><td>12.000</td></tr>
+<tr><th scope="row">Hitze</th><td>18</td><td>11</td><td>4</td><td>12.000</td></tr>
+<tr><th scope="row">Wohnen</th><td>12</td><td>2</td><td>5</td><td>16.600</td></tr>
+</tbody></table></section>
+<section><h2 id="gebiet-6">Neukölln</h2>
+<p>Bisher in Reichweite sind 15 von 113 Spielflächen.</p>
+<table aria-labelledby="gebiet-6"><thead><tr>
+<th scope="col">Ziel</th>
+<th scope="col">Neue<br>Flächen</th>
+<th scope="col">Davon<br>warm</th>
+<th scope="col">PET<br>fehlt</th>
+<th scope="col">Menschen<br>(ca.)</th></tr></thead><tbody><tr><th scope="row">Reichweite</th><td>14</td><td>4</td><td>0</td><td>4.700</td></tr>
+<tr><th scope="row">Kompromiss</th><td>12</td><td>8</td><td>0</td><td>4.900</td></tr>
+<tr><th scope="row">Hitze</th><td>10</td><td>10</td><td>0</td><td>7.500</td></tr>
+<tr><th scope="row">Wohnen</th><td>7</td><td>6</td><td>0</td><td>19.800</td></tr>
+</tbody></table></section>
+<section><h2 id="gebiet-7">Pankow</h2>
+<p>Bisher in Reichweite sind 22 von 192 Spielflächen.</p>
+<table aria-labelledby="gebiet-7"><thead><tr>
+<th scope="col">Ziel</th>
+<th scope="col">Neue<br>Flächen</th>
+<th scope="col">Davon<br>warm</th>
+<th scope="col">PET<br>fehlt</th>
+<th scope="col">Menschen<br>(ca.)</th></tr></thead><tbody><tr><th scope="row">Reichweite</th><td>16</td><td>10</td><td>0</td><td>6.500</td></tr>
+<tr><th scope="row">Kompromiss</th><td>13</td><td>12</td><td>0</td><td>4.300</td></tr>
+<tr><th scope="row">Hitze</th><td>13</td><td>12</td><td>0</td><td>4.300</td></tr>
+<tr><th scope="row">Wohnen</th><td>12</td><td>6</td><td>0</td><td>16.300</td></tr>
+</tbody></table></section>
+<section><h2 id="gebiet-8">Reinickendorf</h2>
+<p>Bisher in Reichweite sind 6 von 77 Spielflächen.</p>
+<table aria-labelledby="gebiet-8"><thead><tr>
+<th scope="col">Ziel</th>
+<th scope="col">Neue<br>Flächen</th>
+<th scope="col">Davon<br>warm</th>
+<th scope="col">PET<br>fehlt</th>
+<th scope="col">Menschen<br>(ca.)</th></tr></thead><tbody><tr><th scope="row">Reichweite</th><td>11</td><td>8</td><td>0</td><td>6.200</td></tr>
+<tr><th scope="row">Kompromiss</th><td>10</td><td>9</td><td>0</td><td>6.400</td></tr>
+<tr><th scope="row">Hitze</th><td>10</td><td>9</td><td>0</td><td>6.400</td></tr>
+<tr><th scope="row">Wohnen</th><td>8</td><td>4</td><td>1</td><td>9.600</td></tr>
+</tbody></table></section>
+<section><h2 id="gebiet-9">Spandau</h2>
+<p>Bisher in Reichweite sind 14 von 99 Spielflächen.</p>
+<table aria-labelledby="gebiet-9"><thead><tr>
+<th scope="col">Ziel</th>
+<th scope="col">Neue<br>Flächen</th>
+<th scope="col">Davon<br>warm</th>
+<th scope="col">PET<br>fehlt</th>
+<th scope="col">Menschen<br>(ca.)</th></tr></thead><tbody><tr><th scope="row">Reichweite</th><td>15</td><td>6</td><td>3</td><td>2.900</td></tr>
+<tr><th scope="row">Kompromiss</th><td>12</td><td>8</td><td>0</td><td>3.400</td></tr>
+<tr><th scope="row">Hitze</th><td>12</td><td>8</td><td>0</td><td>3.400</td></tr>
+<tr><th scope="row">Wohnen</th><td>6</td><td>1</td><td>3</td><td>7.500</td></tr>
+</tbody></table></section>
+<section><h2 id="gebiet-10">Steglitz-Zehlendorf</h2>
+<p>Bisher in Reichweite sind 6 von 122 Spielflächen.</p>
+<table aria-labelledby="gebiet-10"><thead><tr>
+<th scope="col">Ziel</th>
+<th scope="col">Neue<br>Flächen</th>
+<th scope="col">Davon<br>warm</th>
+<th scope="col">PET<br>fehlt</th>
+<th scope="col">Menschen<br>(ca.)</th></tr></thead><tbody><tr><th scope="row">Reichweite</th><td>11</td><td>5</td><td>0</td><td>4.700</td></tr>
+<tr><th scope="row">Kompromiss</th><td>9</td><td>6</td><td>0</td><td>4.800</td></tr>
+<tr><th scope="row">Hitze</th><td>9</td><td>6</td><td>0</td><td>4.800</td></tr>
+<tr><th scope="row">Wohnen</th><td>8</td><td>1</td><td>0</td><td>12.600</td></tr>
+</tbody></table></section>
+<section><h2 id="gebiet-11">Tempelhof-Schöneberg</h2>
+<p>Bisher in Reichweite sind 15 von 137 Spielflächen.</p>
+<table aria-labelledby="gebiet-11"><thead><tr>
+<th scope="col">Ziel</th>
+<th scope="col">Neue<br>Flächen</th>
+<th scope="col">Davon<br>warm</th>
+<th scope="col">PET<br>fehlt</th>
+<th scope="col">Menschen<br>(ca.)</th></tr></thead><tbody><tr><th scope="row">Reichweite</th><td>15</td><td>4</td><td>2</td><td>6.500</td></tr>
+<tr><th scope="row">Kompromiss</th><td>13</td><td>8</td><td>2</td><td>6.500</td></tr>
+<tr><th scope="row">Hitze</th><td>13</td><td>8</td><td>2</td><td>6.500</td></tr>
+<tr><th scope="row">Wohnen</th><td>7</td><td>1</td><td>0</td><td>15.100</td></tr>
+</tbody></table></section>
+<section><h2 id="gebiet-12">Treptow-Köpenick</h2>
+<p>Bisher in Reichweite sind 5 von 142 Spielflächen.</p>
+<table aria-labelledby="gebiet-12"><thead><tr>
+<th scope="col">Ziel</th>
+<th scope="col">Neue<br>Flächen</th>
+<th scope="col">Davon<br>warm</th>
+<th scope="col">PET<br>fehlt</th>
+<th scope="col">Menschen<br>(ca.)</th></tr></thead><tbody><tr><th scope="row">Reichweite</th><td>17</td><td>2</td><td>0</td><td>3.700</td></tr>
+<tr><th scope="row">Kompromiss</th><td>14</td><td>8</td><td>0</td><td>6.500</td></tr>
+<tr><th scope="row">Hitze</th><td>12</td><td>9</td><td>0</td><td>6.700</td></tr>
+<tr><th scope="row">Wohnen</th><td>9</td><td>7</td><td>0</td><td>11.100</td></tr>
+</tbody></table></section></main>
+<footer><a href="#oben">Nach oben</a> ·
+<a href="./hinweise.txt">Quellen und Lizenzen</a> ·
+<a href="./stadtquelle-source.zip" download>Quellcode mit Rechenweg</a>
+<p>Geoportal Berlin · Datenstand 18.12.2026 · Zensus 2022 © Statistische Ämter des Bundes und der Länder, 2024 · DL-DE/BY-2.0</p></footer></template>
+<script src="./results.js"></script></body></html>
