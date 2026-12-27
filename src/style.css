@@ -723,7 +723,7 @@ button.primary:not(:disabled):hover {
   border: 0;
   background: #164bfb21;
 }
-.marker span {
+.marker .markerGlyph {
   width: 38px;
   height: 38px;
   border-radius: 50%;
@@ -742,9 +742,9 @@ button.primary:not(:disabled):hover {
 .marker.active {
   z-index: 4;
 }
-.marker:hover span,
-.marker.active span,
-.marker:focus-visible span {
+.marker:hover .markerGlyph,
+.marker.active .markerGlyph,
+.marker:focus-visible .markerGlyph {
   transform: scale(1.19);
   background: #082da6;
 }
@@ -1458,7 +1458,7 @@ details li {
     bottom: 0;
     right: 6px;
   }
-  .marker span {
+  .marker .markerGlyph {
     width: 29px;
     height: 29px;
     font-size: 15px;
@@ -2060,7 +2060,7 @@ details li {
     height: 40px;
     margin: -20px 0 0 -20px;
   }
-  .marker span {
+  .marker .markerGlyph {
     width: 32px;
     height: 32px;
   }
@@ -2478,12 +2478,12 @@ details li {
 .dark .marker:after {
   background: #679bff38;
 }
-.dark .marker span {
+.dark .marker .markerGlyph {
   border-color: #ccdeff;
 }
-.dark .marker:hover span,
-.dark .marker.active span,
-.dark .marker:focus-visible span {
+.dark .marker:hover .markerGlyph,
+.dark .marker.active .markerGlyph,
+.dark .marker:focus-visible .markerGlyph {
   background: #1246b4;
 }
 .dark .lost {

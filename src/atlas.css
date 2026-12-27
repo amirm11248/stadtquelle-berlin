@@ -189,8 +189,8 @@ header .shareAction .astryx-button:hover {
 }
 .location b,
 .legend > span b,
-.map .marker span,
-.dark .map .marker span {
+.map .marker .markerGlyph,
+.dark .map .marker .markerGlyph {
   background: var(--pin);
   color: var(--chalk);
   font-weight: 680;
@@ -232,15 +232,19 @@ header .shareAction .astryx-button:hover {
 .map .marker:after {
   display: none;
 }
-.map .marker span {
+.map .marker .markerGlyph {
   position: relative;
   background: transparent !important;
   border: none;
   box-shadow: none;
   isolation: isolate;
+}
+.map .markerHit {
+  display: grid;
+  place-items: center;
   translate: 0 -10px;
 }
-.map .marker span:before {
+.map .marker .markerGlyph:before {
   content: '';
   position: absolute;
   inset: 0;
@@ -251,10 +255,10 @@ header .shareAction .astryx-button:hover {
   border-radius: 50% 50% 5px 50%;
   box-shadow: 3px 4px 8px var(--shade);
 }
-.map .marker:is(:hover, .active, :focus-visible) span:before {
+.map .marker:is(:hover, .active, :focus-visible) .markerGlyph:before {
   background: var(--ink);
 }
-.dark .map .marker:is(:hover, .active, :focus-visible) span:before {
+.dark .map .marker:is(:hover, .active, :focus-visible) .markerGlyph:before {
   background: var(--action);
 }
 .map .tool,
@@ -376,10 +380,10 @@ header .shareAction .astryx-button:hover {
   .overview.panel .goals {
     margin-top: 8px;
   }
-  .map .marker span {
+  .map .markerHit {
     translate: 0 -6px;
   }
-  .map .marker span:before {
+  .map .marker .markerGlyph:before {
     border-width: 2px;
   }
   .panel .metricValue strong {
@@ -548,5 +552,52 @@ h4 {
 @media (max-height: 710px) and (max-width: 760px) {
   .overview.panel .sub {
     font-size: 13px;
+  }
+}
+
+/* Keep the pointer target stationary while the numbered pin or badge moves. */
+.location > .locationNumber {
+  display: grid;
+  flex: none;
+  place-items: center;
+  min-width: 30px;
+}
+.markerHit > .markerGlyph,
+.locationNumber > b {
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .map .marker .markerGlyph,
+  .locationNumber > b {
+    transform: translate3d(var(--magnet-x, 0px), var(--magnet-y, 0px), 0)
+      rotate(var(--magnet-tilt, 0deg)) scale(var(--number-scale, 1));
+    transition: transform 320ms cubic-bezier(0.2, 1.5, 0.4, 1);
+  }
+  .map .marker:is(:hover, .active, :focus-visible) .markerGlyph {
+    --number-scale: 1.19;
+  }
+  .locationNumber[data-magnetic-active] > b {
+    --number-scale: 1.13;
+  }
+  [data-magnetic-active] > :is(.markerGlyph, b) {
+    animation: numberJiggle 490ms ease-out;
+  }
+}
+@keyframes numberJiggle {
+  0%,
+  100% {
+    rotate: 0deg;
+  }
+  20% {
+    rotate: -9deg;
+  }
+  43% {
+    rotate: 7deg;
+  }
+  65% {
+    rotate: -4deg;
+  }
+  84% {
+    rotate: 2deg;
   }
 }

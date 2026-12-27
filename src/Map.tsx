@@ -17,6 +17,7 @@ import { drawNames, projection, streetNames, type View } from './cartography'
 import { walkLabel, fetchJSON, hot, pretty, type Point, type Group, type Site } from './model'
 import { layerKeys } from './links'
 import { usePlan } from './state'
+import { magneticHover } from './lib/magnetic-hover'
 
 type Borders = Record<
   string,
@@ -560,7 +561,9 @@ export function MapView() {
             onMouseLeave={() => p.hover(null)}
             onClick={() => p.inspect(focus === id ? null : id)}
           >
-            <span>{i + 1}</span>
+            <span className="markerHit" {...magneticHover}>
+              <span className="markerGlyph">{i + 1}</span>
+            </span>
             {(highlight === id || focus === null) && (
               <strong
                 aria-hidden

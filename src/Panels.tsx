@@ -16,6 +16,7 @@ import {
   RefreshCcw,
 } from 'lucide-react'
 import { usePlan } from './state'
+import { magneticHover } from './lib/magnetic-hover'
 import { Berlin } from './Ink'
 import { SlidingTabs } from './components/ui/sliding-tabs'
 import { Button as Action } from '@astryxdesign/core/Button'
@@ -202,7 +203,9 @@ function Locations({ edit = false }: { edit?: boolean }) {
               onBlur={() => p.hover(null)}
               title={site.name}
             >
-              <b>{i + 1}</b>
+              <span className="locationNumber" {...magneticHover}>
+                <b>{i + 1}</b>
+              </span>
               <span>
                 <strong>{pretty(site)}</strong>
                 <small>{p.scope === 'Berlin' ? site.district : site.area}</small>
