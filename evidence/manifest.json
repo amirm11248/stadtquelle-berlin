@@ -1,0 +1,326 @@
+{
+  "schema": 2,
+  "base": "787c360caf7b6f4ec485fc9b2561c5887777b99c",
+  "snapshot": "9b3bd071d6ef",
+  "provider": "Geoportal Berlin",
+  "licence": "https://www.govdata.de/dl-de/zero-2-0",
+  "crs": "EPSG:25833",
+  "wfs": {
+    "play": {
+      "layer": "gruenanlagen:spielplaetze",
+      "metadata": "https://daten.berlin.de/datensaetze/grunanlagenbestand-berlin-einschliesslich-der-offentlichen-spielplatze-wfs-737fd0a4",
+      "url": "https://gdi.berlin.de/services/wfs/gruenanlagen?service=WFS&version=2.0.0&request=GetFeature&typeNames=gruenanlagen:spielplaetze&outputFormat=application/json&srsName=EPSG:25833",
+      "bounds": [
+        371895.5733999,
+        5804303.14949966,
+        413435.73299999,
+        5834227.76429969
+      ],
+      "invalid": 0,
+      "matched": 1886,
+      "responseUTC": "2026-12-18T14:22:34.892Z",
+      "sha256": "c456c2b3bebb2cb78b6674f7cc6558a773cf4d0b51010bae60f8a723a34bc20a",
+      "bytes": 5828909,
+      "sortedFeaturesSHA256": "4c8e8837b27517e1fba9b926e00ff5a538b01b4b68e2d8f1b3a0397b6eef3250",
+      "fields": [
+        "pitid",
+        "kennzeich",
+        "bezirkname",
+        "ortstlname",
+        "objartname",
+        "namenr",
+        "namezusatz",
+        "baujahr",
+        "sanierjahr",
+        "katasterfl",
+        "widmung",
+        "plannr",
+        "planname",
+        "nettospfl"
+      ]
+    },
+    "water": {
+      "layer": "trinkwasserbrunnen:trinkwasserbrunnen",
+      "metadata": "https://daten.berlin.de/datensaetze/trinkwasserbrunnen-wfs-47dba2c3",
+      "url": "https://gdi.berlin.de/services/wfs/trinkwasserbrunnen?service=WFS&version=2.0.0&request=GetFeature&typeNames=trinkwasserbrunnen:trinkwasserbrunnen&outputFormat=application/json&srsName=EPSG:25833",
+      "bounds": [
+        375994.91926255,
+        5805237.76759008,
+        413052.57499307,
+        5832973.79176767
+      ],
+      "invalid": 0,
+      "matched": 242,
+      "responseUTC": "2026-12-18T14:22:34.611Z",
+      "sha256": "22beb50bbddc341a236f7c7c33cc291e34e12b5a1814e7034f69ee3ded12019c",
+      "bytes": 123649,
+      "sortedFeaturesSHA256": "76f59f496966c5fd98c4ce5a9cfd6ac7882d053bf7683eb72c81275fc9180c80",
+      "fields": [
+        "nummer",
+        "trinkbrunnenart",
+        "bezirk",
+        "standort",
+        "postleitzahl",
+        "baujahr",
+        "einschraenkungen",
+        "informationen"
+      ]
+    },
+    "network": {
+      "layer": "fussgaengernetz:b_strassenelemente",
+      "metadata": "https://daten.berlin.de/datensaetze/fussgangernetz-wfs-f1995e5e",
+      "url": "https://gdi.berlin.de/services/wfs/fussgaengernetz?service=WFS&version=2.0.0&request=GetFeature&typeNames=fussgaengernetz:b_strassenelemente&outputFormat=application/json&srsName=EPSG:25833",
+      "bounds": [
+        370109.1954,
+        5799757.7744,
+        414439.132,
+        5835830.891
+      ],
+      "invalid": 0,
+      "matched": 209194,
+      "responseUTC": "2026-12-18T14:22:46.064Z",
+      "sha256": "121d6877de17684c276908a1e48c606fa455c4b6af63ab2f39dede644740ce53",
+      "bytes": 180527661,
+      "sortedFeaturesSHA256": "fc4d74c4d53c521c8455a7a8168937e596db1c182bfc7bf407b728ab9230b5de",
+      "fields": [
+        "fid",
+        "okstra_id",
+        "elem_nr",
+        "von_vp",
+        "bis_vp",
+        "laenge",
+        "el_art",
+        "el_lage",
+        "vricht",
+        "gilt_von",
+        "gilt_bis",
+        "strschl",
+        "str_name",
+        "strklasse",
+        "strklasse1",
+        "oe_nutzung",
+        "str_bez",
+        "bezirk",
+        "stadtteil",
+        "bez_kennz",
+        "ot_kennz",
+        "r_elem_nr",
+        "tour_id",
+        "attraktiv",
+        "erhebung",
+        "herkunft"
+      ]
+    },
+    "districts": {
+      "layer": "alkis_bezirke:bezirksgrenzen",
+      "metadata": "https://daten.berlin.de/datensaetze/alkis-berlin-bezirke-wfs-ced31d7d",
+      "url": "https://gdi.berlin.de/services/wfs/alkis_bezirke?service=WFS&version=2.0.0&request=GetFeature&typeNames=alkis_bezirke:bezirksgrenzen&outputFormat=application/json&srsName=EPSG:25833",
+      "bounds": [
+        370000.825,
+        5799520.66,
+        415786.553,
+        5837259.27
+      ],
+      "invalid": 0,
+      "matched": 12,
+      "responseUTC": "2026-12-18T14:22:34.814Z",
+      "sha256": "df1477582a302a85ab7d10ba458de98c269d72a2fd68edc84d9190c0d2f35983",
+      "bytes": 696757,
+      "sortedFeaturesSHA256": "db22f70ae0d3da9306e50546c3ec8bd3b220b615b447fb66e7827e41fe336ec6",
+      "fields": [
+        "name",
+        "gem",
+        "namgem",
+        "namlan",
+        "lan"
+      ]
+    },
+    "parks": {
+      "layer": "ua_klimaanalyse_2022:pc_ua_pet_grfrei_2022",
+      "metadata": "https://daten.berlin.de/datensaetze/klimaanalysekarten-2022-umweltatlas-wfs-255aead2",
+      "url": "https://gdi.berlin.de/services/wfs/ua_klimaanalyse_2022?service=WFS&version=2.0.0&request=GetFeature&typeNames=ua_klimaanalyse_2022:pc_ua_pet_grfrei_2022&outputFormat=application/json&srsName=EPSG:25833",
+      "bounds": [
+        370176.03989983,
+        5799954.10570002,
+        415785.24539995,
+        5837259.38210011
+      ],
+      "invalid": 0,
+      "matched": 7697,
+      "responseUTC": "2026-12-18T14:22:35.470Z",
+      "sha256": "3bf9d5b0c838372b34d47f4e046dce0d32c1e76e1c5eb34abfd7cdbbca880d00",
+      "bytes": 7572833,
+      "sortedFeaturesSHA256": "25f989d30b7c2f08af17b8b36c21df98b1c24a9a682d5fb98ff781499c22c620",
+      "fields": [
+        "schl5",
+        "pet14h"
+      ]
+    },
+    "residential": {
+      "layer": "ua_klimaanalyse_2022:pa_ua_pet_siedlg_2022",
+      "metadata": "https://daten.berlin.de/datensaetze/klimaanalysekarten-2022-umweltatlas-wfs-255aead2",
+      "url": "https://gdi.berlin.de/services/wfs/ua_klimaanalyse_2022?service=WFS&version=2.0.0&request=GetFeature&typeNames=ua_klimaanalyse_2022:pa_ua_pet_siedlg_2022&outputFormat=application/json&srsName=EPSG:25833",
+      "bounds": [
+        370500.32789993,
+        5799674.8822999,
+        414436.4224,
+        5835915.5223999
+      ],
+      "invalid": 0,
+      "matched": 16217,
+      "responseUTC": "2026-12-18T14:22:36.001Z",
+      "sha256": "b585dcf82ca57a7eb030a60ed8a323a419fe3114d8e50de523e1a99eb34c621a",
+      "bytes": 11469709,
+      "sortedFeaturesSHA256": "d597ecf309be795db91d95847942ba27893199ce9d64cd1f461889216ae252a8",
+      "fields": [
+        "schl5",
+        "pet14h"
+      ]
+    },
+    "streets": {
+      "layer": "strnetz:uebergeordnetes_strnetz",
+      "metadata": "https://daten.berlin.de/datensaetze/ubergeordnetes-strassennetz-bestand-wfs-bd47aaa2",
+      "url": "https://gdi.berlin.de/services/wfs/strnetz?service=WFS&version=2.0.0&request=GetFeature&typeNames=strnetz:uebergeordnetes_strnetz&outputFormat=application/json&srsName=EPSG:25833",
+      "bounds": [
+        370111.8109428,
+        5803058.80981124,
+        415508.70345924,
+        5835818.13758148
+      ],
+      "invalid": 0,
+      "matched": 9363,
+      "responseUTC": "2026-12-18T14:22:36.570Z",
+      "sha256": "44a411a8e09fe9dfa4161521bebb5414baad659d8b4f60483529b0e0aaf24530",
+      "bytes": 5623819,
+      "sortedFeaturesSHA256": "5ff92b5ec80de40cb601ef595bb3462de55a78b7a867ecfb3c952e595b4633ce",
+      "fields": [
+        "id",
+        "okstra_id",
+        "element_nr",
+        "strassenname",
+        "bezirk",
+        "stadtteil",
+        "strassenklasse1"
+      ]
+    },
+    "land": {
+      "layer": "ua_stadtstruktur_2020:ua_stadtstruktur_2020",
+      "metadata": "https://daten.berlin.de/datensaetze/stadtstruktur-2020-umweltatlas-wfs-cca244ae",
+      "url": "https://gdi.berlin.de/services/wfs/ua_stadtstruktur_2020?service=WFS&version=2.0.0&request=GetFeature&typeNames=ua_stadtstruktur_2020:ua_stadtstruktur_2020&outputFormat=application/json&srsName=EPSG:25833",
+      "bounds": [
+        370001.21649981,
+        5799520.6637001,
+        415785.24539995,
+        5837259.38210011
+      ],
+      "invalid": 0,
+      "matched": 26378,
+      "responseUTC": "2026-12-18T14:26:25.457Z",
+      "sha256": "e8fa4d00fdf72e6cbb2b2a1711d34c7bfdc75693b53d89cf49e09c11c221ffef",
+      "bytes": 41302642,
+      "sortedFeaturesSHA256": "4f39e32c48ddf9f5442435cf1c7aa62e51c8c5fd7556d7335b879d44ff25995b",
+      "fields": [
+        "schluessel",
+        "flalle",
+        "bez",
+        "bezirk",
+        "woz",
+        "woz_name",
+        "ewoz_name",
+        "grz",
+        "grz_name",
+        "egrz_name",
+        "typ",
+        "typklar",
+        "etypklar",
+        "nutz",
+        "nutzung",
+        "enutzung",
+        "nutz_bauvor",
+        "nutzung_bauvor",
+        "enutzung_bauvor",
+        "ststrnr",
+        "ststrname",
+        "eststrname",
+        "vg_2021",
+        "probau_2021",
+        "provgneu_2021",
+        "vg_0_2021",
+        "provgneu_0_2021",
+        "kl1",
+        "kl2",
+        "kl3",
+        "kl4"
+      ]
+    },
+    "mss": {
+      "layer": "mss_2025:mss2025_indizes_542",
+      "metadata": "https://daten.berlin.de/datensaetze/monitoring-soziale-stadtentwicklung-mss-2025-wfs-67692212",
+      "url": "https://gdi.berlin.de/services/wfs/mss_2025?service=WFS&version=2.0.0&request=GetFeature&typeNames=mss_2025:mss2025_indizes_542&outputFormat=application/json&srsName=EPSG:25833",
+      "bounds": [
+        370000.825,
+        5799520.66,
+        415786.553,
+        5837259.27
+      ],
+      "invalid": 0,
+      "matched": 542,
+      "responseUTC": "2026-12-27T09:36:39.942Z",
+      "sha256": "bd38e8a6df4a1252cf999654362199e66749f3bf1500b47408303fb95066b502",
+      "bytes": 5241078,
+      "sortedFeaturesSHA256": "38810c1950acf2393afcd9a5c848f46e747b71fe7dad05bf8b876c89f5087dc2",
+      "fields": [
+        "plr_id",
+        "plr_name",
+        "bez_id",
+        "ew",
+        "di_n",
+        "di_v",
+        "sdi",
+        "sdi_n",
+        "sdi_v",
+        "si_n",
+        "si_v",
+        "zeit",
+        "kom"
+      ]
+    }
+  },
+  "credits": "licenses/sources.txt",
+  "census": {
+    "date": "2022-05-15",
+    "crs": "EPSG:3035",
+    "bytes": 18501524,
+    "url": "https://www.destatis.de/static/DE/zensus/gitterdaten/Zensus2022_Bevoelkerungszahl.zip",
+    "licence": "https://www.govdata.de/dl-de/by-2-0",
+    "extraction": "model/census.py"
+  },
+  "aerial": {
+    "metadata": "https://daten.berlin.de/datensaetze/digitale-farbige-orthophotos-2025-dop20rgbi-wms-6529de5a",
+    "date": "2025",
+    "recipe": "model/orthophoto.py"
+  },
+  "pins": [
+    "c456c2b3bebb2cb78b6674f7cc6558a773cf4d0b51010bae60f8a723a34bc20a  .cache/play.json",
+    "22beb50bbddc341a236f7c7c33cc291e34e12b5a1814e7034f69ee3ded12019c  .cache/water.json",
+    "121d6877de17684c276908a1e48c606fa455c4b6af63ab2f39dede644740ce53  .cache/network.json",
+    "df1477582a302a85ab7d10ba458de98c269d72a2fd68edc84d9190c0d2f35983  .cache/districts.json",
+    "3bf9d5b0c838372b34d47f4e046dce0d32c1e76e1c5eb34abfd7cdbbca880d00  .cache/parks.json",
+    "b585dcf82ca57a7eb030a60ed8a323a419fe3114d8e50de523e1a99eb34c621a  .cache/residential.json",
+    "44a411a8e09fe9dfa4161521bebb5414baad659d8b4f60483529b0e0aaf24530  .cache/streets.json",
+    "e8fa4d00fdf72e6cbb2b2a1711d34c7bfdc75693b53d89cf49e09c11c221ffef  .cache/land.json",
+    "1a8428d31eab264c8717bfdcbf40fbd66c217edb2e2a98d0e67741bd8a1a941a  .cache/census.zip",
+    "a71988d3cd2eeafbce4509cf1752ea8dd5a74a1048f9cc0f6194248375178b13  model/frozen/mss.json.gz",
+    "01f3bdde30d45bbb5b63fca6c1e5042868ea70dc7a83d2f7744bf08bd0c1df88  model/frozen/mss.xsd",
+    "08a3ec97f8d4ac4df87b088adb5910fcad549c4e43ffbd522c4e926ba4618205  public/hagenower.jpg"
+  ],
+  "python": "3.13.14",
+  "requirements": [
+    "networkx==3.7",
+    "numpy==2.5.5",
+    "pandas==3.1.2",
+    "pyproj==3.8.0",
+    "scipy==1.18.1",
+    "shapely==2.2.0"
+  ]
+}

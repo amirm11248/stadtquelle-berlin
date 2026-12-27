@@ -1,0 +1,65 @@
+[
+  {
+    "url": "https://daten.berlin.de/datensaetze/trinkwasserbrunnen-wfs-47dba2c3",
+    "title": "Trinkwasserbrunnen - [WFS]",
+    "provider": "Berliner Wasserbetriebe",
+    "license": "https://www.govdata.de/dl-de/zero-2-0",
+    "checked": "2026-12-27"
+  },
+  {
+    "url": "https://daten.berlin.de/datensaetze/grunanlagenbestand-berlin-einschliesslich-der-offentlichen-spielplatze-wfs-737fd0a4",
+    "title": "Grünanlagenbestand Berlin (einschließlich der öffentlichen Spielplätze) - [WFS]",
+    "provider": "Senatsverwaltung für Mobilität, Verkehr, Klimaschutz und Umwelt Berlin",
+    "license": "https://www.govdata.de/dl-de/zero-2-0",
+    "checked": "2026-12-27"
+  },
+  {
+    "url": "https://daten.berlin.de/datensaetze/fussgangernetz-wfs-f1995e5e",
+    "title": "Fußgängernetz - [WFS]",
+    "provider": "Senatsverwaltung für Mobilität, Verkehr, Klimaschutz und Umwelt Berlin",
+    "license": "https://www.govdata.de/dl-de/zero-2-0",
+    "checked": "2026-12-27"
+  },
+  {
+    "url": "https://daten.berlin.de/datensaetze/klimaanalysekarten-2022-umweltatlas-wfs-255aead2",
+    "title": "Klimaanalysekarten 2022 (Umweltatlas) - [WFS]",
+    "provider": "Senatsverwaltung für Stadtentwicklung, Bauen und Wohnen Berlin",
+    "license": "https://www.govdata.de/dl-de/zero-2-0",
+    "checked": "2026-12-27"
+  },
+  {
+    "url": "https://daten.berlin.de/datensaetze/alkis-berlin-bezirke-wfs-ced31d7d",
+    "title": "ALKIS Berlin Bezirke - [WFS]",
+    "provider": "Senatsverwaltung für Stadtentwicklung, Bauen und Wohnen Berlin",
+    "license": "https://www.govdata.de/dl-de/zero-2-0",
+    "checked": "2026-12-27"
+  },
+  {
+    "url": "https://daten.berlin.de/datensaetze/ubergeordnetes-strassennetz-bestand-wfs-bd47aaa2",
+    "title": "Übergeordnetes Straßennetz Bestand - [WFS]",
+    "provider": "Senatsverwaltung für Mobilität, Verkehr, Klimaschutz und Umwelt Berlin",
+    "license": "https://www.govdata.de/dl-de/zero-2-0",
+    "checked": "2026-12-27"
+  },
+  {
+    "url": "https://daten.berlin.de/datensaetze/stadtstruktur-2020-umweltatlas-wfs-cca244ae",
+    "title": "Stadtstruktur 2020 (Umweltatlas) - [WFS]",
+    "provider": "Senatsverwaltung für Stadtentwicklung, Bauen und Wohnen Berlin",
+    "license": "https://www.govdata.de/dl-de/zero-2-0",
+    "checked": "2026-12-27"
+  },
+  {
+    "url": "https://daten.berlin.de/datensaetze/digitale-farbige-orthophotos-2025-dop20rgbi-wms-6529de5a",
+    "title": "Digitale farbige Orthophotos 2025 (DOP20RGBI) - [WMS]",
+    "provider": "Senatsverwaltung für Stadtentwicklung, Bauen und Wohnen Berlin",
+    "license": "https://www.govdata.de/dl-de/zero-2-0",
+    "checked": "2026-12-27"
+  },
+  {
+    "url": "https://daten.berlin.de/datensaetze/monitoring-soziale-stadtentwicklung-mss-2025-wfs-67692212",
+    "title": "Monitoring Soziale Stadtentwicklung (MSS) 2025 - [WFS]",
+    "provider": "Senatsverwaltung für Stadtentwicklung, Bauen und Wohnen Berlin",
+    "license": "https://www.govdata.de/dl-de/zero-2-0",
+    "checked": "2026-12-27"
+  }
+]

@@ -1,0 +1,235 @@
+{
+  "regions": {
+    "Berlin": {
+      "eligible": 1648,
+      "excluded": 147,
+      "existing": 201,
+      "noRouteWithinSearch": 119,
+      "air": 341,
+      "missingPET": 88,
+      "MSS": {
+        "2": 1152,
+        "3": 138,
+        "1": 209,
+        "4": 149
+      }
+    },
+    "Charlottenburg-Wilmersdorf": {
+      "eligible": 112,
+      "excluded": 7,
+      "existing": 14,
+      "noRouteWithinSearch": 2,
+      "air": 31,
+      "missingPET": 9,
+      "MSS": {
+        "2": 97,
+        "3": 3,
+        "1": 11,
+        "4": 1
+      }
+    },
+    "Friedrichshain-Kreuzberg": {
+      "eligible": 155,
+      "excluded": 10,
+      "existing": 36,
+      "noRouteWithinSearch": 0,
+      "air": 52,
+      "missingPET": 8,
+      "MSS": {
+        "2": 119,
+        "1": 7,
+        "3": 20,
+        "4": 9
+      }
+    },
+    "Lichtenberg": {
+      "eligible": 151,
+      "excluded": 8,
+      "existing": 30,
+      "noRouteWithinSearch": 0,
+      "air": 49,
+      "missingPET": 4,
+      "MSS": {
+        "2": 102,
+        "1": 19,
+        "4": 20,
+        "3": 10
+      }
+    },
+    "Marzahn-Hellersdorf": {
+      "eligible": 140,
+      "excluded": 10,
+      "existing": 1,
+      "noRouteWithinSearch": 9,
+      "air": 4,
+      "missingPET": 2,
+      "MSS": {
+        "3": 15,
+        "2": 74,
+        "1": 20,
+        "4": 31
+      }
+    },
+    "Mitte": {
+      "eligible": 208,
+      "excluded": 36,
+      "existing": 37,
+      "noRouteWithinSearch": 0,
+      "air": 64,
+      "missingPET": 26,
+      "MSS": {
+        "2": 136,
+        "4": 38,
+        "1": 17,
+        "3": 17
+      }
+    },
+    "Neukölln": {
+      "eligible": 113,
+      "excluded": 7,
+      "existing": 15,
+      "noRouteWithinSearch": 29,
+      "air": 26,
+      "missingPET": 4,
+      "MSS": {
+        "2": 87,
+        "4": 11,
+        "3": 14,
+        "1": 1
+      }
+    },
+    "Pankow": {
+      "eligible": 192,
+      "excluded": 16,
+      "existing": 22,
+      "noRouteWithinSearch": 18,
+      "air": 37,
+      "missingPET": 7,
+      "MSS": {
+        "2": 144,
+        "3": 13,
+        "1": 29,
+        "4": 6
+      }
+    },
+    "Reinickendorf": {
+      "eligible": 77,
+      "excluded": 10,
+      "existing": 6,
+      "noRouteWithinSearch": 8,
+      "air": 10,
+      "missingPET": 6,
+      "MSS": {
+        "2": 36,
+        "4": 8,
+        "3": 20,
+        "1": 13
+      }
+    },
+    "Spandau": {
+      "eligible": 99,
+      "excluded": 12,
+      "existing": 14,
+      "noRouteWithinSearch": 15,
+      "air": 22,
+      "missingPET": 11,
+      "MSS": {
+        "4": 18,
+        "3": 19,
+        "2": 45,
+        "1": 17
+      }
+    },
+    "Steglitz-Zehlendorf": {
+      "eligible": 122,
+      "excluded": 6,
+      "existing": 6,
+      "noRouteWithinSearch": 2,
+      "air": 13,
+      "missingPET": 1,
+      "MSS": {
+        "2": 75,
+        "1": 47
+      }
+    },
+    "Tempelhof-Schöneberg": {
+      "eligible": 137,
+      "excluded": 15,
+      "existing": 15,
+      "noRouteWithinSearch": 18,
+      "air": 23,
+      "missingPET": 7,
+      "MSS": {
+        "2": 114,
+        "1": 13,
+        "3": 7,
+        "4": 3
+      }
+    },
+    "Treptow-Köpenick": {
+      "eligible": 142,
+      "excluded": 10,
+      "existing": 5,
+      "noRouteWithinSearch": 18,
+      "air": 10,
+      "missingPET": 3,
+      "MSS": {
+        "2": 123,
+        "1": 15,
+        "4": 4
+      }
+    }
+  },
+  "raw": 1886,
+  "dedicated": 1795,
+  "nonDedicated": 91,
+  "missingPIT": 0,
+  "duplicatePIT": 0,
+  "water": 219,
+  "restricted": 8,
+  "waterOutside": 15,
+  "segments": 208250,
+  "excludedSegments": 944,
+  "km": 11688.492071976452,
+  "components": 35,
+  "largestNodes": 189791,
+  "crossDistrict": 4,
+  "playGap": {
+    "median": 18.399620364476576,
+    "P90": 47.21495539853001,
+    "maximum": 235.79839931988855,
+    "within": {
+      "30": 1365,
+      "50": 1648,
+      "75": 1746
+    }
+  },
+  "waterGap": {
+    "median": 3.685432754893349,
+    "P90": 23.08864246473945,
+    "maximum": 819.6075423492607,
+    "within": {
+      "30": 212,
+      "50": 219,
+      "75": 225
+    }
+  },
+  "cellGap": {
+    "median": 17.548128164955607,
+    "P90": 53.003703649199096,
+    "maximum": 2067.145518682441,
+    "within": {
+      "30": 28265,
+      "50": 35970,
+      "75": 39147
+    }
+  },
+  "population": 3595261,
+  "linked": 3289464,
+  "unclassifiedZones": 7,
+  "low": [
+    "Marzahn-Hellersdorf",
+    "Treptow-Köpenick",
+    "Steglitz-Zehlendorf"
+  ]
+}
