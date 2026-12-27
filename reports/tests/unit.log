@@ -1,0 +1,206 @@
+
+> stadtquelle-berlin@1.0.0 test
+> tsx --test tests/*.test.ts
+
+TAP version 13
+# Subtest: numbered dots follow the cursor within a bounded range and return on leave
+ok 1 - numbered dots follow the cursor within a bounded range and return on leave
+  ---
+  duration_ms: 1.292625
+  type: 'test'
+  ...
+# Subtest: touch does not trigger a magnetic hover and cancellation clears it
+ok 2 - touch does not trigger a magnetic hover and cancellation clears it
+  ---
+  duration_ms: 0.122083
+  type: 'test'
+  ...
+# Subtest: Referenzlauf
+ok 3 - Referenzlauf
+  ---
+  duration_ms: 62.316375
+  type: 'test'
+  ...
+# Subtest: Berlin – 4 Ziele und alle Weggrenzen
+ok 4 - Berlin – 4 Ziele und alle Weggrenzen
+  ---
+  duration_ms: 1.21175
+  type: 'test'
+  ...
+# Subtest: Charlottenburg-Wilmersdorf – 4 Ziele und alle Weggrenzen
+ok 5 - Charlottenburg-Wilmersdorf – 4 Ziele und alle Weggrenzen
+  ---
+  duration_ms: 0.82875
+  type: 'test'
+  ...
+# Subtest: Friedrichshain-Kreuzberg – 4 Ziele und alle Weggrenzen
+ok 6 - Friedrichshain-Kreuzberg – 4 Ziele und alle Weggrenzen
+  ---
+  duration_ms: 0.806
+  type: 'test'
+  ...
+# Subtest: Lichtenberg – 4 Ziele und alle Weggrenzen
+ok 7 - Lichtenberg – 4 Ziele und alle Weggrenzen
+  ---
+  duration_ms: 0.541542
+  type: 'test'
+  ...
+# Subtest: Marzahn-Hellersdorf – 4 Ziele und alle Weggrenzen
+ok 8 - Marzahn-Hellersdorf – 4 Ziele und alle Weggrenzen
+  ---
+  duration_ms: 0.600542
+  type: 'test'
+  ...
+# Subtest: Mitte – 4 Ziele und alle Weggrenzen
+ok 9 - Mitte – 4 Ziele und alle Weggrenzen
+  ---
+  duration_ms: 0.808417
+  type: 'test'
+  ...
+# Subtest: Neukölln – 4 Ziele und alle Weggrenzen
+ok 10 - Neukölln – 4 Ziele und alle Weggrenzen
+  ---
+  duration_ms: 0.58
+  type: 'test'
+  ...
+# Subtest: Pankow – 4 Ziele und alle Weggrenzen
+ok 11 - Pankow – 4 Ziele und alle Weggrenzen
+  ---
+  duration_ms: 1.043041
+  type: 'test'
+  ...
+# Subtest: Reinickendorf – 4 Ziele und alle Weggrenzen
+ok 12 - Reinickendorf – 4 Ziele und alle Weggrenzen
+  ---
+  duration_ms: 0.961583
+  type: 'test'
+  ...
+# Subtest: Spandau – 4 Ziele und alle Weggrenzen
+ok 13 - Spandau – 4 Ziele und alle Weggrenzen
+  ---
+  duration_ms: 0.518875
+  type: 'test'
+  ...
+# Subtest: Steglitz-Zehlendorf – 4 Ziele und alle Weggrenzen
+ok 14 - Steglitz-Zehlendorf – 4 Ziele und alle Weggrenzen
+  ---
+  duration_ms: 0.303042
+  type: 'test'
+  ...
+# Subtest: Tempelhof-Schöneberg – 4 Ziele und alle Weggrenzen
+ok 15 - Tempelhof-Schöneberg – 4 Ziele und alle Weggrenzen
+  ---
+  duration_ms: 0.305083
+  type: 'test'
+  ...
+# Subtest: Treptow-Köpenick – 4 Ziele und alle Weggrenzen
+ok 16 - Treptow-Köpenick – 4 Ziele und alle Weggrenzen
+  ---
+  duration_ms: 0.306916
+  type: 'test'
+  ...
+# Subtest: Leere Menge, Randwerte, Doppelzählung, Gebiet, Bestand und fehlender Weg
+ok 17 - Leere Menge, Randwerte, Doppelzählung, Gebiet, Bestand und fehlender Weg
+  ---
+  duration_ms: 0.194
+  type: 'test'
+  ...
+# Subtest: Nahe Teilflächen werden bei beiden Prüfabständen genau einmal gruppiert
+ok 18 - Nahe Teilflächen werden bei beiden Prüfabständen genau einmal gruppiert
+  ---
+  duration_ms: 0.467291
+  type: 'test'
+  ...
+# Subtest: Referenz für die Wohnzahlen aus separater Netzberechnung
+ok 19 - Referenz für die Wohnzahlen aus separater Netzberechnung
+  ---
+  duration_ms: 0.194041
+  type: 'test'
+  ...
+# Subtest: Wohnzelle zählt einmal und scheidet beim Erreichen des Bestands aus
+ok 20 - Wohnzelle zählt einmal und scheidet beim Erreichen des Bestands aus
+  ---
+  duration_ms: 0.077541
+  type: 'test'
+  ...
+# Subtest: Boxhagener Platz im Wohnplan hat keinen gleichwertigen Ersatz
+ok 21 - Boxhagener Platz im Wohnplan hat keinen gleichwertigen Ersatz
+  ---
+  duration_ms: 19.28
+  type: 'test'
+  ...
+# Subtest: Acht Berliner Lösungen vor dem letzten Gleichstand
+ok 22 - Acht Berliner Lösungen vor dem letzten Gleichstand
+  ---
+  duration_ms: 0.67425
+  type: 'test'
+  ...
+# Subtest: Herkunftsbezirk und Vorschlagsbezirk sind getrennt
+ok 23 - Herkunftsbezirk und Vorschlagsbezirk sind getrennt
+  ---
+  duration_ms: 0.223208
+  type: 'test'
+  ...
+# Subtest: Links erhalten Auswahl, Kriterien, Filter, Ebenen und Ausschnitt
+ok 24 - Links erhalten Auswahl, Kriterien, Filter, Ebenen und Ausschnitt
+  ---
+  duration_ms: 1.866
+  type: 'test'
+  ...
+# Subtest: Veraltete oder ungültige Ortslinks markieren keine unbeteiligte Fläche
+ok 25 - Veraltete oder ungültige Ortslinks markieren keine unbeteiligte Fläche
+  ---
+  duration_ms: 0.53125
+  type: 'test'
+  ...
+# Subtest: Gebietsfilter und Mehrfachauswahl gelten auch in der Wohnkurve
+ok 26 - Gebietsfilter und Mehrfachauswahl gelten auch in der Wohnkurve
+  ---
+  duration_ms: 15.779333
+  type: 'test'
+  ...
+# Subtest: Überlappungen richten sich nach dem ausgewählten Ziel
+ok 27 - Überlappungen richten sich nach dem ausgewählten Ziel
+  ---
+  duration_ms: 0.1495
+  type: 'test'
+  ...
+# Subtest: Umweg erst nach dem Subtrahieren runden und kurze Wege kennzeichnen
+ok 28 - Umweg erst nach dem Subtrahieren runden und kurze Wege kennzeichnen
+  ---
+  duration_ms: 0.096542
+  type: 'test'
+  ...
+# Subtest: 1.300 eigene Pläne mit einer bis fünf Stationen, fünf Weggrenzen
+ok 29 - 1.300 eigene Pläne mit einer bis fünf Stationen, fünf Weggrenzen
+  ---
+  duration_ms: 62.362166
+  type: 'test'
+  ...
+# Subtest: All certified scenarios agree with browser unions and stable links
+ok 30 - All certified scenarios agree with browser unions and stable links
+  ---
+  duration_ms: 111.286875
+  type: 'test'
+  ...
+# Subtest: Legacy, unequal resources, unsupported schema, K, radius and comparison restoration
+ok 31 - Legacy, unequal resources, unsupported schema, K, radius and comparison restoration
+  ---
+  duration_ms: 1.286792
+  type: 'test'
+  ...
+# Subtest: Fixed stock, unknown MSS and precise boundary with overlap
+ok 32 - Fixed stock, unknown MSS and precise boundary with overlap
+  ---
+  duration_ms: 0.187583
+  type: 'test'
+  ...
+1..32
+# tests 32
+# suites 0
+# pass 32
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 520.723708

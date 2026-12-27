@@ -1,0 +1,5 @@
+Verified 139 detours, 8255 mapped cells and 20728 candidate-to-cell distances.
+Verified 260 scenarios against 208250 walking segments, 1648 sites, 219 fountains and 35970 census cells.
+Checked 396 policy and budget scores
+Checked 10 expanded plans
+Checked 20 curve points, 325 greedy scores and 8 variants

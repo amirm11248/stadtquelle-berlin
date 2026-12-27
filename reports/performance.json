@@ -1,0 +1,129 @@
+{
+  "platform": "darwin",
+  "release": "27.3.0",
+  "cpu": "Apple M1",
+  "chrome": "159.0.8154.113",
+  "protocol": "Cold cache. Chrome CDP 40 ms latency, 20 Mbps down, 10 Mbps up, native CPU, localhost Vite preview. Start at shared Reach map. Record when first marker and list item appear. Measure Heat press and pressed state after.",
+  "samples": [
+    {
+      "label": "baseline",
+      "run": 1,
+      "width": 1440,
+      "readyMs": 939,
+      "switchMs": 127,
+      "requests": 18,
+      "decodedBytes": 3872231,
+      "transferBytes": 1034560
+    },
+    {
+      "label": "candidate",
+      "run": 1,
+      "width": 1440,
+      "readyMs": 809,
+      "switchMs": 103,
+      "requests": 20,
+      "decodedBytes": 3984202,
+      "transferBytes": 1053126
+    },
+    {
+      "label": "baseline",
+      "run": 1,
+      "width": 390,
+      "readyMs": 792,
+      "switchMs": 96,
+      "requests": 18,
+      "decodedBytes": 3872231,
+      "transferBytes": 1034560
+    },
+    {
+      "label": "candidate",
+      "run": 1,
+      "width": 390,
+      "readyMs": 812,
+      "switchMs": 91,
+      "requests": 20,
+      "decodedBytes": 3984202,
+      "transferBytes": 1053126
+    },
+    {
+      "label": "baseline",
+      "run": 2,
+      "width": 1440,
+      "readyMs": 785,
+      "switchMs": 92,
+      "requests": 18,
+      "decodedBytes": 3872231,
+      "transferBytes": 1034560
+    },
+    {
+      "label": "candidate",
+      "run": 2,
+      "width": 1440,
+      "readyMs": 786,
+      "switchMs": 102,
+      "requests": 20,
+      "decodedBytes": 3984202,
+      "transferBytes": 1053126
+    },
+    {
+      "label": "baseline",
+      "run": 2,
+      "width": 390,
+      "readyMs": 791,
+      "switchMs": 88,
+      "requests": 18,
+      "decodedBytes": 3872231,
+      "transferBytes": 1034560
+    },
+    {
+      "label": "candidate",
+      "run": 2,
+      "width": 390,
+      "readyMs": 840,
+      "switchMs": 89,
+      "requests": 20,
+      "decodedBytes": 3984202,
+      "transferBytes": 1053126
+    },
+    {
+      "label": "baseline",
+      "run": 3,
+      "width": 1440,
+      "readyMs": 785,
+      "switchMs": 105,
+      "requests": 18,
+      "decodedBytes": 3872231,
+      "transferBytes": 1034560
+    },
+    {
+      "label": "candidate",
+      "run": 3,
+      "width": 1440,
+      "readyMs": 796,
+      "switchMs": 95,
+      "requests": 20,
+      "decodedBytes": 3984202,
+      "transferBytes": 1053126
+    },
+    {
+      "label": "baseline",
+      "run": 3,
+      "width": 390,
+      "readyMs": 776,
+      "switchMs": 101,
+      "requests": 18,
+      "decodedBytes": 3872231,
+      "transferBytes": 1034560
+    },
+    {
+      "label": "candidate",
+      "run": 3,
+      "width": 390,
+      "readyMs": 838,
+      "switchMs": 113,
+      "requests": 20,
+      "decodedBytes": 3984202,
+      "transferBytes": 1053126
+    }
+  ]
+}

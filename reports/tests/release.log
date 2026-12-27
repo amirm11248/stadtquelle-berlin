@@ -1,0 +1,255 @@
+
+> stadtquelle-berlin@1.0.0 release
+> npm test && npm run build && node scripts/release.mjs
+
+
+> stadtquelle-berlin@1.0.0 test
+> tsx --test tests/*.test.ts
+
+TAP version 13
+# Subtest: numbered dots follow the cursor within a bounded range and return on leave
+ok 1 - numbered dots follow the cursor within a bounded range and return on leave
+  ---
+  duration_ms: 0.612167
+  type: 'test'
+  ...
+# Subtest: touch does not trigger a magnetic hover and cancellation clears it
+ok 2 - touch does not trigger a magnetic hover and cancellation clears it
+  ---
+  duration_ms: 0.1015
+  type: 'test'
+  ...
+# Subtest: Referenzlauf
+ok 3 - Referenzlauf
+  ---
+  duration_ms: 60.25725
+  type: 'test'
+  ...
+# Subtest: Berlin – 4 Ziele und alle Weggrenzen
+ok 4 - Berlin – 4 Ziele und alle Weggrenzen
+  ---
+  duration_ms: 1.101875
+  type: 'test'
+  ...
+# Subtest: Charlottenburg-Wilmersdorf – 4 Ziele und alle Weggrenzen
+ok 5 - Charlottenburg-Wilmersdorf – 4 Ziele und alle Weggrenzen
+  ---
+  duration_ms: 0.777916
+  type: 'test'
+  ...
+# Subtest: Friedrichshain-Kreuzberg – 4 Ziele und alle Weggrenzen
+ok 6 - Friedrichshain-Kreuzberg – 4 Ziele und alle Weggrenzen
+  ---
+  duration_ms: 0.990917
+  type: 'test'
+  ...
+# Subtest: Lichtenberg – 4 Ziele und alle Weggrenzen
+ok 7 - Lichtenberg – 4 Ziele und alle Weggrenzen
+  ---
+  duration_ms: 0.546
+  type: 'test'
+  ...
+# Subtest: Marzahn-Hellersdorf – 4 Ziele und alle Weggrenzen
+ok 8 - Marzahn-Hellersdorf – 4 Ziele und alle Weggrenzen
+  ---
+  duration_ms: 0.605917
+  type: 'test'
+  ...
+# Subtest: Mitte – 4 Ziele und alle Weggrenzen
+ok 9 - Mitte – 4 Ziele und alle Weggrenzen
+  ---
+  duration_ms: 0.72375
+  type: 'test'
+  ...
+# Subtest: Neukölln – 4 Ziele und alle Weggrenzen
+ok 10 - Neukölln – 4 Ziele und alle Weggrenzen
+  ---
+  duration_ms: 0.6095
+  type: 'test'
+  ...
+# Subtest: Pankow – 4 Ziele und alle Weggrenzen
+ok 11 - Pankow – 4 Ziele und alle Weggrenzen
+  ---
+  duration_ms: 0.845625
+  type: 'test'
+  ...
+# Subtest: Reinickendorf – 4 Ziele und alle Weggrenzen
+ok 12 - Reinickendorf – 4 Ziele und alle Weggrenzen
+  ---
+  duration_ms: 1.054583
+  type: 'test'
+  ...
+# Subtest: Spandau – 4 Ziele und alle Weggrenzen
+ok 13 - Spandau – 4 Ziele und alle Weggrenzen
+  ---
+  duration_ms: 0.573584
+  type: 'test'
+  ...
+# Subtest: Steglitz-Zehlendorf – 4 Ziele und alle Weggrenzen
+ok 14 - Steglitz-Zehlendorf – 4 Ziele und alle Weggrenzen
+  ---
+  duration_ms: 0.332625
+  type: 'test'
+  ...
+# Subtest: Tempelhof-Schöneberg – 4 Ziele und alle Weggrenzen
+ok 15 - Tempelhof-Schöneberg – 4 Ziele und alle Weggrenzen
+  ---
+  duration_ms: 0.579542
+  type: 'test'
+  ...
+# Subtest: Treptow-Köpenick – 4 Ziele und alle Weggrenzen
+ok 16 - Treptow-Köpenick – 4 Ziele und alle Weggrenzen
+  ---
+  duration_ms: 0.340625
+  type: 'test'
+  ...
+# Subtest: Leere Menge, Randwerte, Doppelzählung, Gebiet, Bestand und fehlender Weg
+ok 17 - Leere Menge, Randwerte, Doppelzählung, Gebiet, Bestand und fehlender Weg
+  ---
+  duration_ms: 0.195583
+  type: 'test'
+  ...
+# Subtest: Nahe Teilflächen werden bei beiden Prüfabständen genau einmal gruppiert
+ok 18 - Nahe Teilflächen werden bei beiden Prüfabständen genau einmal gruppiert
+  ---
+  duration_ms: 0.406416
+  type: 'test'
+  ...
+# Subtest: Referenz für die Wohnzahlen aus separater Netzberechnung
+ok 19 - Referenz für die Wohnzahlen aus separater Netzberechnung
+  ---
+  duration_ms: 0.163667
+  type: 'test'
+  ...
+# Subtest: Wohnzelle zählt einmal und scheidet beim Erreichen des Bestands aus
+ok 20 - Wohnzelle zählt einmal und scheidet beim Erreichen des Bestands aus
+  ---
+  duration_ms: 0.065834
+  type: 'test'
+  ...
+# Subtest: Boxhagener Platz im Wohnplan hat keinen gleichwertigen Ersatz
+ok 21 - Boxhagener Platz im Wohnplan hat keinen gleichwertigen Ersatz
+  ---
+  duration_ms: 20.221875
+  type: 'test'
+  ...
+# Subtest: Acht Berliner Lösungen vor dem letzten Gleichstand
+ok 22 - Acht Berliner Lösungen vor dem letzten Gleichstand
+  ---
+  duration_ms: 0.769417
+  type: 'test'
+  ...
+# Subtest: Herkunftsbezirk und Vorschlagsbezirk sind getrennt
+ok 23 - Herkunftsbezirk und Vorschlagsbezirk sind getrennt
+  ---
+  duration_ms: 0.318084
+  type: 'test'
+  ...
+# Subtest: Links erhalten Auswahl, Kriterien, Filter, Ebenen und Ausschnitt
+ok 24 - Links erhalten Auswahl, Kriterien, Filter, Ebenen und Ausschnitt
+  ---
+  duration_ms: 1.999792
+  type: 'test'
+  ...
+# Subtest: Veraltete oder ungültige Ortslinks markieren keine unbeteiligte Fläche
+ok 25 - Veraltete oder ungültige Ortslinks markieren keine unbeteiligte Fläche
+  ---
+  duration_ms: 0.523417
+  type: 'test'
+  ...
+# Subtest: Gebietsfilter und Mehrfachauswahl gelten auch in der Wohnkurve
+ok 26 - Gebietsfilter und Mehrfachauswahl gelten auch in der Wohnkurve
+  ---
+  duration_ms: 15.469084
+  type: 'test'
+  ...
+# Subtest: Überlappungen richten sich nach dem ausgewählten Ziel
+ok 27 - Überlappungen richten sich nach dem ausgewählten Ziel
+  ---
+  duration_ms: 0.14525
+  type: 'test'
+  ...
+# Subtest: Umweg erst nach dem Subtrahieren runden und kurze Wege kennzeichnen
+ok 28 - Umweg erst nach dem Subtrahieren runden und kurze Wege kennzeichnen
+  ---
+  duration_ms: 0.084042
+  type: 'test'
+  ...
+# Subtest: 1.300 eigene Pläne mit einer bis fünf Stationen, fünf Weggrenzen
+ok 29 - 1.300 eigene Pläne mit einer bis fünf Stationen, fünf Weggrenzen
+  ---
+  duration_ms: 69.579
+  type: 'test'
+  ...
+# Subtest: All certified scenarios agree with browser unions and stable links
+ok 30 - All certified scenarios agree with browser unions and stable links
+  ---
+  duration_ms: 115.782375
+  type: 'test'
+  ...
+# Subtest: Legacy, unequal resources, unsupported schema, K, radius and comparison restoration
+ok 31 - Legacy, unequal resources, unsupported schema, K, radius and comparison restoration
+  ---
+  duration_ms: 1.323792
+  type: 'test'
+  ...
+# Subtest: Fixed stock, unknown MSS and precise boundary with overlap
+ok 32 - Fixed stock, unknown MSS and precise boundary with overlap
+  ---
+  duration_ms: 0.178125
+  type: 'test'
+  ...
+1..32
+# tests 32
+# suites 0
+# pass 32
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 428.959833
+
+> stadtquelle-berlin@1.0.0 prebuild
+> node scripts/package.mjs
+
+
+> stadtquelle-berlin@1.0.0 build
+> tsc --noEmit && vite build
+
+vite v8.4.4 building client environment for production...
+transforming...
+✓ 3632 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                                2.26 kB │ gzip:   1.06 kB
+dist/assets/figtree-latin-ext-500-normal-Du0rIuHj.woff2        6.15 kB
+dist/assets/figtree-latin-ext-700-normal-CS4sQkGV.woff2        6.17 kB
+dist/assets/figtree-latin-ext-400-normal-CXAzuTZb.woff2        6.18 kB
+dist/assets/figtree-latin-ext-600-normal-DJlfifZj.woff2        6.24 kB
+dist/assets/geist-cyrillic-ext-wght-normal-DjL33-gN.woff2      7.42 kB
+dist/assets/geist-vietnamese-wght-normal-6IgcOCM7.woff2        8.00 kB
+dist/assets/figtree-latin-700-normal-th6qEP7c.woff2           11.37 kB
+dist/assets/figtree-latin-400-normal-g7Dtegnw.woff2           11.38 kB
+dist/assets/figtree-latin-500-normal-BWnGEVsr.woff2           11.43 kB
+dist/assets/figtree-latin-600-normal-Cv_xCTDl.woff2           11.54 kB
+dist/assets/geist-cyrillic-wght-normal-BEAKL7Jp.woff2         15.08 kB
+dist/assets/geist-latin-ext-wght-normal-DC-KSUi6.woff2        16.51 kB
+dist/assets/geist-latin-wght-normal-BgDaEnEv.woff2            29.40 kB
+dist/assets/maplibre-gl-worker-jh4wzPN8.js                   524.03 kB
+dist/assets/leaflet-vh-t_kPv.css                              15.09 kB │ gzip:   6.36 kB
+dist/assets/maplibre-gl-Do8bDHir.css                          71.24 kB │ gzip:  10.25 kB
+dist/assets/index-iApWKAYG.css                               462.51 kB │ gzip:  74.31 kB
+dist/assets/cutText-DAoo0j1E.js                                1.27 kB │ gzip:   0.71 kB
+dist/assets/Tooltip-BEj-O5RD.js                                3.15 kB │ gzip:   1.36 kB
+dist/assets/leaflet-src-_nBdmrhh.js                          148.28 kB │ gzip:  43.13 kB
+dist/assets/Sensitivity-u52oY4Ik.js                          501.06 kB │ gzip: 170.69 kB
+dist/assets/index-DVdTpdmT.js                                802.58 kB │ gzip: 264.27 kB
+dist/assets/maplibre-gl-BVX3MDea.js                        1,124.94 kB │ gzip: 307.99 kB
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 945ms
+StadtQuelle-Berlin-Web.zip 346 Dateien geprüft.

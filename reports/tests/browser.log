@@ -1,0 +1,13 @@
+
+> stadtquelle-berlin@1.0.0 test:browser
+> node tests/browser.mjs
+
+Umweg, überlappende Wohnzellen und kurze Wege geprüft.
+Tastatur, Wohnziel, CSV mit Koordinaten und geteilter Vergleich geprüft.
+Mobile Auswahl, Rückgängig und Vergleich geprüft.
+Sprache, Darstellung, gespeicherte Auswahl und englische CSV geprüft.
+Alle 52 Vorschläge geprüft bei 1440 px DE
+Alle 52 Vorschläge geprüft bei 320 px DE
+Alle 52 Vorschläge geprüft bei 320 px EN
+Ergebnistabelle ohne JavaScript geprüft. DE
+Ergebnistabelle ohne JavaScript geprüft. EN

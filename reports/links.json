@@ -1,0 +1,205 @@
+[
+  {
+    "url": "https://amirm11248.github.io/stadtquelle-berlin/",
+    "http": 200,
+    "kind": "response",
+    "size": 2152,
+    "timestamp": "2026-12-27T12:17:52.002887+00:00"
+  },
+  {
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "http": 200,
+    "kind": "response",
+    "size": 32750,
+    "timestamp": "2026-12-27T12:17:51.984263+00:00"
+  },
+  {
+    "url": "https://daten.berlin.de/datensaetze/alkis-berlin-bezirke-wfs-ced31d7d",
+    "http": 403,
+    "kind": "challenge",
+    "size": 2183,
+    "timestamp": "2026-12-27T12:17:52.029535+00:00"
+  },
+  {
+    "url": "https://daten.berlin.de/datensaetze/digitale-farbige-orthophotos-2025-dop20rgbi-wms-6529de5a",
+    "http": 403,
+    "kind": "challenge",
+    "size": 2183,
+    "timestamp": "2026-12-27T12:17:52.016962+00:00"
+  },
+  {
+    "url": "https://daten.berlin.de/datensaetze/fussgangernetz-wfs-f1995e5e",
+    "http": 403,
+    "kind": "challenge",
+    "size": 2183,
+    "timestamp": "2026-12-27T12:17:52.082504+00:00"
+  },
+  {
+    "url": "https://daten.berlin.de/datensaetze/grunanlagenbestand-berlin-einschliesslich-der-offentlichen-spielplatze-wfs-737fd0a4",
+    "http": 403,
+    "kind": "challenge",
+    "size": 2183,
+    "timestamp": "2026-12-27T12:17:52.084942+00:00"
+  },
+  {
+    "url": "https://daten.berlin.de/datensaetze/klimaanalysekarten-2022-umweltatlas-wfs-255aead2",
+    "http": 403,
+    "kind": "challenge",
+    "size": 2183,
+    "timestamp": "2026-12-27T12:17:52.098008+00:00"
+  },
+  {
+    "url": "https://daten.berlin.de/datensaetze/monitoring-soziale-stadtentwicklung-mss-2025-wfs-67692212",
+    "http": 403,
+    "kind": "challenge",
+    "size": 2183,
+    "timestamp": "2026-12-27T12:17:52.108537+00:00"
+  },
+  {
+    "url": "https://daten.berlin.de/datensaetze/stadtstruktur-2020-umweltatlas-wfs-cca244ae",
+    "http": 403,
+    "kind": "challenge",
+    "size": 2183,
+    "timestamp": "2026-12-27T12:17:52.169968+00:00"
+  },
+  {
+    "url": "https://daten.berlin.de/datensaetze/trinkwasserbrunnen-wfs-47dba2c3",
+    "http": 403,
+    "kind": "challenge",
+    "size": 2183,
+    "timestamp": "2026-12-27T12:17:52.179177+00:00"
+  },
+  {
+    "url": "https://daten.berlin.de/datensaetze/ubergeordnetes-strassennetz-bestand-wfs-bd47aaa2",
+    "http": 403,
+    "kind": "challenge",
+    "size": 2183,
+    "timestamp": "2026-12-27T12:17:52.191407+00:00"
+  },
+  {
+    "url": "https://gdi.berlin.de/services/wfs/alkis_bezirke?service=WFS&request=GetCapabilities",
+    "http": 200,
+    "kind": "response",
+    "size": 95318,
+    "timestamp": "2026-12-27T12:17:52.237434+00:00"
+  },
+  {
+    "url": "https://gdi.berlin.de/services/wfs/fussgaengernetz?service=WFS&request=GetCapabilities",
+    "http": 200,
+    "kind": "response",
+    "size": 96479,
+    "timestamp": "2026-12-27T12:17:52.298327+00:00"
+  },
+  {
+    "url": "https://gdi.berlin.de/services/wfs/gruenanlagen?service=WFS&request=GetCapabilities",
+    "http": 200,
+    "kind": "response",
+    "size": 97473,
+    "timestamp": "2026-12-27T12:17:52.307884+00:00"
+  },
+  {
+    "url": "https://gdi.berlin.de/services/wfs/mss_2025?service=WFS&request=GetCapabilities",
+    "http": 200,
+    "kind": "response",
+    "size": 102609,
+    "timestamp": "2026-12-27T12:17:52.329829+00:00"
+  },
+  {
+    "url": "https://gdi.berlin.de/services/wfs/strnetz?service=WFS&request=GetCapabilities",
+    "http": 200,
+    "kind": "response",
+    "size": 96205,
+    "timestamp": "2026-12-27T12:17:52.366403+00:00"
+  },
+  {
+    "url": "https://gdi.berlin.de/services/wfs/trinkwasserbrunnen?service=WFS&request=GetCapabilities",
+    "http": 200,
+    "kind": "response",
+    "size": 95841,
+    "timestamp": "2026-12-27T12:17:52.425968+00:00"
+  },
+  {
+    "url": "https://gdi.berlin.de/services/wfs/ua_klimaanalyse_2022?service=WFS&request=GetCapabilities",
+    "http": 200,
+    "kind": "response",
+    "size": 145319,
+    "timestamp": "2026-12-27T12:17:52.486722+00:00"
+  },
+  {
+    "url": "https://gdi.berlin.de/services/wfs/ua_stadtstruktur_2020?service=WFS&request=GetCapabilities",
+    "http": 200,
+    "kind": "response",
+    "size": 98496,
+    "timestamp": "2026-12-27T12:17:52.454729+00:00"
+  },
+  {
+    "url": "https://github.com/amirm11248/stadtquelle-berlin",
+    "http": 200,
+    "kind": "response",
+    "size": 285540,
+    "timestamp": "2026-12-27T12:17:53.170803+00:00"
+  },
+  {
+    "url": "https://www.berlin.de/moderne-verwaltung/e-government/faq-_-open-data-ideenwettbewerb-berlin-2026-27.pdf?ts=1796393952",
+    "http": 200,
+    "kind": "response",
+    "size": 269259,
+    "timestamp": "2026-12-27T12:17:52.606287+00:00"
+  },
+  {
+    "url": "https://www.berlin.de/moderne-verwaltung/e-government/neu__einreichungsformular_open-data-ideenwettbewerb_berlin_1_.docx?ts=1796393953",
+    "http": 200,
+    "kind": "response",
+    "size": 2062122,
+    "timestamp": "2026-12-27T12:17:52.682941+00:00"
+  },
+  {
+    "url": "https://www.berlin.de/moderne-verwaltung/e-government/open-data-wettbewerb-1730431.php",
+    "http": 200,
+    "kind": "response",
+    "size": 49713,
+    "timestamp": "2026-12-27T12:17:52.713635+00:00"
+  },
+  {
+    "url": "https://www.bwb.de/de/trinkbrunnen.php",
+    "http": 200,
+    "kind": "response",
+    "size": 103594,
+    "timestamp": "2026-12-27T12:17:52.812014+00:00"
+  },
+  {
+    "url": "https://www.destatis.de/DE/Themen/Gesellschaft-Umwelt/Bevoelkerung/Zensus2022/_publikationen.html",
+    "http": 200,
+    "kind": "response",
+    "size": 158950,
+    "timestamp": "2026-12-27T12:17:53.390000+00:00"
+  },
+  {
+    "url": "https://www.destatis.de/static/DE/zensus/gitterdaten/Zensus2022_Bevoelkerungszahl.zip",
+    "http": 200,
+    "kind": "response",
+    "size": 18501524,
+    "timestamp": "2026-12-27T12:17:53.388974+00:00"
+  },
+  {
+    "url": "https://www.govdata.de/dl-de/by-2-0",
+    "http": 200,
+    "kind": "response",
+    "size": 32078,
+    "timestamp": "2026-12-27T12:17:53.099072+00:00"
+  },
+  {
+    "url": "https://www.govdata.de/dl-de/zero-2-0",
+    "http": 200,
+    "kind": "response",
+    "size": 28681,
+    "timestamp": "2026-12-27T12:17:53.389831+00:00"
+  },
+  {
+    "url": "https://www.statistik-berlin-brandenburg.de/news/2024/zensus-melderegister/",
+    "http": 200,
+    "kind": "response",
+    "size": 45177,
+    "timestamp": "2026-12-27T12:17:53.437176+00:00"
+  }
+]
