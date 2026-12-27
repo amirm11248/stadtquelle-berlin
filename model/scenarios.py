@@ -76,6 +76,12 @@ def union(ids, a, h, margin=20, pop=None):
 
 
 def optimize(a, h, k, fields, floor=0, margin=20, exact=False, pop=None):
+    if k < 0 or (exact and k > len(a)):
+        raise ValueError("Invalid budget")
+    if not a:
+        if floor:
+            raise ValueError("Empty scope cannot meet floor")
+        return [], union([], a, h, margin, pop), []
     # Combine demands having identical supporting sites. Singletons are linear in x.
     ids = list(a)
     n = len(ids)

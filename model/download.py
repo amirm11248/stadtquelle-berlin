@@ -18,7 +18,7 @@ layers = {
 
 
 def fetch(key):
-    layer = layers[key]
+    layer = "mss_2025:mss2025_indizes_542" if key == "mss" else layers[key]
     base = "https://gdi.berlin.de/services/wfs/" + layer.split(":")[0]
     url = f"{base}?service=WFS&version=2.0.0&request=GetFeature&typeNames={layer}&outputFormat=application/json&srsName=EPSG:25833"
     file = Path(".cache", key + ".json")

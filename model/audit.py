@@ -387,6 +387,38 @@ q = dict(
 write("data-quality", q)
 b = json.loads((public / "budgets.json").read_text())
 assert b["low"] == low and b["version"] == published["version"]
+
+
+def score(sub, d, margin=20):
+    pool = {}
+    for u in sub:
+        for i, r in walks[u].items():
+            if r <= 300 < baseline.get(i, np.inf):
+                pool[i] = min(pool.get(i, 301), r)
+    js = [
+        lookup[i]
+        for i in pool
+        if i in lookup and d in ("Berlin", props(play[i])["bezirkname"])
+    ]
+    return dict(
+        total=len(js),
+        warm=sum((sites[j]["pet"] or 0) >= 35 for j in js),
+        missing=sum(sites[j]["pet"] is None for j in js),
+        Q=sum(pool[play_ids[j]] <= 300 - margin for j in js),
+        E=sum(classes[j] in [3, 4] for j in js),
+        U=sum(sites[j]["district"] in low for j in js),
+        unknown=sum(classes[j] is None for j in js),
+        residents=int(
+            sum(
+                people[i - first_home]
+                for i in pool
+                if i in home_district and d in ("Berlin", home_district[i])
+            )
+        ),
+        fine=sum(round(100 * max(0, (sites[j]["pet"] or 0) - 35)) for j in js),
+    )
+
+
 verified = []
 seenKeys = set()
 cert = json.loads(Path("reports/certificates.json").read_text())
@@ -400,36 +432,7 @@ for row in csv.DictReader(open("reports/scenarios.csv")):
         d in ("Berlin", sites[j]["district"]) for j in ids
     )
 
-    def score(sub):
-        pool = {}
-        for u in sub:
-            for i, r in walks[u].items():
-                if r <= 300 < baseline.get(i, np.inf):
-                    pool[i] = min(pool.get(i, 301), r)
-        js = [
-            lookup[i]
-            for i in pool
-            if i in lookup and d in ("Berlin", props(play[i])["bezirkname"])
-        ]
-        return dict(
-            total=len(js),
-            warm=sum((sites[j]["pet"] or 0) >= 35 for j in js),
-            missing=sum(sites[j]["pet"] is None for j in js),
-            Q=sum(pool[play_ids[j]] <= 300 - int(row["margin"]) for j in js),
-            E=sum(classes[j] in [3, 4] for j in js),
-            U=sum(sites[j]["district"] in low for j in js),
-            unknown=sum(classes[j] is None for j in js),
-            residents=int(
-                sum(
-                    people[i - first_home]
-                    for i in pool
-                    if i in home_district and d in ("Berlin", home_district[i])
-                )
-            ),
-            fine=sum(round(100 * max(0, (sites[j]["pet"] or 0) - 35)) for j in js),
-        )
-
-    values = score(ids)
+    values = score(ids, d, int(row["margin"]))
     assert all(int(row[f]) == v for f, v in values.items()), (key, values)
     for name, val, bound, gap, status, _ in cert[key]:
         assert (
@@ -452,7 +455,7 @@ for row in csv.DictReader(open("reports/scenarios.csv")):
         )
     losses = []
     for i in ids:
-        rest = score([j for j in ids if j != i])
+        rest = score([j for j in ids if j != i], d, int(row["margin"]))
         losses.append(
             [
                 i,
@@ -552,3 +555,40 @@ for step in [50, 25]:
         expanded_checks[f"{step}/{goal}"] = js
 write("expanded-checks", expanded_checks)
 print("Checked", len(expanded_checks), "expanded plans")
+
+curve = json.loads(Path("reports/curve.json").read_text())
+numbers = json.loads((public / "curve.json").read_text())
+assert len(numbers) == 20 and numbers == sorted(numbers)
+for k, v in curve.items():
+    assert len(set(v["ids"])) == len(v["ids"]) <= int(k)
+    assert score(v["ids"], "Berlin") == v["score"]
+    assert v["stages"][0][1] == numbers[int(k) - 1] == v["score"]["total"]
+    if k in b["plans"]:
+        assert v["score"]["total"] == b["plans"][k]["Berlin"]["reach"]["total"]
+heuristics = json.loads(Path("reports/greedy.json").read_text())
+for key, v in heuristics.items():
+    d, k, g = key.split("/")
+    assert len(set(v["ids"])) == int(k) and score(v["ids"], d) == v["score"]
+    if v["passes80"] or g in ("total", "residents", "warm"):
+        ref = b["plans"][k][d][
+            dict(total="reach", residents="homes", warm="heat", E="equity", Q="robust")[
+                g
+            ]
+        ]
+        assert v["score"][g] <= ref[g]
+variants = json.loads((public / "variants.json").read_text())
+for v in variants:
+    stats = score(v["ids"], "Berlin")
+    assert stats["residents"] == v["residents"] and all(
+        stats[g] == b["plans"]["5"]["Berlin"]["reach"][g]
+        for g in ("total", "warm", "fine")
+    )
+print(
+    "Checked",
+    len(curve),
+    "curve points,",
+    len(heuristics),
+    "greedy scores and",
+    len(variants),
+    "variants",
+)
