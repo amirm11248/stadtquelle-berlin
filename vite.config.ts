@@ -6,5 +6,5 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
   base: './',
-  server: { fs: { deny: ['**/.cache/**', '**/Final Plan/**', '**/.venv/**', '**/.env*', '**/.git/**'] } },
+  server: { fs: { deny: ['**/.runs/**', '**/.cache/**', '**/Final Plan/**', '**/.venv/**', '**/.env*', '**/.git/**'] } },
 })

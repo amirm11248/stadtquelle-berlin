@@ -1,0 +1,261 @@
+npm ci --no-audit
+
+added 449 packages in 12s
+
+109 packages are looking for funding
+  run `npm fund` for details
+status=0
+npm test
+
+> stadtquelle-berlin@1.0.0 test
+> tsx --test tests/*.test.ts
+
+TAP version 13
+# Subtest: numbered dots follow the cursor within a bounded range and return on leave
+ok 1 - numbered dots follow the cursor within a bounded range and return on leave
+  ---
+  duration_ms: 0.54325
+  type: 'test'
+  ...
+# Subtest: touch does not trigger a magnetic hover and cancellation clears it
+ok 2 - touch does not trigger a magnetic hover and cancellation clears it
+  ---
+  duration_ms: 0.082917
+  type: 'test'
+  ...
+# Subtest: Referenzlauf
+ok 3 - Referenzlauf
+  ---
+  duration_ms: 28.677875
+  type: 'test'
+  ...
+# Subtest: Berlin – 4 Ziele und alle Weggrenzen
+ok 4 - Berlin – 4 Ziele und alle Weggrenzen
+  ---
+  duration_ms: 1.242209
+  type: 'test'
+  ...
+# Subtest: Charlottenburg-Wilmersdorf – 4 Ziele und alle Weggrenzen
+ok 5 - Charlottenburg-Wilmersdorf – 4 Ziele und alle Weggrenzen
+  ---
+  duration_ms: 0.748167
+  type: 'test'
+  ...
+# Subtest: Friedrichshain-Kreuzberg – 4 Ziele und alle Weggrenzen
+ok 6 - Friedrichshain-Kreuzberg – 4 Ziele und alle Weggrenzen
+  ---
+  duration_ms: 0.9205
+  type: 'test'
+  ...
+# Subtest: Lichtenberg – 4 Ziele und alle Weggrenzen
+ok 7 - Lichtenberg – 4 Ziele und alle Weggrenzen
+  ---
+  duration_ms: 0.521291
+  type: 'test'
+  ...
+# Subtest: Marzahn-Hellersdorf – 4 Ziele und alle Weggrenzen
+ok 8 - Marzahn-Hellersdorf – 4 Ziele und alle Weggrenzen
+  ---
+  duration_ms: 0.508875
+  type: 'test'
+  ...
+# Subtest: Mitte – 4 Ziele und alle Weggrenzen
+ok 9 - Mitte – 4 Ziele und alle Weggrenzen
+  ---
+  duration_ms: 0.671792
+  type: 'test'
+  ...
+# Subtest: Neukölln – 4 Ziele und alle Weggrenzen
+ok 10 - Neukölln – 4 Ziele und alle Weggrenzen
+  ---
+  duration_ms: 0.517875
+  type: 'test'
+  ...
+# Subtest: Pankow – 4 Ziele und alle Weggrenzen
+ok 11 - Pankow – 4 Ziele und alle Weggrenzen
+  ---
+  duration_ms: 0.778834
+  type: 'test'
+  ...
+# Subtest: Reinickendorf – 4 Ziele und alle Weggrenzen
+ok 12 - Reinickendorf – 4 Ziele und alle Weggrenzen
+  ---
+  duration_ms: 0.891084
+  type: 'test'
+  ...
+# Subtest: Spandau – 4 Ziele und alle Weggrenzen
+ok 13 - Spandau – 4 Ziele und alle Weggrenzen
+  ---
+  duration_ms: 0.43675
+  type: 'test'
+  ...
+# Subtest: Steglitz-Zehlendorf – 4 Ziele und alle Weggrenzen
+ok 14 - Steglitz-Zehlendorf – 4 Ziele und alle Weggrenzen
+  ---
+  duration_ms: 0.352791
+  type: 'test'
+  ...
+# Subtest: Tempelhof-Schöneberg – 4 Ziele und alle Weggrenzen
+ok 15 - Tempelhof-Schöneberg – 4 Ziele und alle Weggrenzen
+  ---
+  duration_ms: 0.277792
+  type: 'test'
+  ...
+# Subtest: Treptow-Köpenick – 4 Ziele und alle Weggrenzen
+ok 16 - Treptow-Köpenick – 4 Ziele und alle Weggrenzen
+  ---
+  duration_ms: 0.291125
+  type: 'test'
+  ...
+# Subtest: Leere Menge, Randwerte, Doppelzählung, Gebiet, Bestand und fehlender Weg
+ok 17 - Leere Menge, Randwerte, Doppelzählung, Gebiet, Bestand und fehlender Weg
+  ---
+  duration_ms: 0.146083
+  type: 'test'
+  ...
+# Subtest: Nahe Teilflächen werden bei beiden Prüfabständen genau einmal gruppiert
+ok 18 - Nahe Teilflächen werden bei beiden Prüfabständen genau einmal gruppiert
+  ---
+  duration_ms: 0.353459
+  type: 'test'
+  ...
+# Subtest: Referenz für die Wohnzahlen aus separater Netzberechnung
+ok 19 - Referenz für die Wohnzahlen aus separater Netzberechnung
+  ---
+  duration_ms: 0.162041
+  type: 'test'
+  ...
+# Subtest: Wohnzelle zählt einmal und scheidet beim Erreichen des Bestands aus
+ok 20 - Wohnzelle zählt einmal und scheidet beim Erreichen des Bestands aus
+  ---
+  duration_ms: 0.065125
+  type: 'test'
+  ...
+# Subtest: Boxhagener Platz im Wohnplan hat keinen gleichwertigen Ersatz
+ok 21 - Boxhagener Platz im Wohnplan hat keinen gleichwertigen Ersatz
+  ---
+  duration_ms: 13.654834
+  type: 'test'
+  ...
+# Subtest: Acht Berliner Lösungen vor dem letzten Gleichstand
+ok 22 - Acht Berliner Lösungen vor dem letzten Gleichstand
+  ---
+  duration_ms: 0.5245
+  type: 'test'
+  ...
+# Subtest: Herkunftsbezirk und Vorschlagsbezirk sind getrennt
+ok 23 - Herkunftsbezirk und Vorschlagsbezirk sind getrennt
+  ---
+  duration_ms: 0.165334
+  type: 'test'
+  ...
+# Subtest: Links erhalten Auswahl, Kriterien, Filter, Ebenen und Ausschnitt
+ok 24 - Links erhalten Auswahl, Kriterien, Filter, Ebenen und Ausschnitt
+  ---
+  duration_ms: 1.63225
+  type: 'test'
+  ...
+# Subtest: Veraltete oder ungültige Ortslinks markieren keine unbeteiligte Fläche
+ok 25 - Veraltete oder ungültige Ortslinks markieren keine unbeteiligte Fläche
+  ---
+  duration_ms: 0.424958
+  type: 'test'
+  ...
+# Subtest: Gebietsfilter und Mehrfachauswahl gelten auch in der Wohnkurve
+ok 26 - Gebietsfilter und Mehrfachauswahl gelten auch in der Wohnkurve
+  ---
+  duration_ms: 11.78125
+  type: 'test'
+  ...
+# Subtest: Überlappungen richten sich nach dem ausgewählten Ziel
+ok 27 - Überlappungen richten sich nach dem ausgewählten Ziel
+  ---
+  duration_ms: 0.111709
+  type: 'test'
+  ...
+# Subtest: Umweg erst nach dem Subtrahieren runden und kurze Wege kennzeichnen
+ok 28 - Umweg erst nach dem Subtrahieren runden und kurze Wege kennzeichnen
+  ---
+  duration_ms: 0.064167
+  type: 'test'
+  ...
+# Subtest: 1.300 eigene Pläne mit einer bis fünf Stationen, fünf Weggrenzen
+ok 29 - 1.300 eigene Pläne mit einer bis fünf Stationen, fünf Weggrenzen
+  ---
+  duration_ms: 57.370833
+  type: 'test'
+  ...
+1..29
+# tests 29
+# suites 0
+# pass 29
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 312.659417
+status=0
+npm run build
+
+> stadtquelle-berlin@1.0.0 prebuild
+> node scripts/package.mjs
+
+
+> stadtquelle-berlin@1.0.0 build
+> tsc --noEmit && vite build
+
+vite v8.4.4 building client environment for production...
+transforming...
+✓ 3631 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                                2.15 kB │ gzip:   1.04 kB
+dist/assets/figtree-latin-ext-500-normal-Du0rIuHj.woff2        6.15 kB
+dist/assets/figtree-latin-ext-700-normal-CS4sQkGV.woff2        6.17 kB
+dist/assets/figtree-latin-ext-400-normal-CXAzuTZb.woff2        6.18 kB
+dist/assets/figtree-latin-ext-600-normal-DJlfifZj.woff2        6.24 kB
+dist/assets/geist-cyrillic-ext-wght-normal-DjL33-gN.woff2      7.42 kB
+dist/assets/geist-vietnamese-wght-normal-6IgcOCM7.woff2        8.00 kB
+dist/assets/figtree-latin-700-normal-th6qEP7c.woff2           11.37 kB
+dist/assets/figtree-latin-400-normal-g7Dtegnw.woff2           11.38 kB
+dist/assets/figtree-latin-500-normal-BWnGEVsr.woff2           11.43 kB
+dist/assets/figtree-latin-600-normal-Cv_xCTDl.woff2           11.54 kB
+dist/assets/geist-cyrillic-wght-normal-BEAKL7Jp.woff2         15.08 kB
+dist/assets/geist-latin-ext-wght-normal-DC-KSUi6.woff2        16.51 kB
+dist/assets/geist-latin-wght-normal-BgDaEnEv.woff2            29.40 kB
+dist/assets/maplibre-gl-worker-jh4wzPN8.js                   524.03 kB
+dist/assets/leaflet-vh-t_kPv.css                              15.09 kB │ gzip:   6.36 kB
+dist/assets/maplibre-gl-Do8bDHir.css                          71.24 kB │ gzip:  10.25 kB
+dist/assets/index-XFRBzLXQ.css                               460.64 kB │ gzip:  73.91 kB
+dist/assets/cutText-muYnPht_.js                                1.27 kB │ gzip:   0.71 kB
+dist/assets/Tooltip-D0Q6RGnm.js                                3.15 kB │ gzip:   1.36 kB
+dist/assets/leaflet-src-C3fsbN4q.js                          148.28 kB │ gzip:  43.13 kB
+dist/assets/Sensitivity-B3Op7zGv.js                          501.01 kB │ gzip: 170.66 kB
+dist/assets/index-D7dzd71G.js                                786.52 kB │ gzip: 258.39 kB
+dist/assets/maplibre-gl-BVX3MDea.js                        1,124.94 kB │ gzip: 307.99 kB
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 860ms
+status=0
+npm run test:browser
+
+> stadtquelle-berlin@1.0.0 test:browser
+> node tests/browser.mjs
+
+Umweg, überlappende Wohnzellen und kurze Wege geprüft.
+Tastatur, Wohnziel, CSV mit Koordinaten und geteilter Vergleich geprüft.
+Mobile Auswahl, Rückgängig und Vergleich geprüft.
+Sprache, Darstellung, gespeicherte Auswahl und englische CSV geprüft.
+Alle 52 Vorschläge geprüft bei 1440 px DE
+Alle 52 Vorschläge geprüft bei 320 px DE
+Alle 52 Vorschläge geprüft bei 320 px EN
+Ergebnistabelle ohne JavaScript geprüft. DE
+Ergebnistabelle ohne JavaScript geprüft. EN
+status=0
+../../.venv/bin/python model/test_coverage.py
+Example and 65 reach optima verified.
+status=0

@@ -53,7 +53,7 @@ function App({ model }: { model: Model }) {
               onClick={() => p.setHome(true)}
               aria-label={t('StadtQuelle Berlin · Übersicht', 'StadtQuelle Berlin · Overview')}
             >
-              <img src="./drop.svg" alt="" width="34" height="40" />
+              <img src={import.meta.env.BASE_URL + "drop.svg"} alt="" width="34" height="40" />
               StadtQuelle <span>Berlin</span>
             </button>
             <nav aria-label={t('Hauptmenü', 'Main navigation')}>
