@@ -21,6 +21,7 @@ try {
     await page.goto(root + '#ziel=reach')
     await page.emulateMedia({ media: 'print' })
     await page.locator('.printPlan').waitFor()
+    await page.locator('.printMap svg').waitFor()
     await page.evaluate(() => document.fonts.ready)
     assert.equal(await page.locator('.printPlan tbody tr').count(), 5)
     const pdf = await page.pdf({ preferCSSPageSize: true, tagged: true })

@@ -251,3 +251,66 @@ test('1.300 eigene Pläne mit einer bis fünf Stationen, fünf Weggrenzen', () =
     }
   }
 })
+const extended: Model = { ...m, context: read('context'), catalogue: read('budgets') }
+test('All certified scenarios agree with browser unions and stable links', () => {
+  let count = 0
+  for (const [k, plans] of Object.entries(extended.catalogue!.plans))
+    for (const [area, family] of Object.entries(plans))
+      for (const [goal, plan] of Object.entries(family)) {
+        const r = evaluate(extended, plan.ids, area)
+        for (const key of ['total', 'warm', 'missing', 'E', 'Q', 'U', 'unknown'] as const)
+          assert.equal(r[key], (plan as any)[key])
+        assert.equal(r.people, plan.residents)
+        assert.ok(r.Q <= r.total)
+        const link = readLink(
+          extended,
+          '#' + new URLSearchParams({ k, bezirk: area, ziel: goal, ort: m.sites[plan.ids[0]].key }),
+        )
+        assert.equal(link.state.focus, plan.ids[0])
+        assert.deepEqual(readLink(extended, writeLink(extended, link.state)), link)
+        count++
+      }
+  assert.equal(count, 390)
+})
+test('Legacy, unequal resources, unsupported schema, K, radius and comparison restoration', () => {
+  assert.equal(readLink(extended, '#ziel=reach').state.k, 5)
+  for (const bad of [
+    'k=2',
+    'k=0',
+    'k=-5',
+    'k=1e1',
+    'k=999',
+    'schema=3',
+    'radius=400',
+    'ziel=__proto__',
+  ])
+    assert.ok(readLink(extended, '#' + bad).changed)
+  const pair = readLink(extended, '#ansicht=compare&von=reach&zu=reach&a=1&b=20')
+  assert.deepEqual(readLink(extended, writeLink(extended, pair.state)), pair)
+})
+test('Fixed stock, unknown MSS and precise boundary with overlap', () => {
+  const fixture: Model = {
+    ...m,
+    sites: m.sites.slice(0, 5).map((s, id) => ({
+      ...s,
+      walk: id === 0 ? 300 : null,
+      homes: [],
+      reach: [
+        [0, 1],
+        [1, 280],
+        [2, 280.001],
+        [3, 300],
+        [4, 300.001],
+      ],
+    })),
+    context: [
+      [null, null, ''],
+      ['a', 4, ''],
+      ['a', 2, ''],
+      [null, null, ''],
+      ['b', 3, ''],
+    ],
+  }
+  const r = evaluate(fixture, [0, 1], 'Berlin')
+  assert.deepEqual([r.total, r.Q, r.E, r.unknown], [3, 1, 1, 1])
+})

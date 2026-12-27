@@ -645,3 +645,9 @@ main.welcome {
     display: block;
   }
 }
+.cityAllocation{margin-block:22px;font-size:15px}
+.cityAllocation summary{cursor:pointer;font-weight:600}
+.cityAllocation table{width:100%;margin-top:12px;font-variant-numeric:tabular-nums}
+.cityAllocation th{text-align:left;overflow-wrap:anywhere}
+.cityAllocation td,.cityAllocation th+th{text-align:right}
+.cityAllocation :is(td,th){border-bottom:1px solid #8794ae55;padding:6px 2px}

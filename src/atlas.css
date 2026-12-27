@@ -601,3 +601,16 @@ h4 {
     rotate: 2deg;
   }
 }
+.panel .budget,.panel .policy {display:flex;align-items:center;justify-content:space-between;gap:6px;margin:9px 0;font-size:14px;font-weight:550}
+.panel .budget select,.panel select.compareK,.panel .policy button{background:transparent;color:inherit;border:1px solid #8894aa;border-radius:9px;padding:5px 10px;min-height:34px;cursor:pointer}
+.panel .budget select{min-width:72px}
+.panel .policy button{flex:1;padding-inline:3px}
+.panel .policy button[aria-pressed=true]{background:#1746de;color:white;border-color:#1746de}
+.panel .priority{display:block;font-weight:650;font-size:15px;margin-bottom:8px}
+.panel .goals:has(+.policy) {margin-top:0}
+.panel .goals:has(.slide[hidden]) .slide{display:none}
+.panel .choice select.compareK{position:static;opacity:1;width:auto;max-width:100%;margin-block:6px;font-size:13px}
+.panel .proof{margin:8px 0;font-size:14px}
+.panel .proof summary{cursor:pointer;font-weight:600}
+.panel .intro h1{overflow-wrap:anywhere}
+.panel :is(button,select,summary):focus-visible{outline:3px solid #457bff;outline-offset:2px}

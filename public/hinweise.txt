@@ -71,6 +71,10 @@ https://www.govdata.de/dl-de/zero-2-0
 DL-DE-Zero 2.0 · Abruf 26.12.2026 · WMS-Ausschnitt, separate Routenebene.
 Retrieved 26 December 2026. WMS extract with a separate modelled route overlay.
 
+Monitoring Soziale Stadtentwicklung 2025 · Geoportal Berlin · DL-DE-Zero 2.0
+https://daten.berlin.de/datensaetze/monitoring-soziale-stadtentwicklung-mss-2025-wfs-67692212
+27.12.2026 · Statusindex Dezember 2024, räumliche Zuordnung / spatial join.
+
 
 MIT License
 

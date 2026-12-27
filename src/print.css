@@ -94,3 +94,17 @@
     padding-top: 3mm;
   }
 }
+@media print{
+.printPlan tr,.printSources,.printPlan h3{break-inside:avoid}
+.printPlan h3{break-after:avoid}
+.printPlan thead{display:table-header-group}
+.printPlan{font-size:10pt}
+.printPlan .printSources{margin-top:3mm}
+}
+@media print{
+.printMap{break-before:page}
+.printMap svg{display:block;width:100%;height:119mm}
+.printPlan table{font-size:9pt}
+.printPlan th:first-child{width:33%}
+.printPlan tbody tr{page-break-inside:avoid}
+}

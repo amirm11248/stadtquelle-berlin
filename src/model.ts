@@ -30,10 +30,23 @@ export interface Example {
   length: number
   path: Point[]
 }
-export type Goal = 'reach' | 'balance' | 'heat' | 'homes'
+export type Goal = 'reach' | 'balance' | 'heat' | 'homes' | 'equity' | 'robust'
 export type Plan = Goal | 'own'
 export type Mode = 'map' | 'edit' | 'compare' | 'example'
+export const budgets = [1, 3, 5, 10, 20]
+export type Catalogue = {
+  schema: number
+  version: string
+  low: string[]
+  plans: Record<number, Model['plans']>
+  bases: Record<string, [number, number]>
+}
 export interface Model {
+  curve?: number[]
+  windows?: number[]
+  catalogue?: Catalogue
+  context?: [string | null, number | null, string][]
+
   version: string
   sites: Site[]
   water: Water[]
@@ -51,6 +64,8 @@ export const names = {
   balance: 'Kompromiss',
   heat: 'Hitze',
   homes: 'Wohnen',
+  equity: 'Gerechtigkeit',
+  robust: 'Mit Abstand',
   own: 'Meine Auswahl',
 }
 export const goals = Object.keys(names).slice(0, 4) as Goal[]
@@ -113,7 +128,15 @@ export function evaluate(m: Model, ids: number[], scope: string) {
     for (const j of site.homes) if (local(m.cells[j][0], scope)) cells.add(j)
   }
   const people = [...cells].reduce((n, j) => n + m.cells[j][1], 0)
-  return { ...coveredAreas(m, ids, scope, 300), cells, people }
+  const areas = coveredAreas(m, ids, scope, 300)
+  const distances = areas.places.map((s) =>
+    Math.min(...ids.map((i) => m.sites[i]?.reach.find(([j]) => j === s.id)?.[1] ?? Infinity)),
+  )
+  const E = areas.places.filter((s) => [3, 4].includes(m.context?.[s.id]?.[1] ?? 0)).length
+  const unknown = areas.places.filter((s) => m.context?.[s.id]?.[1] == null).length
+  const U = areas.places.filter((s) => m.catalogue?.low.includes(s.district)).length
+  const Q = distances.filter((d) => d <= 280).length
+  return { ...areas, cells, people, E, U, unknown, Q, distances }
 }
 export type Result = ReturnType<typeof evaluate>
 export function changes(a: Result, b: Result) {
@@ -148,7 +171,8 @@ export function replacements(m: Model, ids: number[], id: number, scope: string,
       scope,
     )
     return (
-      test.total >= target.total && (people ? test.people >= target.people : test.warm >= target.warm)
+      test.total >= target.total &&
+      (people ? test.people >= target.people : test.warm >= target.warm)
     )
   })
 }
@@ -200,6 +224,7 @@ export function download(
   objective: Goal,
   en: boolean,
   labels: typeof names,
+  k = 5,
 ) {
   const t = (de: string, eng: string) => (en ? eng : de)
   const overall = evaluate(m, ids, area)
@@ -208,6 +233,26 @@ export function download(
     .filter(([d]) => local(d, area))
     .reduce((a, [, n]) => a + n, 0)
   const rows: (string | number)[][] = [
+    [
+      'C0 · v2',
+      'K',
+      k,
+      t('Genutzt', 'Used'),
+      ids.length,
+      'MSS 12/2024 · ' + t('niedrig/sehr niedrig', 'low/very low'),
+      overall.E,
+      t('unbekannt', 'unknown'),
+      overall.unknown,
+      '≤280 m / 300 m',
+      overall.Q,
+    ],
+    [
+      t(
+        'Gerechtigkeit und Abstand · mindestens 80 % des Maximums. Status im Quartier, keine Personendaten.',
+        'Equity and margin · at least 80% of maximum. Neighbourhood status, no personal data.',
+      ),
+    ],
+
     [
       'StadtQuelle Berlin',
       t('Prüfliste für mögliche Trinkbrunnen', 'Drinking fountain site checklist'),
@@ -272,6 +317,13 @@ export function download(
       t('Betrieb', 'Operation'),
       t('Entscheidung', 'Decision'),
       t('Quelle', 'Source'),
+      'C0-ID',
+      t('Zuwachs je Schritt', 'Sequential gain'),
+      t('Rechnerisch geprüft', 'Calculation checked'),
+      t('Bildprüfung', 'Image review'),
+      t('Anbindung (m)', 'Connector (m)'),
+      'MSS 3/4 · Δ',
+      '≤280 m · Δ',
     ],
     ...ids.map((i, k) => {
       const s = m.sites[i]
@@ -292,7 +344,17 @@ export function download(
         overall.total - rest.total,
         overall.warm - rest.warm,
         overall.people - rest.people,
-        ...Array(9).fill(''),
+        ...Array(8).fill(''),
+        new URL('./hinweise.txt', location.href).href,
+        'C0/' + s.key,
+        evaluate(m, ids.slice(0, k + 1), area).total - evaluate(m, ids.slice(0, k), area).total,
+        'audit.py',
+        m.windows?.includes(i)
+          ? new URL('./evidence/aerial/index.html#p' + i, location.href).href
+          : t('ungeprüft', 'not reviewed'),
+        s.gap,
+        overall.E - rest.E,
+        overall.Q - rest.Q,
       ]
     }),
     [],
@@ -303,6 +365,8 @@ export function download(
       t('PET 14 Uhr (°C)', 'PET at 2 pm (°C)'),
       t('Kürzester Modellweg (m)', 'Shortest modelled walk (m)'),
       t('Erreichbare Vorschläge', 'Proposed sites within reach'),
+      'PLR',
+      'MSS 12/2024',
     ],
     ...overall.places.map((s) => {
       const dist = ids.map((i) => m.sites[i].reach.find(([j]) => j === s.id)?.[1] ?? Infinity)
@@ -313,6 +377,8 @@ export function download(
         s.pet ?? t('unbekannt', 'unknown'),
         Math.min(...dist),
         dist.flatMap((d, i) => (d <= 300 ? [i + 1] : [])).join(', '),
+        m.context?.[s.id]?.[0] ?? '?',
+        m.context?.[s.id]?.[1] ?? '?',
       ]
     }),
     [],

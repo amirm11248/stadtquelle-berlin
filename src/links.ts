@@ -1,6 +1,7 @@
 import {
   evaluate,
   goals,
+  budgets,
   local,
   type Model,
   type Mode,
@@ -28,6 +29,9 @@ export const defaultLayers = (goal: Goal) => ({
 })
 export type Frame = { center: Point; zoom: number }
 export type State = {
+  k: number
+  aK: number
+  bK: number
   scope: string
   mode: Mode
   goal: Goal
@@ -49,19 +53,28 @@ export function readLink(model: Model, hash: string) {
   const index = new Map(model.sites.map((s) => [s.key, s.id]))
   const id = (s: string | null) =>
     s && index.has(s) ? index.get(s)! : !version && s && /^\d+$/.test(s) ? Number(s) : -1
+  const budget = (key: string, fallback: number) =>
+    budgets.map(String).includes(q.get(key) ?? '') ? Number(q.get(key)) : fallback
+  const k = budget('k', 5),
+    aK = budget('a', k),
+    bK = budget('b', k)
+  const pool = (n: number) => model.catalogue?.plans[n][area] ?? model.plans[area]
   const list = (q.get('orte') || '').split(',').filter(Boolean)
   const own = [...new Set(list.map(id))]
     .filter((i) => model.sites[i] && local(model.sites[i].district, area))
-    .slice(0, 5)
+    .slice(0, k)
   const valid = (s: string | null, fallback: Goal): Goal =>
-    goals.includes(s as Goal) ? (s as Goal) : fallback
+    [...goals, 'equity', 'robust'].includes(s ?? '') && Object.hasOwn(pool(k), s ?? '')
+      ? (s as Goal)
+      : fallback
   const goal = valid(q.get('ziel'), 'reach')
   const ownGoal = valid(q.get('regel'), goal)
   const plan = (s: string | null, fallback: Goal): Plan =>
     s === 'own' && own.length ? 'own' : valid(s, fallback)
   const from = plan(q.get('von'), 'reach')
   let to = plan(q.get('zu'), 'balance')
-  if (to === from) to = from === 'balance' ? 'reach' : 'balance'
+  if (to === from && (from === 'own' || (!q.has('schema') && aK === bK)))
+    to = from === 'balance' ? 'reach' : 'balance'
   const mode: Mode = ['edit', 'compare', 'example'].includes(q.get('ansicht') || '')
     ? (q.get('ansicht') as Mode)
     : 'map'
@@ -76,6 +89,9 @@ export function readLink(model: Model, hash: string) {
   }
   const state: State = {
     scope: area,
+    k,
+    aK: from === 'own' ? k : aK,
+    bK: to === 'own' ? k : bK,
     mode,
     goal,
     ownGoal,
@@ -83,7 +99,7 @@ export function readLink(model: Model, hash: string) {
     from,
     to,
     layers,
-    focus: (mode === 'edit' ? own : mode === 'map' ? model.plans[area][goal].ids : []).includes(focus)
+    focus: (mode === 'edit' ? own : mode === 'map' ? pool(k)[goal].ids : []).includes(focus)
       ? focus
       : null,
     example: model.examples.some((e) => e.id === example)
@@ -95,11 +111,11 @@ export function readLink(model: Model, hash: string) {
   }
   // An old link may refer to a target that no longer belongs to this plan.
   if (state.targetId !== null) {
-    const covers = (g: Plan) =>
-      evaluate(model, g === 'own' ? own : model.plans[area][g].ids, area).areas.has(target)
+    const covers = (g: Plan, n: number) =>
+      evaluate(model, g === 'own' ? own : pool(n)[g].ids, area).areas.has(target)
     if (mode === 'compare') {
-      const before = covers(from),
-        after = covers(to)
+      const before = covers(from, aK),
+        after = covers(to, bK)
       const kind = before && after ? 'same' : before ? 'lost' : after ? 'added' : null
       if (!kind || (state.group && state.group !== kind)) state.targetId = null
     } else if (state.focus === null || !evaluate(model, [state.focus], area).areas.has(target))
@@ -112,6 +128,14 @@ export function readLink(model: Model, hash: string) {
     state,
     frame,
     changed:
+      (q.has('schema') && q.get('schema') !== '2') ||
+      ['k', 'a', 'b'].some((key) => q.has(key) && !budgets.map(String).includes(q.get(key)!)) ||
+      (q.has('von') && q.get('von') !== from) ||
+      (q.has('zu') && q.get('zu') !== to) ||
+      (q.has('regel') && q.get('regel') !== ownGoal) ||
+      (q.has('ansicht') && q.get('ansicht') !== mode) ||
+      (q.has('ziel') && q.get('ziel') !== goal) ||
+      (q.has('radius') && q.get('radius') !== '300') ||
       (!!version && version !== model.version) ||
       list.length !== own.length ||
       area !== scope ||
@@ -124,6 +148,12 @@ export function writeLink(model: Model, s: State, frame?: Frame | null) {
   const q = new URLSearchParams()
   const key = (i: number) => model.sites[i].key
   q.set('v', model.version)
+  q.set('schema', '2')
+  if (s.k !== 5) q.set('k', String(s.k))
+  if (s.mode === 'compare') {
+    q.set('a', String(s.aK))
+    q.set('b', String(s.bK))
+  }
   if (s.scope !== 'Berlin') q.set('bezirk', s.scope)
   if (s.mode !== 'map') q.set('ansicht', s.mode)
   if (s.goal !== 'reach') q.set('ziel', s.goal)
@@ -140,6 +170,7 @@ export function writeLink(model: Model, s: State, frame?: Frame | null) {
   const defaults = defaultLayers(s.mode === 'edit' ? s.ownGoal : s.goal)
   if (layerKeys.some((k) => defaults[k] !== s.layers[k]))
     q.set('ebenen', layerKeys.filter((k) => s.layers[k]).join(','))
-  if (frame) q.set('blick', [...frame.center.map((v) => v.toFixed(5)), frame.zoom.toFixed(2)].join(','))
+  if (frame)
+    q.set('blick', [...frame.center.map((v) => v.toFixed(5)), frame.zoom.toFixed(2)].join(','))
   return '#' + q
 }

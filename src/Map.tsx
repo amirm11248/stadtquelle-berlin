@@ -29,12 +29,12 @@ type Symbol = { xy: Point; id: number; offset: Point }
 
 const colors = { same: '#334661', lost: '#d3461d', added: '#047e61' }
 const symbols = { same: '=', lost: '−', added: '+' }
-const districtData = Promise.all([
+export const districtData = Promise.all([
   fetchJSON<Borders>('districts.json'),
   fetchJSON<Routes>('paths.json'),
 ])
 districtData.catch(() => {})
-function rings(b: Borders[string]) {
+export function rings(b: Borders[string]) {
   return b.type === 'Polygon' ? (b.coordinates as Point[][]) : (b.coordinates as Point[][][]).flat()
 }
 const city: Point[] = [
@@ -42,7 +42,7 @@ const city: Point[] = [
   [13.768, 52.337],
 ]
 function spread(markers: Symbol[], width: number, height: number) {
-  for (let turn = 0; turn < 15; turn++) {
+  for (let turn = 0; turn < (markers.length > 10 ? 60 : 15); turn++) {
     markers.forEach((m, i) => {
       for (let j = 0; j < i; j++) {
         const a = markers[j],
@@ -60,7 +60,7 @@ function spread(markers: Symbol[], width: number, height: number) {
       }
       if (m.xy[0] >= 0 && m.xy[1] >= 0 && m.xy[0] < width && m.xy[1] < height) {
         m.offset[0] = Math.max(20, Math.min(width - 20, m.offset[0]))
-        m.offset[1] = Math.max(height < 270 ? 72 : 38, Math.min(height - 22, m.offset[1]))
+        m.offset[1] = Math.max(width < 600 ? 92 : 86, Math.min(height - 22, m.offset[1]))
       }
     })
   }
@@ -246,7 +246,22 @@ export function MapView() {
     if (small && !example && focus === null && !target)
       loc.center[0] += (11 * 360) / (256 * 2 ** loc.zoom)
     camera.set(loc.center, loc.zoom)
-  }, [scope, reset, focus, route, example, camera, geo, width, height, model, target, mode, p.goal])
+  }, [
+    scope,
+    reset,
+    focus,
+    route,
+    example,
+    camera,
+    geo,
+    width,
+    height,
+    model,
+    target,
+    mode,
+    p.goal,
+    p.k,
+  ])
   useLayoutEffect(() => {
     const canvas = overlay.current
     if (!canvas || !width || !height || !geo) return
@@ -315,7 +330,7 @@ export function MapView() {
       c.fillStyle = dark ? '#09111bd0' : '#eff2f69c'
       c.fill('evenodd')
     }
-    const canPick = mode === 'edit' && focus === null && ids.length < 5
+    const canPick = mode === 'edit' && focus === null && ids.length < p.k
     if (layers.cells && !example && mode !== 'compare' && squares) {
       for (const j of p.result.cells) {
         const cell = squares[j].map(point)
@@ -564,7 +579,7 @@ export function MapView() {
             <span className="markerHit" {...magneticHover}>
               <span className="markerGlyph">{i + 1}</span>
             </span>
-            {(highlight === id || focus === null) && (
+            {(highlight === id || (focus === null && ids.length <= 5)) && (
               <strong
                 aria-hidden
                 className="pinName"
@@ -723,10 +738,10 @@ export function MapView() {
                   {t('Bestand', 'Existing')}
                 </span>
               )}
-              {(layers.play || (mode === 'edit' && ids.length < 5 && focus === null)) && (
+              {(layers.play || (mode === 'edit' && ids.length < p.k && focus === null)) && (
                 <span>
                   <i className="play" />
-                  {mode === 'edit' && ids.length < 5 && focus === null
+                  {mode === 'edit' && ids.length < p.k && focus === null
                     ? t('Wählbar', 'Available')
                     : t('Spielflächen', 'Play areas')}
                 </span>

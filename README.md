@@ -38,21 +38,25 @@ Wer die Modelle aus Originaldaten neu erzeugen möchte, benötigt Python 3.13, c
 python3.13 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r model/requirements.txt
-python model/download.py
-python model/census.py
-python model/paths.py
-python model/cellmap.py
-python model/solve.py
-python model/check.py
-python model/validate.py
-python model/audit.py
-python model/map.py
-python model/fieldwork.py
-npm test
-npm run build
+# Im frischen Checkout den separaten Rohdatenanhang ablegen und entpacken
+tar -xzf stadtquelle-inputs.tar.gz
+python model/replay.py replay .runs/reproduction
+npm ci
+npx playwright install webkit
+npm run test:release
 ```
 
-`download.py` und `census.py` verwenden vorhandene Downloads in `.cache/` erneut. Bei einer Aktualisierung die alte Version samt Cache getrennt sichern. Die Tests, die ID-basierte Wegestichprobe und die Zahlen in den Erläuterungen sind bewusst an den Stand vom 18.12.2026 gebunden. Vor einem neuen Release Änderungen einschließlich neuer ID-Reihenfolge fachlich prüfen. Die absoluten Berliner Kontrollwerte kommen aus dem Masterkonzept. Die übrigen Modellwerte werden aus den vollständigen Treffermengen neu ausgezählt.
+Der Rechenlauf legt eine neue Arbeitskopie an und prüft vorab alle SHA-256-Werte. Fehlende oder abweichende Dateien stoppen die Reproduktion. Mit `python model/replay.py freeze .runs/export` lässt sich der gepinnte Anhang erstellen. Ein getrennter Aktualisierungsversuch mit `python model/replay.py refresh .runs/new` schreibt neue WFS-Antworten, Zensusdaten und `changes.json`. Er ersetzt keine Release-Daten. Änderungen der Geometrie, Reihenfolge, Bildbelege und Texte vor Übernahme manuell beurteilen. Keine Aktualisierung für die Reproduktion erforderlich.
+
+## Planungsvarianten · Schema 2
+
+Die ursprünglichen vier Ziele und alle Radien bleiben für fünf Brunnen erhalten. Das Menü ergänzt 1, 3, 10 und 20 sowie Gerechtigkeit und Mit Abstand. Die 300-m-Matrix in `budgets.json` enthält die ausgewählten Punkte. `context.json` ordnet den Innenpunkten die Planungsräume aus dem MSS 2025 (Abruf 27.12.2026) zu. Bei 5 gilt die exakte Anzahl, sonst eine Obergrenze. Andere Entfernungen verwenden die vollständige Wohnmatrix, die zweite, neu optimierte Linie erscheint nur für die ursprünglichen Ziele mit fünf Punkten. Die Reichweitenkurve zeigt separat optimierte Obergrenzen. Die Punkte müssen nicht ineinander enthalten sein.
+
+[Nachnutzung und Methodik](submission/methodik.de.md) · [Daten](submission/datenquellen.de.md) · [Prüfprotokoll](reports/desktop-audit.json) · [Alle Pläne](public/plaene.html) · [Experimente](reports/scenarios.csv).
+
+`model/scenarios.py` fasst Ziele gleicher Erreichbarkeit zusammen. Bei einer einzigen erreichenden Auswahlvariable zählt deren Koeffizient direkt. Ansonsten begrenzt die Summe der erreichenden Auswahlvariablen den jeweiligen Anteil zwischen 0 und 1. Alle Zählziele sind nichtnegativ, alle vorausgehenden Maxima bleiben fixiert. Der Ergebniswert wird als Vereinigung aus den gewählten IDs neu gebildet. Die Zeilen in `certificates.json` enthalten Ziel, ganzzahligen Wert, obere Schranke, relative Lücke, HiGHS-Status und Sekunden. Die Schranke muss das gleiche ganzzahlige Ergebnis belegen. Rohwerte einschließlich numerischer Restlücken bleiben erhalten. Die unabhängige Prüfung zählt auch die Verluste beim Wegfall eines Punktes nach.
+
+Die Experimente C1 verwenden Punkte entlang nutzbarer Netzkanten im räumlichen 400-m-Umfeld unversorgter Innenpunkte. Der 25-m-Lauf ergänzt den 50-m-Lauf. Beide enthalten die Endpunkte. Doppelte Koordinaten werden auf Millimeterraster erkannt, C0 bleibt erhalten. Lokale Kennungen bestehen aus Kanten-ID und Millimetern ab Start. Die beiden nächsten Teilungspunkte verbinden jeden Vorschlag mit dem Graphen. Identische Treffermengen sind bei Obergrenzen austauschbar. Für das Wohnziel darf ein Punkt nur entfallen, wenn seine Einzelwirkung selbst zusammen mit den vier höchsten Einzelwirkungen unter der konstruierten zulässigen Lösung bleibt. Keine dieser Regeln belegt eine Genehmigung oder eine geeignete Gehwegfläche. C1 erscheint deshalb nur in der Auswertung. Die folgenden Abschnitte dokumentieren das ursprüngliche Fünfermodell.
 
 ### Unabhängige Nachrechnung
 

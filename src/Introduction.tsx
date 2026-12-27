@@ -18,8 +18,8 @@ export function Introduction() {
   const walk = Math.round(route.length)
   const berlin = p.scope === 'Berlin'
   const shift = changes(
-    evaluate(model, p.plans.reach.ids, p.scope),
-    evaluate(model, p.plans.balance.ids, p.scope),
+    evaluate(model, model.catalogue!.plans[p.k][p.scope].reach.ids, p.scope),
+    evaluate(model, model.catalogue!.plans[p.k][p.scope].balance.ids, p.scope),
   )
   const switched = shift.lost.length + shift.added.length
   return (
@@ -78,6 +78,12 @@ export function Introduction() {
                 `Of ${number(model.sites.length)} play areas, ${airCount} lie within a 300-metre radius of a fountain. Only ${covered} qualify on foot. Five new fountains could serve up to ${reach.total} more in the summer model.`,
               )}
             </p>
+            <p>
+              {airCount - covered} {t('Fälle Unterschied', 'cases differ')} · {model.water.length}{' '}
+              {t('Brunnen im Sommermodell', 'summer-model fountains')} · 18.12.2026 · +
+              {p.number(Math.round((reach.total / model.sites.length) * 1000) / 10)}{' '}
+              {t('Prozentpunkte', 'percentage points')}
+            </p>
             <div className="distances">
               {[
                 [t('Luftlinie', 'Straight line'), airCount],
@@ -120,7 +126,11 @@ export function Introduction() {
                   )}
             </p>
             <table>
-              {!berlin && <caption>{p.scope}</caption>}
+              {(!berlin || p.k !== 5) && (
+                <caption>
+                  {p.scope} · {p.k} {t('Brunnen', 'sites')}
+                </caption>
+              )}
               <thead>
                 <tr>
                   <th>Plan</th>
@@ -130,7 +140,7 @@ export function Introduction() {
               </thead>
               <tbody>
                 {(['reach', 'balance'] as const).map((key) => {
-                  const result = p.plans[key]
+                  const result = model.catalogue!.plans[p.k][p.scope][key]
                   return (
                     <tr key={key}>
                       <th scope="row">{names[key]}</th>
@@ -149,13 +159,53 @@ export function Introduction() {
             </button>
           </section>
         </div>
+        <details className="cityAllocation">
+          <summary>
+            {t(
+              'Ein gemeinsamer Berlin-Plan · vorher und nachher',
+              'One citywide plan · before and after',
+            )}{' '}
+            · {names[p.goal]} · {p.k}
+          </summary>
+          <table>
+            <thead>
+              <tr>
+                <th>{t('Bezirk', 'District')}</th>
+                <th>{t('Vorher', 'Before')}</th>
+                <th>{t('Nachher', 'After')}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {Object.entries(model.catalogue!.bases)
+                .slice(1)
+                .map(([district, [n, total]]) => {
+                  const gains = evaluate(
+                    model,
+                    model.catalogue!.plans[p.k].Berlin[p.goal].ids,
+                    'Berlin',
+                  ).places.filter((s) => s.district === district).length
+                  return (
+                    <tr key={district}>
+                      <th scope="row">{district}</th>
+                      <td>
+                        {n}/{total}
+                      </td>
+                      <td>
+                        {n + gains}/{total}
+                      </td>
+                    </tr>
+                  )
+                })}
+            </tbody>
+          </table>
+        </details>
         <Review />
         <Districts />
         <div className="sourceNote">
           <p>
             {t(
-              'StadtQuelle berechnet die Fußwege mit offenen Daten aus Berlin. Die fünf Standorte sind Vorschläge. Ob dort Brunnen gebaut werden können, muss vor Ort geprüft werden.',
-              'StadtQuelle uses Berlin’s open data to estimate walking distances. The five sites are suggestions. Each needs a visit to check whether a fountain can be built there.',
+              'StadtQuelle berechnet die Fußwege mit offenen Daten aus Berlin. Die fünf Standorte sind Vorschläge. Die Baubarkeit bleibt offen.',
+              'StadtQuelle uses Berlin’s open data to estimate walking distances. The five sites are suggestions. Construction feasibility remains unknown.',
             )}
           </p>
           <button onClick={() => p.open('method')}>
@@ -369,8 +419,8 @@ function Review() {
         <h2>{t('Wo sollte Berlin zuerst nachsehen?', 'Where should Berlin check first?')}</h2>
         <p>
           {t(
-            'Wir würden mit der Sewanstraße beginnen. Drei der fünf zusätzlich erreichten Flächen liegen nur rund 5 bis 13 Meter unter der Weggrenze. Schon ein versetzter Eingang könnte das Ergebnis ändern.',
-            'Start with Sewanstraße. Three of its five additional play areas are only about 5 to 13 metres inside the walking limit. A different entrance could change the result.',
+            'Prüfbeispiel Sewanstraße. Drei der fünf zusätzlich erreichten Flächen liegen nur rund 5 bis 13 Meter unter der Weggrenze. Schon ein versetzter Eingang könnte das Ergebnis ändern.',
+            'Example for review · Sewanstraße. Three of its five additional play areas are only about 5 to 13 metres inside the walking limit. A different entrance could change the result.',
           )}
         </p>
         <a href={t('./pruefblatt.pdf', './briefing.pdf')} download>

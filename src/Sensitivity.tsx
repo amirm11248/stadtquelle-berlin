@@ -13,8 +13,11 @@ export default function Sensitivity() {
   const p = usePlan(),
     ref = useRef<HTMLDivElement>(null)
   const [values, set] = useState<Series | null>()
-  const [metric, select] = useState<'total' | 'people'>(p.objective === 'homes' ? 'people' : 'total')
-  const possible = p.ids.length === 5
+  const [metric, select] = useState<'total' | 'people'>(
+    p.objective === 'homes' ? 'people' : 'total',
+  )
+  const possible =
+    p.activeK === 5 && p.ids.length === 5 && !['equity', 'robust'].includes(p.objective)
   const { objective, scope, ids, model, names, number, t, en, dark } = p
   useEffect(() => {
     let live = true
@@ -63,7 +66,11 @@ export default function Sensitivity() {
         min: 200,
         max: 400,
         interval: 50,
-        axisLabel: { color: dark ? '#d6dfed' : '#3e4c61', formatter: '{value} m', hideOverlap: true },
+        axisLabel: {
+          color: dark ? '#d6dfed' : '#3e4c61',
+          formatter: '{value} m',
+          hideOverlap: true,
+        },
       },
       yAxis: {
         type: 'value',
@@ -109,7 +116,9 @@ export default function Sensitivity() {
         {en ? (
           <>
             The blue line shows the gains with the same sites.{' '}
-            {possible && <>The dashed line shows a new “{names[objective]}” plan for each distance. </>}
+            {possible && (
+              <>The dashed line shows a new “{names[objective]}” plan for each distance. </>
+            )}
             Longer walks also bring more places within reach of existing fountains.
           </>
         ) : (

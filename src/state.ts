@@ -43,13 +43,19 @@ export function usePlanner(model: Model) {
     () => model.sites.filter((s) => local(s.district, scope)),
     [model, scope],
   )
-  const plans = model.plans[scope]
+  const { k, aK, bK } = state
+  const activeK = mode === 'compare' && to !== 'own' ? bK : k
+  const pool = (n: number) => model.catalogue?.plans[n][scope] ?? model.plans[scope]
+  const plans = pool(activeK)
   const idsFor = (g: Plan) => (g === 'own' ? own : plans[g].ids)
   const current: Plan = mode === 'edit' ? 'own' : mode === 'compare' ? to : goal
   const objective = current === 'own' ? ownGoal : current
   const ids = idsFor(current)
   const result = useMemo(() => evaluate(model, ids, scope), [ids, scope, model])
-  const left = useMemo(() => evaluate(model, idsFor(from), scope), [scope, model, from, own])
+  const left = useMemo(
+    () => evaluate(model, from === 'own' ? own : pool(aK)[from].ids, scope),
+    [scope, model, from, own, aK],
+  )
   const diff = useMemo(() => changes(left, result), [left, result])
   const route = model.examples.find((e) => e.id === example)!
   const target = targetId === null ? null : model.sites[targetId]
@@ -73,6 +79,8 @@ export function usePlanner(model: Model) {
     const active = mode === 'edit' && own.length ? ownGoal : (extra.goal ?? goal)
     patch({
       mode,
+      aK: k,
+      bK: k,
       focus: null,
       ...(mode === 'edit' && !own.length ? { ownGoal: active } : {}),
       ...(mode === 'map' || mode === 'edit'
@@ -128,7 +136,7 @@ export function usePlanner(model: Model) {
     })
     say(text)
     if (focus !== null || mode !== 'edit') setSheet('split')
-    else if (next.length === 5 && sheet === 'map') setSheet('split')
+    else if (next.length === k && sheet === 'map') setSheet('split')
   }
   function copySelection(next: number[], text: Feedback) {
     if (own.length && mode !== 'edit') {
@@ -138,7 +146,7 @@ export function usePlanner(model: Model) {
   }
   function add(id: number) {
     if (
-      own.length >= 5 ||
+      own.length >= k ||
       own.includes(id) ||
       !model.sites[id] ||
       !local(model.sites[id].district, scope)
@@ -167,13 +175,13 @@ export function usePlanner(model: Model) {
         gain +
         (overlap ? ' · ' + overlap + ' doppelt' : '') +
         ' · ' +
-        (5 - next.length) +
+        (k - next.length) +
         ' frei',
       '+' +
         extra +
         (overlap ? ' · ' + overlap + ' already covered' : '') +
         ' · ' +
-        (5 - next.length) +
+        (k - next.length) +
         ' left',
     ])
     search('')
@@ -225,6 +233,19 @@ export function usePlanner(model: Model) {
     home,
     setHome,
     plans,
+    activeK,
+    changeK: (n: number) => {
+      if (
+        own.length > n &&
+        !window.confirm(
+          copy.t('Auswahl auf ' + n + ' Orte kürzen?', 'Trim your selection to ' + n + ' sites?'),
+        )
+      )
+        return
+      clear()
+      setPast([])
+      patch({ k: n, aK: n, bK: n, own: own.slice(0, n), focus: null })
+    },
     current,
     objective,
     popup,
@@ -271,6 +292,8 @@ export function usePlanner(model: Model) {
         ...state,
         mode: current === 'own' ? 'edit' : 'map',
         goal: objective,
+        k: activeK,
+        own: current === 'own' ? own : [],
         focus,
         group: null,
         targetId: null,
@@ -283,7 +306,7 @@ export function usePlanner(model: Model) {
       patch({ focus: id })
       setSheet('split')
     },
-    save: () => download(model, ids, scope, current, objective, copy.en, copy.names),
+    save: () => download(model, ids, scope, current, objective, copy.en, copy.names, activeK),
   }
 }
 export type Planner = ReturnType<typeof usePlanner>

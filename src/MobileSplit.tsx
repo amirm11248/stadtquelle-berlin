@@ -4,7 +4,7 @@ import { usePlan, type Sheet } from './state'
 
 const levels: Sheet[] = ['list', 'split', 'map']
 export function MobileSplit() {
-  const { sheet, setSheet, mode, own, t } = usePlan()
+  const { sheet, setSheet, mode, own, k, t } = usePlan()
   const start = useRef(0)
   const move = (level: Sheet) => setSheet(sheet === level ? 'split' : level)
   return (
@@ -19,7 +19,10 @@ export function MobileSplit() {
       </button>
       <button
         className="handle"
-        aria-label={t('Karte und Liste zusammen anzeigen', 'Show map and list together')}
+        aria-label={
+          t('Karte und Liste zusammen anzeigen', 'Show map and list together') +
+          (mode === 'edit' ? ' · ' + own.length + ' / ' + k : '')
+        }
         aria-pressed={sheet === 'split'}
         onPointerDown={(e) => {
           start.current = e.clientY
@@ -35,7 +38,13 @@ export function MobileSplit() {
         }}
       >
         <span className="grip" />
-        {mode === 'edit' ? <span>{own.length} / 5</span> : <Rows2 />}
+        {mode === 'edit' ? (
+          <span>
+            {own.length} / {k}
+          </span>
+        ) : (
+          <Rows2 />
+        )}
       </button>
       <button aria-pressed={sheet === 'list'} onClick={() => move('list')}>
         {mode === 'compare'

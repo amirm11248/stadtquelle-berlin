@@ -9,3 +9,6 @@ Final Plan/
 .taste-skill/
 .ruff_cache/
 .runs/
+public/evidence/
+submission/*.docx
+reports/tests/*.tmp

@@ -58,7 +58,12 @@ export function SlidingTabs<T extends string>({
   }, [])
   return (
     <div className="goals" role="group" aria-label={label}>
-      <span ref={pillRef} className="slide" aria-hidden />
+      <span
+        ref={pillRef}
+        className="slide"
+        hidden={!items.some((item) => item.value === value)}
+        aria-hidden
+      />
       {items.map((item, index) => (
         <button
           type="button"

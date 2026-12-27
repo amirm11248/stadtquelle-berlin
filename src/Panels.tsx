@@ -27,6 +27,7 @@ import {
   detourMeters,
   walkLabel,
   goals,
+  budgets,
   hot,
   isNew,
   type Goal,
@@ -62,6 +63,14 @@ function Save() {
   )
 }
 const goalsText = {
+  equity: [
+    'Mindestens 80 % der maximalen Reichweite. Vorrang für Flächen in Quartieren mit niedrigem oder sehr niedrigem Status (MSS 2025).',
+    'At least 80% of maximum reach. Priority for areas in low or very low status neighbourhoods (MSS 2025).',
+  ],
+  robust: [
+    'Mindestens 80 % der maximalen Reichweite. Möglichst viele neue Flächen schon bis 280 m. Bestand unverändert bei 300 m.',
+    'At least 80% of maximum reach. Maximise new areas within 280 m, keeping existing coverage fixed at 300 m.',
+  ],
   reach: [
     'Wo bekommen die meisten Spielflächen einen Brunnen in der Nähe?',
     'Which sites put the most play areas within reach?',
@@ -106,7 +115,18 @@ function useBaseline() {
   }, [p.localSites, p.scope, p.model, p.objective, p.result, p.t])
 }
 function Metrics() {
-  const { result: r, open, objective, current, scope, t, percent, number, approx } = usePlan()
+  const {
+    activeK,
+    result: r,
+    open,
+    objective,
+    current,
+    scope,
+    t,
+    percent,
+    number,
+    approx,
+  } = usePlan()
   const { base, total, gain, unit } = useBaseline()
   const metrics = [
     { id: 'reach', value: '+' + r.total, label: t('Spielflächen', 'Play areas') },
@@ -125,6 +145,14 @@ function Metrics() {
       onClick={() => open('metrics')}
       title={t('Weggrenzen und Berechnung ansehen', 'See walking distances and calculations')}
     >
+      {(objective === 'equity' || objective === 'robust') && (
+        <span className="priority">
+          {objective === 'equity'
+            ? r.E + t(' im priorisierten Quartier', ' in priority neighbourhoods')
+            : r.Q + ' ≤ 280 m'}{' '}
+          · {r.total > 0 ? percent(objective === 'equity' ? r.E : r.Q, r.total) : '–'}
+        </span>
+      )}
       <span className="metricValues">
         {metrics.map(({ id, value, label }) => (
           <span key={id} className="metricValue">
@@ -149,7 +177,7 @@ function Metrics() {
         <span className="dataLink">
           <span>
             Details
-            {current === 'reach' && scope === 'Berlin' && (
+            {activeK === 5 && current === 'reach' && scope === 'Berlin' && (
               <span className="variantLabel"> {t('& Varianten', '& options')}</span>
             )}
           </span>{' '}
@@ -163,17 +191,40 @@ function GoalPicker({ editing = false }: { editing?: boolean }) {
   const p = usePlan(),
     { names, t } = p
   return (
-    <SlidingTabs
-      label={t('Planungsziel', 'Planning goal')}
-      items={goals.map((value) => ({ value, label: names[value] }))}
-      value={p.objective}
-      onValueChange={(g) => {
-        if (editing) {
-          p.patch({ ownGoal: g, layers: defaultLayers(g) })
-          p.say(null)
-        } else p.go('map', { goal: g })
-      }}
-    />
+    <>
+      <label className="budget">
+        {t('Anzahl neuer Brunnen', 'Number of new fountains')}
+        <select value={p.k} onChange={(e) => p.changeK(+e.target.value)}>
+          {budgets.map((n) => (
+            <option key={n}>{n}</option>
+          ))}
+        </select>
+      </label>
+      <SlidingTabs
+        label={t('Planungsziel', 'Planning goal')}
+        items={goals.map((value) => ({ value, label: names[value] }))}
+        value={p.objective}
+        onValueChange={(g) => {
+          if (editing) {
+            p.patch({ ownGoal: g, layers: defaultLayers(g) })
+            p.say(null)
+          } else p.go('map', { goal: g })
+        }}
+      />
+      <div className="policy">
+        {(['equity', 'robust'] as const).map((g) => (
+          <button
+            key={g}
+            aria-pressed={p.objective === g}
+            onClick={() =>
+              editing ? p.patch({ ownGoal: g, layers: defaultLayers(g) }) : p.go('map', { goal: g })
+            }
+          >
+            {names[g]}
+          </button>
+        ))}
+      </div>
+    </>
   )
 }
 function countFor(r: Result, g: Goal) {
@@ -251,8 +302,11 @@ function Overview() {
     <>
       <div className="intro">
         <h1>
-          {t('Fünf Brunnen', 'Five fountains')} <br />
-          {t('für Berlin', 'for Berlin')}
+          {p.k === 5
+            ? t('Fünf Brunnen', 'Five fountains')
+            : p.k + t(' Brunnen', p.k === 1 ? ' fountain' : ' fountains')}{' '}
+          <br />
+          {p.scope === 'Berlin' ? t('für Berlin', 'for Berlin') : t('im Bezirk', 'in district')}
         </h1>
         <Berlin />
       </div>
@@ -266,16 +320,13 @@ function Overview() {
               `Im Sommermodell erreichen ${number(base)} von ${number(total)} ${what} einen Brunnen in 300 m Fußweg.`,
               `In the summer model, ${number(base)} of ${number(total)} ${what} are within a 300-metre walk of a fountain.`,
             )}{' '}
-        {t(
-          'Wähle ein Ziel für die fünf neuen Brunnen.',
-          'Choose a goal for the five new fountains.',
-        )}
+        {t('Wähle ein Planungsziel.', 'Choose a planning goal.')}
       </p>
       <GoalPicker />
       <p className="goalText">{t(goalsText[p.goal][0], goalsText[p.goal][1])}</p>
       <Metrics />
       <div className="row listTitle">
-        <h2>{t('Fünf Standorte', 'Five proposed sites')}</h2>
+        <h2>{p.ids.length + ' / ' + p.k + t(' Standorte', ' sites')}</h2>
         <span className="contribution">
           {unit(p.objective)} {t('je Schritt', 'per step')}
         </span>
@@ -289,9 +340,14 @@ function Overview() {
           width="100%"
           icon={<MapPinPlus size={19} />}
           onClick={() => p.go('edit')}
+          aria-label={
+            p.own.length
+              ? t('Meine Auswahl (', 'My plan (') + p.own.length + '/' + p.k + ')'
+              : t('Eigene Standorte wählen', 'Choose your own sites')
+          }
           label={
             p.own.length
-              ? t('Meine Auswahl (', 'My plan (') + p.own.length + '/5)'
+              ? t('Meine Auswahl (', 'My plan (') + p.own.length + '/' + p.k + ')'
               : t('Eigene Standorte wählen', 'Choose your own sites')
           }
         />
@@ -313,7 +369,18 @@ function Detail() {
   )
   const inc = p.result.total - rest.total
   const alt = useMemo(
-    () => replacements(p.model, p.ids, id, p.scope, p.objective === 'homes'),
+    () =>
+      replacements(p.model, p.ids, id, p.scope, p.objective === 'homes').filter((site) => {
+        if (!['equity', 'robust'].includes(p.objective)) return true
+        const next = evaluate(
+          p.model,
+          p.ids.map((j) => (j === id ? site.id : j)),
+          p.scope,
+        )
+        return p.objective === 'robust'
+          ? next.Q >= p.result.Q
+          : next.E >= p.result.E && (p.scope !== 'Berlin' || next.U >= p.result.U)
+      }),
     [p.model, p.ids, id, p.scope, p.objective],
   )
   const [limit, more] = useState(5)
@@ -332,6 +399,30 @@ function Detail() {
       <p className="sub">
         {s.area} · {s.district}
       </p>
+      <details className="proof">
+        <summary>{t('Rechnerische Prüfung & Luftbild', 'Calculation & aerial evidence')}</summary>
+        <p>
+          {t('Unabhängig nachgerechnet', 'Independently recomputed')} · 18.12.2026 · {s.tap[1]},{' '}
+          {s.tap[0]} · {s.tapDistrict} · {s.gap} m {t('Anbindung', 'connector')}.
+        </p>
+        <p>
+          {own.E} / {own.total} {t('im priorisierten Quartier', 'in priority neighbourhoods')} ·{' '}
+          {own.total - own.Q} {t('knapp über 280 m', 'over 280 m')}.
+        </p>
+        {p.model.windows?.includes(id) ? (
+          <a href={'./evidence/aerial/index.html#p' + id}>
+            {t('Luftbild 2025 öffnen', 'Open 2025 aerial')}
+          </a>
+        ) : (
+          t('Kein Bildurteil', 'No aerial assessment')
+        )}
+        <p>
+          {t(
+            'Offen bleiben Eingang, Barrierefreiheit, Eigentum, Genehmigung, Wasser, Abfluss und Wartung.',
+            'Entrance, accessibility, ownership, permits, water, drainage and maintenance remain open.',
+          )}
+        </p>
+      </details>
       <div className="readout">
         <span className="digits">{'+' + number(plus)}</span>
         <strong>
@@ -484,7 +575,7 @@ function Detail() {
           )}
         </p>
       </details>
-      {p.ids.length === 5 && (
+      {p.ids.length > 0 && (
         <details>
           <summary>
             {alt.length}{' '}
@@ -494,14 +585,14 @@ function Detail() {
           <p>
             {en ? (
               <>
-                Each alternative is at least 100 m away. The other four sites stay fixed. A
-                replacement must serve at least as many new play areas and{' '}
+                Each alternative is at least 100 m away. Other sites stay fixed. A replacement must
+                serve at least as many new play areas and{' '}
                 {p.objective === 'homes' ? 'residents' : 'known hot play areas'}.
               </>
             ) : (
               <>
-                Mindestens 100 m entfernt. Die vier übrigen Punkte bleiben fest. Die Zahl neuer
-                Flächen und{' '}
+                Mindestens 100 m entfernt. Die übrigen Punkte bleiben fest. Die Zahl neuer Flächen
+                und{' '}
                 {p.objective === 'homes'
                   ? 'die Wohnbevölkerung'
                   : 'die Zahl bekannter warmer Flächen'}{' '}
@@ -626,17 +717,20 @@ function Edit() {
         </div>
       </div>
       <h1 className="smallTitle">
-        {t('Meine Auswahl', 'My plan')} <span>{p.own.length}/5</span>
+        {t('Meine Auswahl', 'My plan')}{' '}
+        <span>
+          {p.own.length}/{p.k}
+        </span>
       </h1>
       <p className="sub">
-        {p.own.length < 5
+        {p.own.length < p.k
           ? t(
               'Tippe auf einen Punkt auf der Karte oder suche in der Liste.',
               'Tap a point on the map or search the list for a site.',
             )
           : t(
-              'Du hast fünf Standorte gewählt. Vergleiche jetzt die Pläne.',
-              'You’ve chosen five sites. Compare your plan with the others.',
+              'Alle Plätze sind belegt. Vergleiche jetzt die Pläne.',
+              'All slots are filled. Compare your plan with the others.',
             )}
       </p>
       <GoalPicker editing />
@@ -647,7 +741,7 @@ function Edit() {
       </div>
       <Locations edit />
       {p.own.length > 0 && (
-        <div className={'row gap-3' + (p.own.length === 5 ? ' completePlan' : '')}>
+        <div className={'row gap-3' + (p.own.length === p.k ? ' completePlan' : '')}>
           <Button className="primary grow" onClick={p.compare}>
             <ArrowLeftRight />
             {t('Vergleichen', 'Compare plans')}
@@ -660,7 +754,7 @@ function Edit() {
           </button>
         </div>
       )}
-      {p.own.length < 5 && (
+      {p.own.length < p.k && (
         <>
           <label className="search">
             <Search />
@@ -749,16 +843,50 @@ function Choice({ side, r }: { side: 'from' | 'to'; r: Result }) {
             const next = e.target.value as Plan
             p.selectGroup(null)
             p.locate(null)
-            p.patch({ [side]: next })
+            p.patch({
+              [side]: next,
+              ...(next === 'own' ? { [side === 'from' ? 'aK' : 'bK']: p.k } : {}),
+            })
           }}
         >
-          {[...goals, ...(p.own.length ? ['own' as const] : [])].map((g) => (
-            <option key={g} value={g} disabled={g === p[side === 'from' ? 'to' : 'from']}>
+          {[
+            ...goals,
+            'equity' as const,
+            'robust' as const,
+            ...(p.own.length ? ['own' as const] : []),
+          ].map((g) => (
+            <option
+              key={g}
+              value={g}
+              disabled={g === p[side === 'from' ? 'to' : 'from'] && (g === 'own' || p.aK === p.bK)}
+            >
               {names[g]}
             </option>
           ))}
         </select>
       </label>
+      <select
+        className="compareK"
+        aria-label={t('Brunnen', 'Fountains') + (side === 'from' ? ' A' : ' B')}
+        disabled={p[side] === 'own'}
+        value={side === 'from' ? p.aK : p.bK}
+        onChange={(e) =>
+          p.patch({ [side === 'from' ? 'aK' : 'bK']: +e.target.value, group: null, targetId: null })
+        }
+      >
+        {budgets.map((n) => (
+          <option key={n} value={n}>
+            {n} {t('Brunnen', n === 1 ? 'site' : 'sites')}
+          </option>
+        ))}
+      </select>
+      <p>
+        {t('Genutzt', 'Used')} ·{' '}
+        {p[side] === 'own'
+          ? p.own.length
+          : p.model.catalogue!.plans[side === 'from' ? p.aK : p.bK][p.scope][p[side] as Goal].ids
+              .length}
+      </p>
       <span className="digits">{'+' + r.total}</span>
       <p>{r.total === 1 ? t('Spielfläche', 'play area') : t('Spielflächen', 'play areas')}</p>
       <p>
@@ -780,7 +908,7 @@ function Compare() {
   const p = usePlan(),
     { t, en, names, number, areaName, changeNames, climate } = p
   const diff = p.diff,
-    partial = [p.from, p.to].includes('own') && p.own.length < 5
+    partial = [p.from, p.to].includes('own') && p.own.length < p.k
   const sum = p.result.total - p.left.total
   const delta = p.result.warm - p.left.warm
   const describe = (n: number, singular: string, plural: string) =>
@@ -808,7 +936,11 @@ function Compare() {
         label={
           p.from === 'own' ? t('Zur Auswahl', 'Back to my plan') : t('Zur Karte', 'Back to map')
         }
-        onClick={() => (p.from === 'own' ? p.go('edit') : p.go('map', { goal: p.from }))}
+        onClick={() =>
+          p.from === 'own'
+            ? p.go('edit')
+            : p.go('map', { goal: p.from, k: p.own.length > p.aK ? p.k : p.aK })
+        }
       />
       <h1 className="smallTitle">
         {partial
@@ -828,6 +960,14 @@ function Compare() {
         {areaName(p.scope)} ·{' '}
         {t('Bis zu 300 m Fußweg zum Brunnen', 'Up to a 300 m walk to a fountain')}
       </p>
+      {p.aK !== p.bK && (
+        <p role="status">
+          <strong>
+            {t('Unterschiedliche Anzahl neuer Brunnen', 'Different numbers of fountains')} · {p.aK}{' '}
+            / {p.bK}
+          </strong>
+        </p>
+      )}
       <div className="comparison">
         <Choice side="from" r={p.left} />
         <button
@@ -836,24 +976,33 @@ function Compare() {
           onClick={() => {
             p.selectGroup(null)
             p.locate(null)
-            p.patch({ from: p.to, to: p.from })
+            p.patch({ from: p.to, to: p.from, aK: p.bK, bK: p.aK })
           }}
         >
           <ArrowLeftRight />
         </button>
         <Choice side="to" r={p.result} />
       </div>
+      <p>
+        {t(
+          'Neue Flächen in Quartieren mit niedrigem oder sehr niedrigem Status',
+          'New areas in low or very low status neighbourhoods',
+        )}{' '}
+        (MSS 2025) · {p.left.E} → {p.result.E} ({t('unbekannt', 'unknown')} {p.left.unknown} →{' '}
+        {p.result.unknown}). {t('Von allen neuen Flächen', 'Of all new areas')} ≤ 280 m · {p.left.Q}{' '}
+        → {p.result.Q}.
+      </p>
       {partial ? (
         <p>
           {en ? (
             <>
-              You’ve chosen {p.own.length} of 5 sites. Choose {5 - p.own.length} more for a fair
-              comparison.
+              You’ve chosen {p.own.length} of {p.k} sites. Choose {p.k - p.own.length} more for a
+              fair comparison.
             </>
           ) : (
             <>
-              Du hast erst {p.own.length} von 5 Orten gewählt. Für einen fairen Vergleich fehlen
-              noch {5 - p.own.length}.
+              Du hast erst {p.own.length} von {p.k} Orten gewählt. Für einen fairen Vergleich fehlen
+              noch {p.k - p.own.length}.
             </>
           )}
         </p>
@@ -1055,7 +1204,7 @@ export function Panel() {
     if (ref.current) ref.current.scrollTop = 0
   }, [p.mode, p.scope, p.focus])
   useEffect(() => {
-    if (p.mode === 'edit' && p.focus === null && p.own.length === 5 && ref.current)
+    if (p.mode === 'edit' && p.focus === null && p.own.length === p.k && ref.current)
       ref.current.scrollTop = 0
   }, [p.mode, p.focus, p.own.length])
   return (

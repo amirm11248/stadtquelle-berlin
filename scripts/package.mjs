@@ -1,3 +1,4 @@
+import './static.mjs'
 import { readFileSync, writeFileSync, readdirSync, statSync, existsSync } from 'node:fs'
 import { zipSync } from 'fflate'
 const read = (path) => readFileSync(path, 'utf8')
@@ -38,6 +39,16 @@ for (const [folder, pkg] of Object.entries(JSON.parse(read('package-lock.json'))
 writeFileSync('public/hinweise.txt', credits.join('\n\n'))
 const src = {}
 function collect(path) {
+  if (
+    path === 'reports/links.json' ||
+    path === 'reports/competition-release.md' ||
+    path === 'public/evidence' ||
+    path === 'reports/tests' ||
+    path === 'reports/baseline' ||
+    path === 'reports/acceptance.json' ||
+    path.endsWith('.log')
+  )
+    return
   // Observations belong to the person doing fieldwork. Only distribute the generator.
   if (path.startsWith('model/wegepruefung') || path.endsWith('text-generate-effect.tsx')) return
   if (statSync(path).isDirectory()) {
@@ -55,6 +66,13 @@ for (const path of [
   'tests',
   'licenses',
   'scripts',
+  'reports',
+  'submission/kurzbeschreibung.de.txt',
+  'submission/datenfeedback.de.md',
+  'submission/datenquellen.de.md',
+  'submission/methodik.de.md',
+  'submission/FORM_CHECKLIST.md',
+  'submission/jury-walkthrough.de.md',
   'README.md',
   'LICENSE',
   '.gitignore',

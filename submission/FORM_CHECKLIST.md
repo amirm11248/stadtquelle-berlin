@@ -1,0 +1,8 @@
+# Private Abschlussprüfung
+
+- [ ] [Bedingungen](https://www.berlin.de/moderne-verwaltung/e-government/open-data-wettbewerb-1730431.php), [Formular](https://www.berlin.de/moderne-verwaltung/e-government/neu__einreichungsformular_open-data-ideenwettbewerb_berlin_1_.docx?ts=1796393953) und [FAQ](https://www.berlin.de/moderne-verwaltung/e-government/faq-_-open-data-ideenwettbewerb-berlin-2026-27.pdf?ts=1796393952) nochmals prüfen.
+- [ ] Entstehung ab 01.10.2026, frühere Komponenten, Rechte, Teilnahmeberechtigung, höchstens zwei Einreichungen, Mindestalter 16 und ggf. schriftliche Einwilligung prüfen.
+- [ ] Veröffentlichung freigeben. Versionsvorschlag `v2.0.0-rc.1` auf https://github.com/amirm11248/stadtquelle-berlin prüfen und den tatsächlich eingereichten Stand markieren. https://amirm11248.github.io/stadtquelle-berlin/ sowie PDF, Quellarchiv, Quellen und Datenanhang ohne Anmeldung testen. Die neuen Links gelten erst nach Freigabe.
+- [ ] Anwendung / Software, Deutsch mit englischer Oberfläche, 933 Zeichen ohne abschließenden Zeilenumbruch. Methodik, KI-Angabe, Datenfeedback, MIT und CC BY 4.0 prüfen.
+- [ ] Privat ergänzen: Einreichungsart ___, amtlicher Name ___, ggf. Gruppe ___, E-Mail ___, öffentlicher Name ___ und freiwillig Telefon ___. Alle Erklärungen selbst prüfen und ankreuzen. Individuell ist ein Pseudonym allein laut FAQ unzureichend.
+- [ ] Ausgefülltes Word- oder PDF-Formular mit öffentlichen Links bis 15.01.2027, 23:59 Uhr Berliner Zeit an opendata@senatskanzlei.berlin.de senden. Betreff „Ideenwettbewerb – StadtQuelle Berlin“. Am 14.01. senden und Eingangsbestätigung prüfen. Keine ZIP- oder GZ-Anhänge. Persönliche Angaben aus Git und Webverzeichnis heraushalten.

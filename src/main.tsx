@@ -10,7 +10,7 @@ import '@astryxdesign/core/astryx.css'
 import { Theme } from '@astryxdesign/core/theme'
 import { Button } from '@astryxdesign/core/Button'
 import { themes, defaultThemeSlug } from './astryx-themes'
-import { fetchJSON, type Model } from './model'
+import { fetchJSON, type Model, type Catalogue, budgets, goals } from './model'
 import { Context, usePlanner } from './state'
 import { MapView } from './Map'
 import { Panel } from './Panels'
@@ -53,7 +53,7 @@ function App({ model }: { model: Model }) {
               onClick={() => p.setHome(true)}
               aria-label={t('StadtQuelle Berlin · Übersicht', 'StadtQuelle Berlin · Overview')}
             >
-              <img src={import.meta.env.BASE_URL + "drop.svg"} alt="" width="34" height="40" />
+              <img src={import.meta.env.BASE_URL + 'drop.svg'} alt="" width="34" height="40" />
               StadtQuelle <span>Berlin</span>
             </button>
             <nav aria-label={t('Hauptmenü', 'Main navigation')}>
@@ -98,6 +98,7 @@ function App({ model }: { model: Model }) {
               </button>
               <div className="shareAction">
                 <Button
+                  aria-label={t('Teilen', 'Share')}
                   isIconOnly={iconOnly}
                   label={t('Teilen', 'Share')}
                   variant="secondary"
@@ -139,7 +140,52 @@ function LoadError() {
 const root = createRoot(document.getElementById('root')!)
 Promise.all([
   fetchJSON<Omit<Model, 'plans'>>('places.json'),
-  fetchJSON<Model['plans']>('plans.json'),
+  fetchJSON<number[]>('curve.json'),
+  fetchJSON<Catalogue>('budgets.json'),
+  fetchJSON<NonNullable<Model['context']>>('context.json'),
 ])
-  .then(([data, plans]) => root.render(<App model={{ ...data, plans }} />))
+  .then(([data, curve, catalogue, context]) => {
+    if (
+      catalogue.schema !== 2 ||
+      catalogue.version !== data.version ||
+      context.length !== data.sites.length
+    )
+      throw Error('version')
+    for (const k of budgets)
+      for (const d of Object.keys(catalogue.bases))
+        for (const g of [...goals, 'equity', 'robust'] as const) {
+          const ids = catalogue.plans[k][d][g].ids
+          if (
+            !ids.length ||
+            ids.length > k ||
+            new Set(ids).size !== ids.length ||
+            ids.some(
+              (i) =>
+                !Number.isInteger(i) ||
+                !data.sites[i] ||
+                (d !== 'Berlin' && data.sites[i].district !== d),
+            )
+          )
+            throw Error('sites')
+        }
+    root.render(
+      <App
+        model={{
+          ...data,
+          windows: [
+            ...new Set(
+              ['reach', 'equity', 'robust'].flatMap(
+                (g) =>
+                  catalogue.plans[5].Berlin[g as keyof (typeof catalogue.plans)[5]['Berlin']].ids,
+              ),
+            ),
+          ],
+          catalogue,
+          curve,
+          context,
+          plans: catalogue.plans[5],
+        }}
+      />,
+    )
+  })
   .catch(() => root.render(<LoadError />))

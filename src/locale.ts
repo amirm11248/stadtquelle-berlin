@@ -1,5 +1,11 @@
 import { useSyncExternalStore } from 'react'
-import { names as germanNames, changeNames as germanChanges, type Goal, type Site, hot } from './model'
+import {
+  names as germanNames,
+  changeNames as germanChanges,
+  type Goal,
+  type Site,
+  hot,
+} from './model'
 import { layerNames as germanLayers } from './links'
 
 type Settings = {
@@ -31,7 +37,15 @@ function copy(en: boolean) {
   })
   const percent = (n: number, total: number) => fraction.format(total ? n / total : 0)
   const names: typeof germanNames = en
-    ? { reach: 'Reach', balance: 'Balance', heat: 'Heat', homes: 'Residents', own: 'My plan' }
+    ? {
+        reach: 'Reach',
+        balance: 'Balance',
+        heat: 'Heat',
+        homes: 'Residents',
+        equity: 'Equity',
+        robust: 'Margin',
+        own: 'My plan',
+      }
     : germanNames
   const changeNames: typeof germanChanges = en
     ? { same: 'Kept', lost: 'Lost', added: 'Added' }

@@ -1,0 +1,23 @@
+# Welche Standorte sollte Berlin prüfen?
+
+Für jede gewidmete Fläche nutze ich einen Innenpunkt und den nächsten Punkt auf dem Fußwegenetz als möglichen Prüfpunkt. Die Berechnung verwendet EPSG:25833, maximal 50 m Anschluss und kürzeste Wege einschließlich der Anschlussstrecken. Python, Shapely und NetworkX bilden das Netz. SciPy und HiGHS wählen Standorte. Jede neu erreichte Fläche und jede Zensuszelle zählt einmal. Ein zweiter Graph prüft die Ergebnisse. TypeScript, React, Vite und lokale Kartendaten ermöglichen den Vergleich. Skripte unter https://github.com/amirm11248/stadtquelle-berlin/tree/main/model
+
+Das Sommermodell vom 18.12.2026 zählt veröffentlichte Flächeneinträge. Mehrere Einträge können zu einer Anlage gehören. Die 219 Brunnen ohne eingetragene Einschränkung im Modell haben keinen bestätigten Live-Status. Die 300 m sind ein Vergleichswert. Ein Haushalt oder ein Besuch lässt sich aus einem Zellmittelpunkt nicht ableiten.
+
+## Technischer Anhang
+
+Im Fußgängernetz zählen beidseitige, öffentlich genutzte Elemente ohne Enddatum. Verbindungen entstehen an gemeinsamen Netzknoten und den Projektionen auf die jeweilige Kante. Kreuzungen im Kartenbild allein erzeugen keine Verbindung. Die zusätzliche Strecke vom Innenpunkt bzw. Zellenzentrum zum Netz zählt mit. Der vorgeschlagene Brunnen liegt bereits am Weg. Der Bestand zählt auch über Bezirksgrenzen. Das Ursprungsgebiet bestimmt die Zuordnung der Kandidaten, die tatsächliche Lage steht daneben. Die Bezirksbudgets sind voneinander unabhängig.
+
+Für höchstens 1, 3, 10 oder 20 und für genau 5 Punkte bleiben bereits bis 300 m versorgte Ziele außen vor. Fehlende Bestandswege im auf 3 km begrenzten Netzlauf zählen im Modell als unversorgt. Die Vereinigung aller erreichten Ziele bestimmt den Zuwachs. Der Verlust bei Entfernung eines Punktes kann kleiner sein als sein Beitrag beim schrittweisen Hinzufügen. Nur für die Bestandssituation außerhalb 300 m zählt die Robustheitsprüfung neue Wege bis 280 m. Die anderen Radiusläufe ändern beide Grenzen.
+
+Die ganzzahlige Optimierung fixiert jede Stufe vor der nächsten. Reichweite zählt neue Flächen vor heißen Flächen, Hitze in umgekehrter Folge. Kompromiss maximiert Hitze bei mindestens 80 % der maximalen Reichweite desselben Gebiets und Budgets, aufgerundet. Bei diesen drei Zielen folgen die positiven PET-Überschreitungen in Hundertstelgrad. PET ist die physiologisch äquivalente Temperatur im Klimamodell um 14 Uhr. Die Schwelle von 35 °C ist eine Projektannahme. Fehlende Werte bleiben unbekannt. Wohnen zählt zuerst Einwohner neu erreichter Zellen des Zensus vom 15.05.2022, dann Flächen. Insgesamt sind 3.289.464 von 3.595.261 Personen im Berliner Zellausschnitt ans Netz angebunden.
+
+Gerechtigkeit und Mit Abstand verwenden dieselbe 80-%-Grenze. Erstere maximiert neue Flächen mit MSS-Status 3 oder 4 (Dezember 2024). Bei Gleichstand zählen berlinweit die drei Bezirke mit geringstem Ausgangsanteil (Marzahn-Hellersdorf, Treptow-Köpenick, Steglitz-Zehlendorf), dann Reichweite und Hitze. Im Bezirk entfällt der Bezirksschritt. Quartiersmerkmale sagen nichts über einzelne Menschen aus. Mit Abstand maximiert zuerst die Zahl der Wege bis 280 m, dann Reichweite und Hitze. Die 20 m sind eine Annahme ohne statistische Fehlerwahrscheinlichkeit. Am Ende entscheiden bei variabler Zahl weniger Punkte und anschließend die kleinere ID-Summe. Weitere Gleichstände sind möglich.
+
+Die Optima gelten für C0 mit 1.648 Projektionen. Für fünf Brunnen erreicht die schrittweise Auswahl ebenfalls 26 Flächen. Die breitere Suche bleibt ein Experiment. Sichtbare Straßenränder und Schatten reichen zur Beurteilung einer Installation nicht aus. Die Luftbildprüfung der 20 Routen ersetzt keine Prüfung von Zugängen, Betrieb, Genehmigung oder Leitungen. Es gab keine Ortsbegehung.
+
+## Nachnutzung
+
+[Anwendung](https://amirm11248.github.io/stadtquelle-berlin/) · [Code](https://github.com/amirm11248/stadtquelle-berlin) · [Versionen](https://github.com/amirm11248/stadtquelle-berlin/releases) · [Prüfblatt](https://amirm11248.github.io/stadtquelle-berlin/pruefblatt.pdf). Den eingefrorenen Datenanhang im Projektverzeichnis entpacken und nach Installation der Python-Abhängigkeiten mit `python model/replay.py replay .runs/reproduction` in ein neues Verzeichnis rechnen. Die unabhängige Prüfung kontrolliert die Ergebnisse, die Optimierungsprotokolle die Modelloptima.
+
+ChatGPT und Codex unterstützten Recherche, Konzept, Gestaltung, Text, Programmierung, Datenaufbereitung und Tests einschließlich der Luftbildsichtung. Zur Laufzeit trifft keine KI die Standortwahl. Für Aussagen, Rechte und die Freigabe trägt die einreichende Person die Verantwortung. Software MIT, eigene Inhalte CC BY 4.0. Fremdmaterial nach den jeweiligen Quellen.

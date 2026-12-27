@@ -97,6 +97,7 @@ try {
     const p = await other.newPage();
     await p.goto(server.resolvedUrls.local[0]);
     await p.locator(".brand").waitFor();
+    await p.locator("header nav button").nth(1).click();await p.locator(".metrics").waitFor();console.log("WebKit",other.version(),"home and map")
     await other.close();
   }
 } finally {

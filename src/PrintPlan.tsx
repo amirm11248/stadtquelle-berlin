@@ -1,3 +1,4 @@
+import { PrintMap } from './PrintMap'
 import { usePlan } from './state'
 import { evaluate, isNew, pretty } from './model'
 import './print.css'
@@ -25,7 +26,7 @@ export function PrintPlan() {
       </h2>
       <p>
         {t('Planungsziel', 'Goal')} · {names[objective]} &nbsp; / &nbsp; {ids.length}{' '}
-        {t('von 5 Standorten', 'of 5 sites')} &nbsp; / &nbsp;{' '}
+        {t('von ', 'of ') + p.activeK + t(' Standorten', ' sites')} &nbsp; / &nbsp;{' '}
         {t('Fußweg bis 300 m', 'Walk up to 300 m')}
       </p>
       <div className="printStats">
@@ -38,7 +39,7 @@ export function PrintPlan() {
           {t('Davon warm', 'Of these, hot')}
         </div>
         <div>
-          <b>≈ {p.approx(result.people)}</b>
+          <b>{number(result.people)}</b>
           {t('Menschen zusätzlich', 'Additional residents')}
         </div>
       </div>
@@ -57,6 +58,8 @@ export function PrintPlan() {
               'WGS84 (N, E)',
               t('Flächen', 'Areas'),
               t('Warm', 'Hot'),
+              'MSS 3–4',
+              '≤280 m',
               t('Menschen', 'Residents'),
             ].map((label) => (
               <th key={label} scope="col">
@@ -90,6 +93,8 @@ export function PrintPlan() {
                 </td>
                 <td>{result.total - rest.total}</td>
                 <td>{result.warm - rest.warm}</td>
+                <td>{result.E - rest.E}</td>
+                <td>{result.Q - rest.Q}</td>
                 <td>{number(result.people - rest.people)}</td>
               </tr>
             )
@@ -102,7 +107,7 @@ export function PrintPlan() {
           'Rows show what would be lost if a site were removed. Totals also include shared play areas and residential cells, counting each once.',
         )}
       </p>
-      {scope === 'Berlin' && current === 'reach' && (
+      {p.activeK === 5 && scope === 'Berlin' && current === 'reach' && (
         <>
           <h3>{t('Priorität für die Wegeprüfung', 'Priority for route checks')}</h3>
           <p>
@@ -113,7 +118,8 @@ export function PrintPlan() {
           </p>
         </>
       )}
-      <h3>{t('Vor Ort prüfen', 'On-site checks')}</h3>
+      <PrintMap />
+      <h3>{t('Offene Fragen', 'Open questions')}</h3>
       <p>
         {t(
           'Wo liegt der tatsächliche Eingang? Ist der Weg frei und stufenlos? Wasseranschluss, Entwässerung, Zuständigkeit und Betrieb mit dem Bezirk und den Wasserbetrieben klären.',
@@ -125,6 +131,20 @@ export function PrintPlan() {
           `Warm bedeutet mindestens 35 °C gefühlte Temperatur (PET) um 14 Uhr. Neue Flächen ohne eindeutigen Wert · ${result.missing}. Wohnbevölkerung nach Zellmitte im 100-m-Raster. Betrieb und Baubarkeit sind ungeprüft.`,
           `Hot means a modelled PET of at least 35 °C at 2 pm. Newly served areas without a clear value: ${result.missing}. Residents are estimated from 100 m cell centres. Operation and feasibility are unverified.`,
         )}
+      </p>
+      <p>
+        C0 · {model.version} · MSS 12/2024 · {result.E}/{result.total}{' '}
+        {t(
+          'in Quartieren mit niedrigem oder sehr niedrigem Status',
+          'in low or very low status neighbourhoods',
+        )}{' '}
+        ({result.unknown} ?) · {result.Q} ≤ 280 m.
+      </p>
+      <p>
+        {t('Wege unabhängig nachgerechnet.', 'Routes independently recomputed.')}{' '}
+        <a href="./evidence/aerial/index.html">
+          {t('Luftbildprüfung 2025 · Stichprobe', '2025 aerial review · sample')}
+        </a>
       </p>
       <div className="printSources">
         <a href={printLink(p.sharedUrl())}>

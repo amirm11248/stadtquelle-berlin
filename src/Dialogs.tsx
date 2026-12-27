@@ -10,7 +10,7 @@ const Sensitivity = lazy(() => import('./Sensitivity'))
 const englishTitles = {
   help: 'How it works',
   method: 'Data & methods',
-  goals: 'The four goals',
+  goals: 'Planning goals',
   metrics: 'What changes?',
   share: 'Share plan',
   reset: 'Change district?',
@@ -19,7 +19,7 @@ const englishTitles = {
 const titles = {
   help: 'So geht’s',
   method: 'Daten & Methode',
-  goals: 'Die vier Ziele',
+  goals: 'Planungsziele',
   metrics: 'Was ändert sich?',
   share: 'Plan teilen',
   reset: 'Bezirk wechseln?',
@@ -33,6 +33,7 @@ const datasetTitles = [
   'ALKIS district boundaries',
   'Urban structure 2020',
   'Main road network',
+  'Social development monitoring 2025',
 ]
 const datasets = [
   ['Trinkwasserbrunnen', 'trinkwasserbrunnen-wfs-47dba2c3', 'trinkwasserbrunnen'],
@@ -46,11 +47,21 @@ const datasets = [
   ['ALKIS Bezirke', 'alkis-berlin-bezirke-wfs-ced31d7d', 'alkis_bezirke'],
   ['Stadtstruktur 2020', 'stadtstruktur-2020-umweltatlas-wfs-cca244ae', 'ua_stadtstruktur_2020'],
   ['Übergeordnetes Straßennetz', 'ubergeordnetes-strassennetz-bestand-wfs-bd47aaa2', 'strnetz'],
+  [
+    'Monitoring Soziale Stadtentwicklung 2025',
+    'monitoring-soziale-stadtentwicklung-mss-2025-wfs-67692212',
+    'mss_2025',
+  ],
 ]
 function Goals() {
   const { en } = usePlan()
   return (
     <div className="definitions">
+      <p>
+        {en
+          ? 'Equity and Margin retain at least 80% of maximum reach for the same scope and site limit. Equity prioritises areas in low or very low status neighbourhoods (MSS 2025, Dec 2024). Across Berlin, ties favour the three districts with lowest coverage. Status describes neighbourhoods, never individual visitors. Margin maximises new areas within 280 m while existing supply stays at 300 m. Both thresholds are planning choices.'
+          : 'Gerechtigkeit und Mit Abstand sichern mindestens 80 % der maximalen Reichweite bei gleicher Anzahl und gleichem Gebiet. Gerechtigkeit priorisiert Flächen in Quartieren mit niedrigem oder sehr niedrigem Status (MSS 2025, Dezember 2024). Berlinweit zählen bei Gleichstand die drei Bezirke mit geringster Abdeckung. Der Status beschreibt Quartiere, keine Personen. Mit Abstand maximiert neue Flächen bis 280 m bei unverändertem Bestand bis 300 m. Beide Schwellen sind Planungsannahmen.'}
+      </p>
       <p>
         {en ? (
           <>
@@ -97,13 +108,13 @@ function Goals() {
         {en ? (
           <>
             {' '}
-            <b>Residents</b> finds the five sites that would benefit the most people living nearby.
-            The number of play areas breaks a tie.
+            <b>Residents</b> finds sites that would benefit the most people living nearby. The
+            number of play areas breaks a tie.
           </>
         ) : (
           <>
-            <b>Wohnen</b> sucht die fünf Standorte, von denen möglichst viele Menschen in der
-            Nachbarschaft profitieren. Bei Gleichstand zählt die Zahl der Spielflächen.
+            <b>Wohnen</b> sucht Standorte, von denen möglichst viele Menschen in der Nachbarschaft
+            profitieren. Bei Gleichstand zählt die Zahl der Spielflächen.
           </>
         )}
       </p>
@@ -117,7 +128,7 @@ function Method() {
       <p>
         {t(
           'Wo lohnen sich fünf neue Trinkbrunnen? Wir vergleichen mögliche Standorte an Berliner Spiel- und Bewegungsflächen. Die Vorschläge gelten für ein Sommermodell. Vor einem Bau müssten die Bezirke und Wasserbetriebe jeden Ort prüfen.',
-          'Where would five new drinking fountains help most? We compare sites by Berlin’s play and exercise areas under summer conditions. The districts and Berliner Wasserbetriebe would need to check each site before construction.',
+          'Where would new drinking fountains help most? We compare sites by Berlin’s play and exercise areas under summer conditions. The districts and Berliner Wasserbetriebe would need to check each site before construction.',
         )}
       </p>
       <p>
@@ -129,7 +140,40 @@ function Method() {
           {t('Quellarchiv', 'Source ZIP')}
         </a>
       </p>
+      <p>
+        <a href="./evidence/desktop-audit.json">
+          {t('Prüfprotokoll der 20 Modellwege', 'Audit of 20 model routes')}
+        </a>{' '}
+        · <a href="./evidence/scenarios.csv.gz">CSV (gzip)</a>
+      </p>
+      <p>
+        {t(
+          'Nach dem Entpacken der eingefrorenen Daten im Quellordner',
+          'After extracting the frozen inputs into the project',
+        )}{' '}
+        · <code>python model/replay.py replay .runs/reproduction</code>
+      </p>
       <Goals />
+      <p>
+        {t(
+          'PET ist die physiologisch äquivalente Temperatur, ein Modell für Wärmebelastung und keine gemessene Lufttemperatur. 35 °C ist unsere Schwelle. Einschränkungen sind Datenbankeinträge. Der Betrieb ist unbekannt.',
+          'Physiological equivalent temperature (PET) models thermal stress. It is distinct from measured air temperature. We chose 35 °C as our threshold. Restrictions are recorded in the source. Current operation is unknown.',
+        )}
+      </p>
+      <p>
+        {t(
+          'ChatGPT und Codex halfen bei Konzept, Gestaltung, Datenaufbereitung, Code und Tests. Keine KI im laufenden Modell.',
+          'ChatGPT and Codex assisted with concept, design, data processing, code and tests. No runtime AI.',
+        )}
+      </p>
+      <p>
+        <a href="./evidence/aerial/index.html">
+          {t('Luftbilder & Modellwege', 'Aerial route review')}
+        </a>{' '}
+        · <a href="./evidence/data-quality.json">{t('Datenqualität', 'Data quality')}</a> ·{' '}
+        <a href="./evidence/manifest.json">{t('Quelldaten', 'Input manifest')}</a> ·{' '}
+        <a href={t('./plaene.html', './plans.html')}>{t('Alle Budgets', 'All budgets')}</a>
+      </p>
       <p>
         {t(
           'Die Liste zeigt, wie viel jeder Standort zusätzlich zu den vorherigen bringt. Öffnest du einen Standort, siehst du, was ohne ihn wegfiele. Bei Überschneidungen unterscheiden sich die beiden Zahlen.',
@@ -160,8 +204,8 @@ function Method() {
         </p>
         <p>
           {t(
-            'Im Bezirk zählen nur die dortigen Spielflächen und Wohnzellen. Für den Vorschlag gilt der Bezirk der Spielfläche. Der nächste Punkt am Weg kann jenseits der Grenze liegen. Das trifft in Berlin auf vier mögliche Standorte zu. Wege und bestehende Brunnen zählen auch über Bezirksgrenzen hinweg. Jeder Bezirk bekommt fünf eigene Punkte. Die Ergebnisse sind deshalb nicht addierbar.',
-            'District plans count only local play areas and census cells. A proposed site belongs to the district of its play area. For four sites the nearest path lies across the boundary. Paths and existing fountains in neighbouring districts still count. Each district gets its own five sites, so district results cannot be added together.',
+            'Im Bezirk zählen nur die dortigen Spielflächen und Wohnzellen. Für den Vorschlag gilt der Bezirk der Spielfläche. Der nächste Punkt am Weg kann jenseits der Grenze liegen. Das trifft in Berlin auf vier mögliche Standorte zu. Wege und bestehende Brunnen zählen auch über Bezirksgrenzen hinweg. Jeder Bezirk bekommt ein eigenes Budget. Die Ergebnisse sind deshalb nicht addierbar.',
+            'District plans count only local play areas and census cells. A proposed site belongs to the district of its play area. For four sites the nearest path lies across the boundary. Paths and existing fountains in neighbouring districts still count. Each district gets its own budget, so district results cannot be added together.',
           )}
         </p>
       </details>
@@ -231,8 +275,8 @@ function Method() {
         <summary>{t('Auswahl und Gegenprobe', 'How we select and check sites')}</summary>
         <p>
           {t(
-            'Python, Shapely und NetworkX bilden das Netz. SciPy mit HiGHS wählt fünf Standorte per ganzzahliger Optimierung. Jedes erreichte Ziel wird vor dem nächsten festgeschrieben. Weitere Gleichstände entscheidet bei Flächen zuerst die Summe der PET-Anteile über 35 °C, dann die kleinere ID-Summe. Mehrere gleich gute Lösungen sind möglich.',
-            'Python, Shapely and NetworkX build the network. SciPy and HiGHS select five sites using integer optimisation. Each result is fixed before the next goal is optimised. For play area goals, further ties favour a higher sum of PET degrees above 35 °C, then a smaller sum of site IDs. Several plans can be equally good.',
+            'Python, Shapely und NetworkX bilden das Netz. SciPy mit HiGHS wählt Standorte per ganzzahliger Optimierung. Jedes erreichte Ziel wird vor dem nächsten festgeschrieben. Für Reichweite, Hitze und Kompromiss entscheidet danach die Summe der PET-Anteile über 35 °C. Bei fünf Brunnen sind alle Plätze fest belegt. Sonst zählen bei Gleichstand weniger Punkte, zuletzt die kleinere ID-Summe. Mehrere gleich gute Lösungen sind möglich.',
+            'Python, Shapely and NetworkX build the network. SciPy and HiGHS select sites using integer optimisation. Each result is fixed before the next goal is optimised. Reach, Heat and Balance then favour a higher sum of PET degrees above 35 °C. Five means exactly five. Otherwise ties favour fewer sites, then a smaller ID sum. Several plans can be equally good.',
           )}
         </p>
         <p>
@@ -246,13 +290,13 @@ function Method() {
             <>
               {' '}
               A separate calculation from the source data confirms the play area and population
-              figures for all 260 combinations of area, goal and walking distance. The source
+              figures for 260 original radius results and all 390 selectable plans. The source
               download includes the check in <code>model/audit.py</code>.
             </>
           ) : (
             <>
               Eine zweite Berechnung aus den Quelldaten bestätigt die Flächen- und Wohnzahlen für
-              alle 260 Kombinationen aus Gebiet, Ziel und Weggrenze. Das Prüfskript liegt im
+              260 ursprüngliche Radiusläufe und alle 390 wählbaren Pläne. Das Prüfskript liegt im
               Quellcode unter <code>model/audit.py</code>.
             </>
           )}
@@ -283,8 +327,8 @@ function Method() {
         <summary>{t('Quellen, Lizenzen und Quellcode', 'Sources, licences and code')}</summary>
         <p>
           {t(
-            'Abgerufen am 18. Dezember 2026. Die Portaleinträge zum Fußgängernetz und zu den Brunnen nennen als letzte Aktualisierung den 14. Mai 2019 und den 15. Juni 2025. Neuere Wege oder Sperren können fehlen.',
-            'Retrieved on 18 December 2026. The portal lists 14 May 2019 as the last update for the pedestrian network and 15 June 2025 for drinking fountains. Recent paths or closures may be missing.',
+            'Grunddaten vom 18.12.2026, MSS und weitere Luftbilder vom 27.12.2026. Die Portaleinträge zum Fußgängernetz und zu den Brunnen nennen als letzte Aktualisierung den 14. Mai 2019 und den 15. Juni 2025. Neuere Wege oder Sperren können fehlen.',
+            'Base data retrieved on 18 Dec 2026, MSS and additional aerial views on 27 Dec 2026. The portal lists 14 May 2019 as the last update for the pedestrian network and 15 June 2025 for drinking fountains. Recent paths or closures may be missing.',
           )}
         </p>
         <p>
@@ -452,6 +496,13 @@ function MetricsDetail() {
     { t, en, number, approx, areaName, names } = p,
     reduced = useReducedMotion(),
     r = p.result
+  const series =
+    p.scope === 'Berlin'
+      ? p.model.curve!.map((n, i) => [i + 1, n])
+      : Object.entries(p.model.catalogue!.plans).map(([k, a]) => [
+          Number(k),
+          a[p.scope].reach.total,
+        ])
   const base = p.localSites.filter((s) => !isNew(s.walk)).length
   const sum = (values: Record<string, number>) =>
     Object.entries(values).reduce((a, [d, n]) => a + (local(d, p.scope) ? n : 0), 0)
@@ -576,7 +627,102 @@ function MetricsDetail() {
           </>
         )}
       </p>
-      {p.scope === 'Berlin' && p.current === 'reach' && <Variants />}
+      {p.activeK === 5 && p.scope === 'Berlin' && p.current === 'reach' && <Variants />}
+      <p>
+        {t('Bei festem Bestand bis 300 m', 'At fixed 300 m stock coverage')} ·{' '}
+        {
+          new Set(
+            p.ids.flatMap((i) =>
+              p.model.sites[i].reach
+                .filter(
+                  ([j, d]) =>
+                    d > 300 &&
+                    d <= 320 &&
+                    isNew(p.model.sites[j].walk) &&
+                    local(p.model.sites[j].district, p.scope) &&
+                    !r.areas.has(j),
+                )
+                .map(([j]) => j),
+            ),
+          ).size
+        }{' '}
+        {t('weitere Flächen über 300 bis 320 m', 'additional areas above 300 through 320 m')}.{' '}
+        {r.places.filter((s) => s.walk === null).length} / {r.total}{' '}
+        {t(
+          'ohne erfassten Bestandsweg im Suchfenster',
+          'without a recorded baseline route in the search window',
+        )}
+        .
+      </p>
+      <p>
+        {number(r.people)}{' '}
+        {t('Menschen in neu erreichten Zensuszellen', 'residents in newly reached census cells')} ·{' '}
+        {r.E}/{r.total} MSS 3–4 ({r.unknown} ?) · {r.Q} ≤ 280 m · {r.total - r.Q} &gt; 280–300 m.
+      </p>
+      <details>
+        <summary>{t('Maximale Reichweite nach Anzahl', 'Maximum reach by site limit')}</summary>
+        <p>
+          {t(
+            'Klammern zeigen den Zuwachs zur vorigen Zeile. Orte können wechseln.',
+            'Parentheses show gains over the previous row. Sites can change.',
+          )}
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th>{t('Brunnen', 'Sites')}</th>
+              <th>+ {t('Flächen', 'Areas')}</th>
+              <th>{t('Gesamt', 'Total')}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {series.map(([k, n], index) => (
+              <tr key={k}>
+                <th scope="row">{k}</th>
+                <td>
+                  {n} (+{n - (series[index - 1]?.[1] ?? 0)})
+                </td>
+                <td>
+                  {n + base}/{p.localSites.length}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </details>
+      {p.scope === 'Berlin' && (
+        <details>
+          <summary>{t('Ein Berlin-Plan nach Bezirk', 'One Berlin plan by district')}</summary>
+          <p>
+            {t('Drei niedrigste Ausgangsanteile', 'Three lowest baseline shares')} ·{' '}
+            {p.model.catalogue!.low.join(', ')}. +{r.U}
+          </p>
+          <table>
+            <thead>
+              <tr>
+                <th>{t('Bezirk', 'District')}</th>
+                <th>{t('Vorher', 'Before')}</th>
+                <th>{t('Nachher', 'After')}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {Object.entries(p.model.catalogue!.bases)
+                .slice(1)
+                .map(([d, [n, total]]) => (
+                  <tr key={d}>
+                    <th scope="row">{d}</th>
+                    <td>
+                      {n}/{total}
+                    </td>
+                    <td>
+                      {n + r.places.filter((s) => s.district === d).length}/{total}
+                    </td>
+                  </tr>
+                ))}
+            </tbody>
+          </table>
+        </details>
+      )}
       <Suspense fallback={<p>{t('Vergleich wird geladen …', 'Loading comparison …')}</p>}>
         <Sensitivity />
       </Suspense>
@@ -711,7 +857,7 @@ export function Dialogs() {
               <>
                 <p>
                   {t(
-                    'Wo helfen fünf neue Trinkbrunnen am meisten? Die nummerierten Tropfen zeigen mögliche Standorte. Öffne einen Ort, um seine Fußwege zu sehen.',
+                    'Wo helfen neue Trinkbrunnen am meisten? Die nummerierten Tropfen zeigen mögliche Standorte. Öffne einen Ort, um seine Fußwege zu sehen.',
                     'Where would five new fountains help most? Numbered drops mark proposed sites. Open one to see the walking routes.',
                   )}
                 </p>
