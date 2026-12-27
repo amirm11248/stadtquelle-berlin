@@ -82,6 +82,14 @@ def run():
         sum(distances.get(i, float("inf")) + gaps[i] <= 300 for i in range(n)),
         flush=True,
     )
+    import sys
+
+    if "--expand" in sys.argv:
+        from expand import experiment
+
+        return experiment(
+            road, lines, tree, pt, snapped, gaps, n, m, cuts, graph, distances, cells
+        )
     fountains = []
     for i in range(n, m):
         pr = props[i]
@@ -193,6 +201,16 @@ def run():
         result.append(record)
     dump("residential.json", {"cells": cell_info, "links": links})
     dump("paths.json", paths)
+    if Path("reports").is_dir():
+        Path("reports/existing-paths.json").write_text(
+            json.dumps(
+                {
+                    str(i): route(routes[i][1:])
+                    for i in range(n)
+                    if i in routes and distances[i] <= 1100
+                }
+            )
+        )
     fingerprint = hashlib.sha256()
     for payload in [result, fountains, grid, cell_info, links]:
         fingerprint.update(json.dumps(payload, ensure_ascii=False).encode())

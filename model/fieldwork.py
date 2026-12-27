@@ -81,6 +81,13 @@ for note in ["Sommerbetrieb abklären", "Kontrollweg 1", "Kontrollweg 2"]:
         note,
     )
 assert len(rows) == 20
+import sys
+
+if "--desktop" in sys.argv:
+    Path("reports/sample.json").write_text(
+        json.dumps([r[:10] for r in rows], ensure_ascii=False)
+    )
+    raise SystemExit
 destination = Path("model/wegepruefung.csv")
 if destination.exists():
     destination = destination.with_name("wegepruefung-" + snapshot["version"] + ".csv")
