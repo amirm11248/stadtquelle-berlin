@@ -1,0 +1,333 @@
+census
+Zensus ZIP SHA-256 1a8428d31eab264c8717bfdcbf40fbd66c217edb2e2a98d0e67741bd8a1a941a
+Multiple districts: 0 on boundary: 0
+Unknown or suppressed: Series([], Name: count, dtype: int64) zero: 0
+All 3595261
+Berlin 40662 3595261 28265 2663235 74.08 35970 3289464 91.49 39147 3510655 97.65
+Mitte 2147 358563 1526 267437 74.59 1918 330276 92.11 2072 349788 97.55
+Friedrichshain-Kreuzberg 1367 265457 1044 211857 79.81 1269 254595 95.91 1348 263619 99.31
+Pankow 4770 399359 3355 313450 78.49 4245 377101 94.43 4604 394835 98.87
+Charlottenburg-Wilmersdorf 2721 317240 1995 249028 78.5 2458 297842 93.89 2654 313665 98.87
+Spandau 3289 237680 2073 159357 67.05 2694 201185 84.65 3025 223530 94.05
+Steglitz-Zehlendorf 4854 295011 3398 210103 71.22 4347 267653 90.73 4702 286906 97.25
+Tempelhof-Schöneberg 3239 329492 2304 240309 72.93 2950 304762 92.49 3163 323334 98.13
+Neukölln 3003 303682 2048 220454 72.59 2656 274314 90.33 2909 296692 97.7
+Treptow-Köpenick 4879 275634 3142 196288 71.21 4107 245256 88.98 4574 265140 96.19
+Marzahn-Hellersdorf 3914 269993 2828 207393 76.81 3593 252245 93.43 3854 268222 99.34
+Lichtenberg 2428 290404 1824 221216 76.18 2206 267627 92.16 2356 284011 97.8
+Reinickendorf 4051 252746 2728 166343 65.81 3527 216608 85.7 3886 240913 95.32
+Split cells and residents 409 11607
+Split cells and residents 417 7914
+python model/$t.py  8.75s user 1.60s system 80% cpu 12.828 total
+paths
+Network 208250
+Areas, water 1648 219
+parks 781
+residential 1560
+missing 88
+Air 341 walk 201
+1396 Blockpark zw.Lück- u. Fischerstr./Spielp 209.5891 527.4752 527.4751543103272 Fischerstr./ Max-Taut-Schule 
+1402 R.-Seiffert-Str. ggü. 19-23 Bolzpl. 298.4552 396.6092 396.60921437591486 Fennpfuhlpark Süd (ggü. Paul-Junius-Str.)
+1407 Hönower Weg / Mellenseestr. 9-12 /Sp. 80.2068 306.5989 306.59893991345393 Mellenseestr./ Quartierspark
+1416 Stadtpark Lichtenberg / Sprühanl. 187.7045 336.355 345.3431846182751 Stadtpark/ Eingang Kielblockstr.
+1429 Ontarioseestr. ggü. 10-14 / Spielplatz 296.0118 435.691 435.6910278787103 Heinrich-Dathe-Platz (ggü. Nr.3)
+1430 Upstallweg/Erich-Kurz-Str.11a/Ballsp. 202.8917 961.0068 961.00683336511 Heinrich-Dathe-Platz (ggü. Nr.3)
+1431 Nöldnerplatz / Spielpl. 150.4593 417.6228 417.62282730805174 Türrschmidtstr./ Kaskelstr.
+1432 Quartierspark Mellenseestr. / Spielpl. 231.8907 355.6133 355.6132766456836 Mellenseestr./ Quartierspark
+1439 Franz-Mett-Str. 2-4 / Spielpl. 242.1362 566.1587 566.1587463959554 Am Tierpark 41/ vor Schloß Friedrichsfelde
+1442 Upstallweg / Erich-Kurz-Str. 9-11 / Spielplatz 143.1661 846.2831 846.2831437258196 Heinrich-Dathe-Platz (ggü. Nr.3)
+1458 Fennpfuhlpark Spielpl.an der Kirche 276.4983 342.2946 342.2945953801006 Fennpfuhlpark Süd (ggü. Paul-Junius-Str.)
+1461 Barther Pfuhl "Hügel"/hint.Barther Str.12/Sp. 226.631 390.1956 390.1956072008635 Zingster Str. / Ahrenshooper Str.
+1464 Hagenower Ring 54-60 ggü.  / Spielpl. 246.2743 528.1317 528.1316559835058 Hagenower Ring (ggü. Nr. 9 Grünfläche)
+1472 Fennpfuhlpark / Spielpl. 245.756 360.4028 360.402755469122 Anton-Saefkow-Platz (nähe Schwimmhalle/ Spielplatz)
+1482 Konrad-Wolf-Str.92/Küstriner Str./Spielp 227.9783 307.1521 307.15213011707016 Küstriner Str. 11 (ggü. Ehrenmal)
+1484 Barther Pfuhl / Zingster Str. 23 / Spiepl. 194.132 317.5034 317.5033913532667 Zingster Str. / Ahrenshooper Str.
+1497 Erieseering ggü. 20 / Spielpl. 242.5819 350.948 350.9480056563765 Heinrich-Dathe-Platz (ggü. Nr.3)
+1594 Schnitterinnenweg Fitness-Pfad 257.6842 331.1489 331.1488774400386 Hagenower Ring (ggü. Nr. 9 Grünfläche)
+1619 Quartierspark Mellenseestr. / Fitnessbereiche 264.7354 392.9899 392.98992370564787 Mellenseestr./ Quartierspark
+python model/$t.py  9.24s user 1.40s system 88% cpu 12.054 total
+cellmap
+python model/$t.py  0.29s user 0.07s system 70% cpu 0.510 total
+solve
+Berlin reach 201 26 6 3 7896 [617, 629, 1528, 1593, 1636]
+Berlin balance 201 21 11 0 4866 [418, 617, 855, 1126, 1593]
+Berlin heat 201 15 15 0 5353 [418, 867, 1057, 1126, 1141]
+Berlin homes 201 8 4 0 22495 [152, 178, 624, 705, 1010]
+Charlottenburg-Wilmersdorf reach 14 13 4 2 8912 [7, 28, 38, 51, 75]
+Charlottenburg-Wilmersdorf balance 14 12 5 1 11171 [7, 26, 28, 38, 75]
+Charlottenburg-Wilmersdorf heat 14 8 7 0 11519 [7, 13, 26, 33, 75]
+Charlottenburg-Wilmersdorf homes 14 8 4 1 14382 [26, 31, 35, 59, 72]
+Friedrichshain-Kreuzberg reach 36 21 7 0 12522 [617, 629, 702, 730, 756]
+Friedrichshain-Kreuzberg balance 36 17 9 0 10688 [617, 644, 683, 702, 756]
+Friedrichshain-Kreuzberg heat 36 13 10 0 10585 [644, 679, 683, 702, 756]
+Friedrichshain-Kreuzberg homes 36 9 4 0 20784 [624, 646, 695, 705, 758]
+Lichtenberg reach 30 18 2 0 3920 [1399, 1442, 1445, 1501, 1636]
+Lichtenberg balance 30 15 7 0 6653 [1433, 1470, 1493, 1501, 1636]
+Lichtenberg heat 30 10 10 0 4970 [1433, 1467, 1470, 1488, 1493]
+Lichtenberg homes 30 5 0 0 11876 [1410, 1437, 1453, 1480, 1619]
+Marzahn-Hellersdorf reach 1 18 7 0 8010 [1161, 1163, 1170, 1175, 1212]
+Marzahn-Hellersdorf balance 1 16 9 0 7466 [1158, 1163, 1170, 1175, 1212]
+Marzahn-Hellersdorf heat 1 14 10 0 5610 [1158, 1163, 1170, 1189, 1212]
+Marzahn-Hellersdorf homes 1 15 6 0 11269 [1148, 1175, 1212, 1219, 1234]
+Mitte reach 37 19 9 5 12176 [818, 855, 867, 907, 1528]
+Mitte balance 37 18 11 4 12041 [818, 820, 855, 867, 1528]
+Mitte heat 37 18 11 4 12041 [818, 820, 855, 867, 1528]
+Mitte homes 37 12 2 5 16601 [807, 850, 875, 907, 941]
+Neukölln reach 15 14 4 0 4738 [124, 125, 130, 199, 200]
+Neukölln balance 15 12 8 0 4863 [111, 124, 125, 130, 147]
+Neukölln heat 15 10 10 0 7463 [111, 115, 124, 125, 147]
+Neukölln homes 15 7 6 0 19764 [121, 152, 156, 178, 181]
+Pankow reach 22 16 10 0 6502 [1025, 1054, 1057, 1134, 1141]
+Pankow balance 22 13 12 0 4304 [971, 1054, 1055, 1057, 1141]
+Pankow heat 22 13 12 0 4304 [971, 1054, 1055, 1057, 1141]
+Pankow homes 22 12 6 0 16327 [997, 1010, 1021, 1106, 1138]
+Reinickendorf reach 6 11 8 0 6221 [346, 359, 364, 366, 392]
+Reinickendorf balance 6 10 9 0 6395 [346, 359, 364, 366, 382]
+Reinickendorf heat 6 10 9 0 6395 [346, 359, 364, 366, 382]
+Reinickendorf homes 6 8 4 1 9609 [364, 366, 394, 397, 1543]
+Spandau reach 14 15 6 3 2862 [401, 418, 426, 479, 1593]
+Spandau balance 14 12 8 0 3397 [410, 414, 418, 479, 1593]
+Spandau heat 14 12 8 0 3397 [410, 414, 418, 479, 1593]
+Spandau homes 14 6 1 3 7528 [439, 445, 449, 461, 469]
+Steglitz-Zehlendorf reach 6 11 5 0 4672 [218, 219, 235, 257, 276]
+Steglitz-Zehlendorf balance 6 9 6 0 4818 [218, 219, 235, 276, 1603]
+Steglitz-Zehlendorf heat 6 9 6 0 4818 [218, 219, 235, 276, 1603]
+Steglitz-Zehlendorf homes 6 8 1 0 12575 [219, 226, 249, 255, 317]
+Tempelhof-Schöneberg reach 15 15 4 2 6490 [507, 552, 571, 597, 1520]
+Tempelhof-Schöneberg balance 15 13 8 2 6488 [506, 571, 577, 597, 1520]
+Tempelhof-Schöneberg heat 15 13 8 2 6488 [506, 571, 577, 597, 1520]
+Tempelhof-Schöneberg homes 15 7 1 0 15081 [538, 585, 590, 602, 614]
+Treptow-Köpenick reach 5 17 2 0 3735 [1269, 1275, 1276, 1377, 1387]
+Treptow-Köpenick balance 5 14 8 0 6489 [1268, 1282, 1320, 1377, 1387]
+Treptow-Köpenick heat 5 12 9 0 6716 [1268, 1280, 1282, 1320, 1387]
+Treptow-Köpenick homes 5 9 7 0 11116 [1268, 1294, 1318, 1320, 1354]
+python model/$t.py  18.76s user 1.69s system 106% cpu 19.113 total
+check
+Berlin reach 126 16 9 1 5243 [597, 622, 646, 821, 1212]
+Berlin balance 126 13 11 1 4169 [597, 821, 855, 1055, 1212]
+Berlin heat 126 13 11 1 4169 [597, 821, 855, 1055, 1212]
+Berlin homes 126 6 3 0 11269 [178, 182, 625, 727, 1138]
+Berlin reach 185 25 6 3 6921 [452, 617, 629, 1387, 1528]
+Berlin balance 185 20 11 3 6109 [418, 617, 1126, 1142, 1528]
+Berlin heat 185 15 15 0 5242 [418, 867, 1057, 1126, 1142]
+Berlin homes 185 8 4 0 20295 [152, 181, 625, 749, 1010]
+Berlin reach 217 27 8 0 9255 [649, 730, 1170, 1593, 1636]
+Berlin balance 217 22 13 0 9699 [418, 649, 657, 730, 818]
+Berlin heat 217 16 16 0 7620 [418, 657, 818, 1005, 1057]
+Berlin homes 217 9 6 0 25369 [152, 178, 625, 756, 1010]
+Berlin reach 301 35 9 0 14943 [452, 649, 683, 1139, 1170]
+Berlin balance 301 29 13 0 15919 [683, 826, 1010, 1057, 1170]
+Berlin heat 301 21 15 0 10835 [418, 826, 1010, 1054, 1057]
+Berlin homes 301 14 5 0 36132 [178, 624, 634, 641, 646]
+Charlottenburg-Wilmersdorf reach 9 9 1 1 2952 [0, 27, 33, 56, 62]
+Charlottenburg-Wilmersdorf balance 9 8 2 0 3315 [0, 13, 27, 33, 56]
+Charlottenburg-Wilmersdorf heat 9 5 5 0 3791 [13, 32, 33, 69, 97]
+Charlottenburg-Wilmersdorf homes 9 6 3 0 7690 [26, 27, 33, 35, 46]
+Charlottenburg-Wilmersdorf reach 12 13 4 2 6849 [7, 28, 48, 51, 75]
+Charlottenburg-Wilmersdorf balance 12 12 5 1 9650 [7, 26, 28, 48, 75]
+Charlottenburg-Wilmersdorf heat 12 8 7 0 10708 [7, 13, 26, 33, 75]
+Charlottenburg-Wilmersdorf homes 12 10 3 2 13639 [26, 28, 31, 46, 72]
+Charlottenburg-Wilmersdorf reach 17 13 6 2 8640 [0, 7, 32, 51, 97]
+Charlottenburg-Wilmersdorf balance 17 12 7 1 10626 [0, 7, 26, 32, 97]
+Charlottenburg-Wilmersdorf heat 17 10 8 1 13198 [7, 26, 32, 33, 97]
+Charlottenburg-Wilmersdorf homes 17 8 4 1 15653 [31, 33, 50, 59, 72]
+Charlottenburg-Wilmersdorf reach 25 14 4 3 13189 [0, 32, 51, 73, 75]
+Charlottenburg-Wilmersdorf balance 25 12 8 1 16031 [0, 7, 32, 58, 75]
+Charlottenburg-Wilmersdorf heat 25 11 9 1 18536 [7, 32, 58, 75, 79]
+Charlottenburg-Wilmersdorf homes 25 8 5 1 22125 [31, 32, 53, 59, 93]
+Friedrichshain-Kreuzberg reach 21 15 5 0 3793 [622, 646, 649, 679, 753]
+Friedrichshain-Kreuzberg balance 21 13 8 0 5246 [622, 646, 654, 679, 683]
+Friedrichshain-Kreuzberg heat 21 13 8 0 5246 [622, 646, 654, 679, 683]
+Friedrichshain-Kreuzberg homes 21 6 3 0 9788 [624, 625, 705, 727, 756]
+Friedrichshain-Kreuzberg reach 34 21 6 0 13836 [617, 629, 646, 730, 756]
+Friedrichshain-Kreuzberg balance 34 19 8 0 9706 [617, 629, 644, 711, 756]
+Friedrichshain-Kreuzberg heat 34 12 10 0 10078 [644, 654, 679, 711, 756]
+Friedrichshain-Kreuzberg homes 34 10 5 1 18682 [625, 646, 705, 720, 756]
+Friedrichshain-Kreuzberg reach 39 24 6 0 13571 [629, 634, 649, 730, 734]
+Friedrichshain-Kreuzberg balance 39 21 9 0 17105 [634, 649, 702, 730, 756]
+Friedrichshain-Kreuzberg heat 39 16 10 0 16272 [634, 644, 702, 730, 756]
+Friedrichshain-Kreuzberg homes 39 10 5 0 22456 [625, 634, 674, 695, 756]
+Friedrichshain-Kreuzberg reach 50 31 7 0 20715 [618, 622, 649, 653, 683]
+Friedrichshain-Kreuzberg balance 50 27 10 0 19664 [649, 653, 683, 703, 724]
+Friedrichshain-Kreuzberg heat 50 22 11 0 24164 [634, 653, 683, 703, 724]
+Friedrichshain-Kreuzberg homes 50 18 6 0 34635 [624, 634, 641, 646, 730]
+Lichtenberg reach 19 13 4 0 630 [1416, 1470, 1493, 1609, 1643]
+Lichtenberg balance 19 11 8 0 1584 [1416, 1433, 1467, 1470, 1493]
+Lichtenberg heat 19 10 10 0 2016 [1433, 1467, 1470, 1488, 1493]
+Lichtenberg homes 19 5 3 0 7271 [1411, 1427, 1453, 1455, 1496]
+Lichtenberg reach 27 16 1 0 3717 [1399, 1408, 1414, 1445, 1501]
+Lichtenberg balance 27 13 7 0 4479 [1399, 1433, 1470, 1493, 1501]
+Lichtenberg heat 27 10 10 0 4213 [1433, 1467, 1470, 1488, 1493]
+Lichtenberg homes 27 9 1 0 11255 [1401, 1402, 1461, 1480, 1619]
+Lichtenberg reach 33 20 4 0 4648 [1399, 1501, 1595, 1601, 1636]
+Lichtenberg balance 33 17 7 0 7497 [1433, 1470, 1501, 1601, 1636]
+Lichtenberg heat 33 11 10 0 5598 [1433, 1467, 1470, 1488, 1601]
+Lichtenberg homes 33 7 1 0 12957 [1401, 1410, 1432, 1453, 1480]
+Lichtenberg reach 43 21 3 0 6227 [1445, 1462, 1465, 1496, 1498]
+Lichtenberg balance 43 18 8 0 8700 [1414, 1433, 1493, 1496, 1498]
+Lichtenberg heat 43 13 11 0 9002 [1433, 1463, 1467, 1493, 1496]
+Lichtenberg homes 43 8 4 0 18852 [1401, 1410, 1422, 1453, 1480]
+Marzahn-Hellersdorf reach 1 15 3 0 3664 [1149, 1154, 1174, 1212, 1228]
+Marzahn-Hellersdorf balance 1 12 7 1 3122 [1152, 1174, 1212, 1244, 1562]
+Marzahn-Hellersdorf heat 1 12 7 1 3122 [1152, 1174, 1212, 1244, 1562]
+Marzahn-Hellersdorf homes 1 10 3 1 5768 [1170, 1174, 1228, 1604, 1629]
+Marzahn-Hellersdorf reach 1 17 6 0 6856 [1161, 1163, 1170, 1175, 1212]
+Marzahn-Hellersdorf balance 1 14 9 0 5118 [1158, 1163, 1175, 1189, 1212]
+Marzahn-Hellersdorf heat 1 12 10 0 5667 [1158, 1163, 1189, 1212, 1234]
+Marzahn-Hellersdorf homes 1 14 5 1 10358 [1170, 1175, 1219, 1604, 1629]
+Marzahn-Hellersdorf reach 1 20 7 0 8281 [1149, 1163, 1170, 1175, 1212]
+Marzahn-Hellersdorf balance 1 17 10 0 6827 [1158, 1163, 1170, 1212, 1230]
+Marzahn-Hellersdorf heat 1 17 10 0 6827 [1158, 1163, 1170, 1212, 1230]
+Marzahn-Hellersdorf homes 1 15 5 0 11972 [1151, 1175, 1212, 1228, 1234]
+Marzahn-Hellersdorf reach 1 25 9 0 13390 [1163, 1170, 1213, 1219, 1232]
+Marzahn-Hellersdorf balance 1 23 11 0 10017 [1158, 1163, 1170, 1213, 1232]
+Marzahn-Hellersdorf heat 1 23 11 0 10017 [1158, 1163, 1170, 1213, 1232]
+Marzahn-Hellersdorf homes 1 17 7 0 16095 [1153, 1163, 1212, 1219, 1629]
+Mitte reach 26 13 8 3 5357 [820, 821, 855, 907, 1529]
+Mitte balance 26 12 10 2 5196 [815, 820, 821, 855, 1529]
+Mitte heat 26 12 10 2 5196 [815, 820, 821, 855, 1529]
+Mitte homes 26 8 2 3 8405 [770, 788, 797, 822, 904]
+Mitte reach 35 18 9 5 9310 [818, 855, 867, 911, 1528]
+Mitte balance 35 16 11 3 9691 [818, 820, 855, 867, 1528]
+Mitte heat 35 16 11 3 9691 [818, 820, 855, 867, 1528]
+Mitte homes 35 13 2 6 14815 [807, 839, 850, 941, 942]
+Mitte reach 40 20 10 6 12001 [818, 843, 867, 907, 1528]
+Mitte balance 40 18 12 4 11866 [818, 820, 843, 867, 1528]
+Mitte heat 40 18 12 4 11866 [818, 820, 843, 867, 1528]
+Mitte homes 40 13 5 4 17766 [807, 821, 850, 875, 941]
+Mitte reach 58 19 11 3 16005 [818, 826, 867, 907, 928]
+Mitte balance 58 17 13 1 15360 [818, 820, 826, 867, 928]
+Mitte heat 58 17 13 1 15360 [818, 820, 826, 867, 928]
+Mitte homes 58 14 3 6 28165 [792, 839, 855, 941, 942]
+Neukölln reach 11 12 6 0 2459 [115, 143, 147, 199, 1515]
+Neukölln balance 11 10 9 1 5334 [115, 121, 143, 147, 158]
+Neukölln heat 11 10 9 1 5334 [115, 121, 143, 147, 158]
+Neukölln homes 11 8 4 0 10213 [115, 152, 178, 181, 182]
+Neukölln reach 15 13 6 0 3769 [111, 124, 125, 199, 1514]
+Neukölln balance 15 12 8 0 3873 [111, 124, 125, 147, 1514]
+Neukölln heat 15 10 10 0 5967 [111, 115, 124, 125, 147]
+Neukölln homes 15 7 6 0 18177 [121, 152, 156, 178, 181]
+Neukölln reach 15 14 6 0 6275 [111, 124, 125, 130, 202]
+Neukölln balance 15 12 8 0 6513 [111, 124, 125, 130, 147]
+Neukölln heat 15 10 10 0 8794 [111, 115, 124, 125, 147]
+Neukölln homes 15 7 6 0 22261 [152, 156, 174, 178, 181]
+Neukölln reach 24 20 4 0 3784 [130, 143, 195, 202, 207]
+Neukölln balance 24 16 8 0 5406 [111, 124, 143, 195, 202]
+Neukölln heat 24 11 11 0 5848 [111, 124, 143, 147, 176]
+Neukölln homes 24 8 6 0 25527 [128, 152, 156, 174, 178]
+Pankow reach 15 10 10 0 1788 [982, 983, 1047, 1055, 1057]
+Pankow balance 15 10 10 0 1788 [982, 983, 1047, 1055, 1057]
+Pankow heat 15 10 10 0 1788 [982, 983, 1047, 1055, 1057]
+Pankow homes 15 5 3 0 8522 [1008, 1021, 1119, 1133, 1138]
+Pankow reach 20 16 10 0 5788 [982, 1025, 1057, 1134, 1142]
+Pankow balance 20 13 12 0 3632 [971, 982, 1055, 1057, 1142]
+Pankow heat 20 13 12 0 3632 [971, 982, 1055, 1057, 1142]
+Pankow homes 20 11 4 0 14566 [1010, 1021, 1106, 1138, 1145]
+Pankow reach 22 16 12 0 8837 [983, 1005, 1054, 1057, 1134]
+Pankow balance 22 14 13 0 6750 [971, 983, 1005, 1054, 1057]
+Pankow heat 22 14 13 0 6750 [971, 983, 1005, 1054, 1057]
+Pankow homes 22 13 7 0 18566 [997, 1010, 1021, 1138, 1141]
+Pankow reach 32 22 14 0 14241 [983, 1010, 1054, 1057, 1139]
+Pankow balance 32 22 14 0 14241 [983, 1010, 1054, 1057, 1139]
+Pankow heat 32 22 14 0 14241 [983, 1010, 1054, 1057, 1139]
+Pankow homes 32 11 5 0 26150 [998, 1021, 1056, 1106, 1133]
+Reinickendorf reach 3 10 4 2 1658 [338, 341, 346, 348, 366]
+Reinickendorf balance 3 8 6 2 2335 [338, 342, 346, 366, 373]
+Reinickendorf heat 3 7 7 0 2509 [342, 346, 366, 373, 1580]
+Reinickendorf homes 3 6 3 1 4792 [340, 362, 366, 397, 398]
+Reinickendorf reach 6 10 8 2 5107 [338, 346, 359, 364, 366]
+Reinickendorf balance 6 9 9 0 5331 [342, 346, 359, 364, 366]
+Reinickendorf heat 6 9 9 0 5331 [342, 346, 359, 364, 366]
+Reinickendorf homes 6 6 3 1 7667 [342, 362, 366, 394, 397]
+Reinickendorf reach 7 11 8 0 7258 [346, 359, 364, 366, 392]
+Reinickendorf balance 7 9 9 0 7451 [342, 346, 359, 364, 366]
+Reinickendorf heat 7 9 9 0 7451 [342, 346, 359, 364, 366]
+Reinickendorf homes 7 7 5 1 10531 [342, 359, 366, 394, 397]
+Reinickendorf reach 10 13 9 0 11839 [346, 351, 359, 364, 366]
+Reinickendorf balance 10 12 10 0 11366 [344, 346, 359, 364, 366]
+Reinickendorf heat 10 12 10 0 11366 [344, 346, 359, 364, 366]
+Reinickendorf homes 10 10 7 1 18222 [359, 364, 366, 394, 397]
+Spandau reach 11 12 3 3 847 [402, 408, 426, 452, 1621]
+Spandau balance 11 10 5 3 1226 [410, 414, 426, 452, 1621]
+Spandau heat 11 8 6 0 729 [410, 414, 417, 452, 1621]
+Spandau homes 11 6 0 3 3746 [436, 445, 449, 461, 481]
+Spandau reach 14 15 5 3 2479 [401, 418, 426, 452, 479]
+Spandau balance 14 12 7 0 3065 [410, 414, 418, 452, 479]
+Spandau heat 14 12 7 0 3065 [410, 414, 418, 452, 479]
+Spandau homes 14 6 2 2 6906 [410, 445, 449, 461, 469]
+Spandau reach 15 15 6 3 3281 [401, 418, 426, 479, 1593]
+Spandau balance 15 12 8 0 3932 [410, 414, 418, 479, 1593]
+Spandau heat 15 12 8 0 3932 [410, 414, 418, 479, 1593]
+Spandau homes 15 6 1 3 8192 [439, 445, 449, 461, 469]
+Spandau reach 17 17 7 3 5046 [418, 426, 452, 465, 479]
+Spandau balance 17 16 8 0 3490 [418, 452, 465, 475, 479]
+Spandau heat 17 16 8 0 3490 [418, 452, 465, 475, 479]
+Spandau homes 17 7 2 4 11551 [410, 426, 439, 445, 469]
+Steglitz-Zehlendorf reach 2 11 3 0 1435 [218, 257, 261, 262, 276]
+Steglitz-Zehlendorf balance 2 9 5 0 1609 [218, 228, 257, 276, 1603]
+Steglitz-Zehlendorf heat 2 7 6 0 1456 [218, 228, 276, 312, 1603]
+Steglitz-Zehlendorf homes 2 5 0 0 5835 [226, 249, 255, 328, 333]
+Steglitz-Zehlendorf reach 5 11 5 0 3898 [218, 219, 235, 257, 276]
+Steglitz-Zehlendorf balance 5 9 6 0 4025 [218, 219, 235, 276, 1603]
+Steglitz-Zehlendorf heat 5 9 6 0 4025 [218, 219, 235, 276, 1603]
+Steglitz-Zehlendorf homes 5 8 1 0 9937 [219, 226, 328, 333, 334]
+Steglitz-Zehlendorf reach 6 14 4 0 4536 [225, 257, 261, 267, 276]
+Steglitz-Zehlendorf balance 6 13 5 0 6048 [219, 225, 261, 267, 276]
+Steglitz-Zehlendorf heat 6 11 6 0 5821 [218, 219, 261, 267, 276]
+Steglitz-Zehlendorf homes 6 9 1 0 14367 [219, 226, 249, 255, 317]
+Steglitz-Zehlendorf reach 11 18 1 0 12359 [225, 235, 249, 288, 314]
+Steglitz-Zehlendorf balance 11 15 4 0 10848 [225, 235, 249, 265, 267]
+Steglitz-Zehlendorf heat 11 11 6 0 7973 [218, 219, 235, 265, 267]
+Steglitz-Zehlendorf homes 11 10 1 0 21616 [219, 226, 249, 255, 333]
+Tempelhof-Schöneberg reach 6 12 6 1 4765 [507, 563, 577, 589, 597]
+Tempelhof-Schöneberg balance 6 10 7 1 4477 [505, 563, 577, 589, 597]
+Tempelhof-Schöneberg heat 6 10 7 1 4477 [505, 563, 577, 589, 597]
+Tempelhof-Schöneberg homes 6 9 4 1 7336 [577, 585, 589, 599, 607]
+Tempelhof-Schöneberg reach 13 15 6 2 6174 [507, 552, 577, 597, 1520]
+Tempelhof-Schöneberg balance 13 13 9 2 6945 [571, 577, 597, 1520, 1639]
+Tempelhof-Schöneberg heat 13 13 9 2 6945 [571, 577, 597, 1520, 1639]
+Tempelhof-Schöneberg homes 13 6 0 0 14251 [538, 585, 593, 602, 614]
+Tempelhof-Schöneberg reach 17 15 4 2 6543 [507, 552, 571, 597, 1518]
+Tempelhof-Schöneberg balance 17 13 7 2 7609 [506, 571, 593, 597, 1518]
+Tempelhof-Schöneberg heat 17 13 7 2 7609 [506, 571, 593, 597, 1518]
+Tempelhof-Schöneberg homes 17 7 1 0 16700 [514, 538, 585, 590, 602]
+Tempelhof-Schöneberg reach 21 18 6 2 13614 [485, 571, 593, 597, 1518]
+Tempelhof-Schöneberg balance 21 16 9 1 13634 [494, 506, 571, 593, 597]
+Tempelhof-Schöneberg heat 21 14 10 1 12854 [494, 506, 588, 593, 597]
+Tempelhof-Schöneberg homes 21 11 3 0 25521 [516, 538, 590, 593, 602]
+Treptow-Köpenick reach 2 13 4 0 1626 [1269, 1282, 1310, 1354, 1377]
+Treptow-Köpenick balance 2 11 7 1 1877 [1269, 1282, 1313, 1354, 1359]
+Treptow-Köpenick heat 2 10 8 1 2092 [1282, 1313, 1354, 1359, 1378]
+Treptow-Köpenick homes 2 5 4 0 6138 [1267, 1268, 1294, 1318, 1320]
+Treptow-Köpenick reach 3 17 2 0 3306 [1269, 1275, 1276, 1377, 1387]
+Treptow-Köpenick balance 3 14 8 0 5683 [1268, 1282, 1320, 1377, 1387]
+Treptow-Köpenick heat 3 12 10 0 6201 [1268, 1282, 1313, 1320, 1387]
+Treptow-Köpenick homes 3 10 5 0 10105 [1268, 1294, 1318, 1320, 1341]
+Treptow-Köpenick reach 5 17 2 0 3525 [1269, 1275, 1276, 1349, 1377]
+Treptow-Köpenick balance 5 14 8 0 5934 [1268, 1282, 1320, 1349, 1377]
+Treptow-Köpenick heat 5 12 9 0 6275 [1268, 1280, 1282, 1320, 1349]
+Treptow-Köpenick homes 5 10 7 0 12407 [1268, 1294, 1318, 1324, 1354]
+Treptow-Köpenick reach 9 18 6 1 6756 [1279, 1302, 1349, 1359, 1377]
+Treptow-Köpenick balance 9 15 9 0 8388 [1279, 1282, 1302, 1320, 1349]
+Treptow-Köpenick heat 9 13 10 0 9122 [1268, 1279, 1282, 1320, 1349]
+Treptow-Köpenick homes 9 10 6 0 16285 [1267, 1318, 1324, 1341, 1387]
+Zufall 1 [6.0, 7.0, 8.0] 16 Rang [617, 636, 649, 750, 1593] 12 Schrittweise [617, 1593, 629, 1528, 1636] 26
+Weggrenze, feste Wahl, neu optimiert
+200 13 16
+280 21 25
+300 26 26
+320 25 27
+400 24 35
+python model/$t.py  75.34s user 6.82s system 140% cpu 58.575 total
+validate
+Checked 260 scenarios. 8 reach ties.
+python model/$t.py  0.20s user 0.05s system 85% cpu 0.293 total
+audit
+Verified 139 detours, 8255 mapped cells and 20728 candidate-to-cell distances.
+Verified 260 scenarios against 208250 walking segments, 1648 sites, 219 fountains and 35970 census cells.
+python model/$t.py  12.26s user 0.87s system 96% cpu 13.562 total
+map
+Overview 6
+All 244
+python model/$t.py  11.31s user 0.52s system 98% cpu 12.018 total
+Only in ../../public/data: context.json

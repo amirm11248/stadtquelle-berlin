@@ -1,13 +1,10 @@
 """Reproducible robustness, baselines, source manifest and non-JS fallback."""
 
-import hashlib
 import json
 import random
-from pathlib import Path
 from statistics import quantiles
 
-from download import layers
-from solve import CACHE, OUT, dump, sites, solve
+from solve import OUT, dump, sites, solve
 from table import generate
 
 plans = json.loads((OUT / "plans.json").read_text())
@@ -71,10 +68,4 @@ for d in steps:
         len(merged(plans["Berlin"]["reach"]["ids"], d)),
         runs["Berlin"][d]["reach"]["total"],
     )
-files = [CACHE / (key + ".json") for key in layers] + [CACHE / "census.zip"]
-Path("model/sha256.txt").write_text(
-    "".join(
-        hashlib.sha256(f.read_bytes()).hexdigest() + "  " + str(f) + "\n" for f in files
-    )
-)
 generate(plans, sites)
