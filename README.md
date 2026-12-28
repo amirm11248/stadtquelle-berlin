@@ -20,7 +20,7 @@ Am **Hagenower Ring** liegen zwischen Spielfläche und Brunnen 246 m Luftlinie. 
 
 Wähle auf der **Karte** ganz Berlin oder einen Bezirk, stelle das Budget ein und öffne einen Vorschlag. Über **Eigene Standorte wählen** kannst du Punkte austauschen. Überschneidungen zählen nur einmal.
 
-![Berliner Reichweitenplan mit fünf nummerierten Standorten und dem jeweiligen Zuwachs in der Liste](docs/screenshots/map-1440.webp)
+![Berliner Reichweitenplan mit fünf nummerierten Standorten und dem jeweiligen Zuwachs in der Liste](docs/screenshots/berlin-reichweite-1440.webp)
 
 <img align="right" width="160" src="docs/screenshots/map-390.webp" alt="Mobile Karte im Dunkelmodus mit fünf Vorschlägen und Auswahl des Planungsziels">
 
