@@ -2,7 +2,7 @@ StadtQuelle Berlin · Hinweise zu Nutzung und Nachnutzung / Sources and licences
 
 English
 
-KiezFix Berlin contributors, 2026. Our code is available under the MIT licence.
+StadtQuelle Berlin contributors, 2026. Our code is available under the MIT licence.
 Our original text, illustrations and design are licensed under CC BY 4.0.
 Please credit StadtQuelle Berlin and link to the application.
 https://creativecommons.org/licenses/by/4.0/
@@ -23,7 +23,7 @@ Source links and licence notices, including indirect dependencies, follow below.
 
 Deutsch
 
-KiezFix Berlin contributors, 2026. Eigener Programmcode steht unter der MIT-Lizenz.
+StadtQuelle Berlin contributors, 2026. Eigener Programmcode steht unter der MIT-Lizenz.
 Eigene redaktionelle Texte, Grafiken und Gestaltung stehen unter CC BY 4.0.
 Namensnennung „StadtQuelle Berlin“ mit Verweis auf die Anwendung.
 https://creativecommons.org/licenses/by/4.0/deed.de
@@ -59,6 +59,7 @@ Die folgenden Hinweise enthalten auch Lizenzen mittelbarer Abhängigkeiten.
 Interface components
 Sliding Tabs, ShadcnStore, adapted from Transitions.dev via 21st.dev
 https://21st.dev/@shadcnstore/components/motion-sliding-tabs
+MIT License · https://shadcnstore.com/license (Free Blocks)
 Adapted for map controls, button semantics, responsive sizing and reduced motion.
 Hairline by Lucas Marques, figure engine. Berlin scene created for StadtQuelle.
 https://github.com/lucasmarkes/hairline
@@ -78,7 +79,33 @@ https://daten.berlin.de/datensaetze/monitoring-soziale-stadtentwicklung-mss-2025
 
 MIT License
 
-Copyright (c) 2026 KiezFix Berlin contributors
+Copyright (c) 2026 StadtQuelle Berlin contributors (formerly KiezFix Berlin contributors)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+Sliding Tabs · ShadcnStore (Transitions.dev)
+https://21st.dev/@shadcnstore/components/motion-sliding-tabs
+
+MIT License
+
+Copyright (c) ShadcnStore
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
