@@ -1,10 +1,12 @@
+**[Deutsch](README.md) | [English](README.en.md)**
+
 # StadtQuelle Berlin
 
-**Wo helfen zusätzliche Trinkbrunnen in Berlin am meisten?** Mit fünf neuen Brunnen könnten **26 weitere Spielflächen** in höchstens 300 Metern Fußweg einen Brunnen erreichen. Wer zuerst Quartiere mit niedrigem Sozialstatus versorgen möchte, würde andere Standorte wählen.
+**Wo helfen zusätzliche Trinkbrunnen in Berlin am meisten?** Mit fünf neuen Brunnen lägen **26 weitere Spielflächen** höchstens 300 m Fußweg von einem Brunnen entfernt. Wer zuerst Quartiere mit niedrigem Sozialstatus versorgen möchte, würde andere Standorte wählen.
 
 **[StadtQuelle öffnen](https://amirm11248.github.io/stadtquelle-berlin/)** · [Rundgang für die Jury](submission/jury-walkthrough.de.md) · [Ergebnisse ohne JavaScript](https://amirm11248.github.io/stadtquelle-berlin/plaene.html)
 
-*Where would new drinking fountains help Berlin most? Explore walking routes, compare six planning goals and test your own sites. Select EN in the app for English maps, tables and exports.*
+*Wähle in der App **DE** für Karten, Tabellen und Exporte auf Deutsch.*
 
 ![Übersicht am Hagenower Ring mit Luftbild, direkter Verbindung und tatsächlichem Verlauf des Modellwegs](docs/screenshots/home-1440.webp)
 
@@ -12,7 +14,7 @@
 
 Am **Hagenower Ring** liegen zwischen Spielfläche und Brunnen 246 m Luftlinie. Der kürzeste Weg im Modell führt um die Wohnhäuser herum und misst 528 m. Ein Kreis auf der Karte würde die Fläche als versorgt zählen.
 
-- **Bestand** · Bei 219 Brunnen im Sommermodell liegen 341 von 1.648 untersuchten Spielflächen im 300-m-Kreis. Über das Fußwegenetz liegen nur 201 innerhalb dieser Grenze.
+- **Bestand** · Bei 219 Brunnen im Sommermodell liegen 341 von 1.648 untersuchten Spielflächen im 300-m-Kreis. Entlang des Fußwegenetzes sind es nur 201.
 - **Zuwachs** · Der ursprüngliche Reichweitenplan mit fünf Standorten erhöht die Zahl von 201 auf 227 (12,2 % auf 13,8 %). Mehrere Teilflächen können zu derselben Anlage gehören.
 - **Budget** · Mit 1, 3, 5, 10 oder 20 Standorten gewinnt Berlin im jeweiligen Reichweitenplan 6, 16, 26, 46 oder 82 Flächen hinzu. Jedes Budget wird separat optimiert.
 
@@ -38,7 +40,7 @@ Wähle auf der **Karte** ganz Berlin oder einen Bezirk, stelle das Budget ein un
 
 ## Sechs Ziele bei fünf Standorten
 
-Jede Zeile zeigt einen eigenen Berliner Plan. Die ersten vier Zahlen zählen neu erreichte Spielflächen. Die letzte Spalte zählt Menschen in neu erreichten Wohnzellen. Sie sagt nicht voraus, wer einen Brunnen nutzen wird.
+Jede Zeile zeigt einen eigenen Berliner Plan. Die ersten vier Zahlen beziehen sich auf neu erreichte Spielflächen. Die letzte Spalte zählt Menschen in neu erreichten Wohnzellen. Sie sagt nicht voraus, wer einen Brunnen nutzen wird.
 
 | Ziel | Bis 300 m | Warm | MSS 3–4 | Bis 280 m | Wohnbevölkerung |
 |---|---:|---:|---:|---:|---:|
@@ -49,11 +51,13 @@ Jede Zeile zeigt einen eigenen Berliner Plan. Die ersten vier Zahlen zählen neu
 | Gerechtigkeit | 21 | 7 | 11 | 18 | 7.473 |
 | Mit Abstand | 25 | 6 | 5 | 25 | 8.143 |
 
-**Hitze** priorisiert Flächen mit einer modellierten gefühlten Temperatur (PET) ab 35 °C um 14 Uhr. Der **Kompromiss** maximiert diese Zahl bei mindestens 80 % der maximalen Reichweite. Dieselbe Mindestreichweite gilt für die folgenden zwei Ziele.
+**Reichweite** maximiert die Zahl der neu erreichten Spielflächen. **Wohnen** priorisiert die Bevölkerung in neu erreichten Zensuszellen.
+
+**Hitze** priorisiert Flächen mit einer modellierten physiologisch äquivalenten Temperatur (PET) ab 35 °C um 14 Uhr. Der **Kompromiss** maximiert diese Zahl bei mindestens 80 % der maximalen Reichweite. Dieselbe Mindestreichweite gilt für die folgenden zwei Ziele.
 
 **Gerechtigkeit** erreicht elf statt fünf Flächen in Gebieten mit niedrigem oder sehr niedrigem Status im Monitoring Soziale Stadtentwicklung (MSS). Der Index beschreibt Quartiere und erlaubt keine Aussage über Einzelpersonen.
 
-**Mit Abstand** verzichtet auf eine Fläche, erreicht dafür vier weitere innerhalb von 280 m. Für den Bestand gelten weiterhin 300 m. Die 20 m Reserve sind eine Planungsannahme. [Release und Downloads](docs/release.md) · [Vergleich und Sensitivitätsanalysen](reports/competition-release.md) · [Zahlen aller Budgets (JSON)](public/data/budgets.json)
+**Mit Abstand** verzichtet auf eine Fläche, erreicht dafür vier weitere innerhalb von 280 m. Für den Bestand gelten weiterhin 300 m. Die 20 m Reserve sind eine Planungsannahme. [Release und Downloads](docs/release.md) · [Vergleich und Sensitivitätsanalysen (EN)](https://github.com/amirm11248/stadtquelle-berlin/blob/v2.0.0-rc.1/reports/competition-release.md) · [Zahlen aller Budgets (JSON)](public/data/budgets.json)
 
 ## Wie die Standorte entstehen
 
@@ -65,7 +69,7 @@ Für jede gewidmete Spielfläche sucht das Modell vom Innenpunkt aus einen Ansch
 
 Das Modell verbindet Trinkwasserbrunnen, öffentliche Spielflächen und Fußgängernetz aus dem Geoportal Berlin (Abruf 18.12.2026) mit der Klimaanalyse 2022, dem Zensus 2022 und dem MSS 2025 (Status Dezember 2024). Das Luftbild stammt aus den Berliner Orthophotos 2025.
 
-[Datenkatalog](submission/datenquellen.de.md) · [Datenqualität](reports/data-quality.md) · [Quellen und Lizenzen](licenses/sources.txt)
+[Datenkatalog](submission/datenquellen.de.md) · [Katalogstand (JSON)](reports/catalogue.json) · [Datenqualität (EN)](reports/data-quality.md) · [Quellen und Lizenzen](licenses/sources.txt)
 
 ## Was geprüft ist und was offen bleibt
 
@@ -97,7 +101,7 @@ python model/test_coverage.py
 python model/coverage.py model/example.csv --budget 2 --radius 300
 ```
 
-Der letzte Befehl optimiert eine eigene Beispieltabelle unabhängig vom Berliner Modell.
+Der letzte Befehl berechnet die maximale Reichweite für eine Beispieltabelle unabhängig vom Berliner Modell.
 
 **3. Berlin aus Rohdaten nachrechnen** · Der Git-Checkout enthält keinen vollständigen Rohdaten-Cache. Lade `stadtquelle-inputs.tar.gz` vom verlinkten Release, prüfe die dort angegebene SHA-256-Summe und entpacke das Archiv im Projektverzeichnis.
 

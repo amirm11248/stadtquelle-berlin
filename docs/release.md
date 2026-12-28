@@ -1,8 +1,10 @@
+**[Deutsch](release.md) | [English](release.en.md)** · [Übersicht](../README.md)
+
 # StadtQuelle Berlin · v2.0.0-rc.1
 
 [Anwendung](https://amirm11248.github.io/stadtquelle-berlin/) · [Veröffentlichung und Downloads](https://github.com/amirm11248/stadtquelle-berlin/releases/tag/v2.0.0-rc.1) · [Prüfung nach dem Deployment](https://github.com/amirm11248/stadtquelle-berlin/releases/download/v2.0.0-rc.1/post-deployment-verification.md)
 
-Der [Quellstand b5e4b56](https://github.com/amirm11248/stadtquelle-berlin/tree/b5e4b5601d08d09daaf78938204805030213267f) gehört zur [Pages-Ausgabe ce7dfbe](https://github.com/amirm11248/stadtquelle-berlin/commit/ce7dfbe52e2c4fa4cb7d76e00926ef2234a448a9). Der [lokale Prüfbericht](../reports/competition-release.md) dokumentiert die Phase vor der Veröffentlichung. Maßgeblich sind Tag und Modellkennung 9b3bd071d6ef (Schema 2). Die interne npm-Version 1.0.0 bezeichnet kein eigenes öffentliches Release.
+Der [Quellstand b5e4b56](https://github.com/amirm11248/stadtquelle-berlin/tree/b5e4b5601d08d09daaf78938204805030213267f) gehört zur [Pages-Ausgabe ce7dfbe](https://github.com/amirm11248/stadtquelle-berlin/commit/ce7dfbe52e2c4fa4cb7d76e00926ef2234a448a9). Der [lokale Prüfbericht](https://github.com/amirm11248/stadtquelle-berlin/blob/v2.0.0-rc.1/reports/competition-release.md) dokumentiert die Phase vor der Veröffentlichung. Maßgeblich sind Tag und Modellkennung 9b3bd071d6ef (Schema 2). Die interne npm-Version 1.0.0 bezeichnet kein eigenes öffentliches Release.
 
 Die zweisprachige Karte und Liste unterstützen 1, 3, 5, 10 und 20 Standorte in Berlin oder einem Bezirk. Zur Auswahl stehen Reichweite, Kompromiss, Hitze, Wohnen, Gerechtigkeit und Mit Abstand. Eigene Pläne lassen sich vergleichen, teilen und als CSV exportieren.
 

@@ -1,3 +1,5 @@
+**[Deutsch](TECHNIK.md) | [English](TECHNIK.en.md)**
+
 # StadtQuelle Berlin · Technik und Nachrechnung
 
 [Zurück zur Übersicht](README.md) · [Rohdatenanhang und Prüfsummen](https://github.com/amirm11248/stadtquelle-berlin/releases/tag/v2.0.0-rc.1)
