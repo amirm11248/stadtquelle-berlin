@@ -1,7 +1,7 @@
 import { chromium } from 'playwright'
 import { preview } from 'vite'
 import { AxeBuilder } from '@axe-core/playwright'
-import { readFileSync } from 'node:fs'
+import { readFileSync, writeFileSync } from 'node:fs'
 import assert from 'node:assert/strict'
 const server = await preview({ preview: { host: '127.0.0.1', port: 0, open: false } })
 const browser = await chromium.launch({ channel: process.env.BROWSER_CHANNEL || 'chrome' })
@@ -37,9 +37,22 @@ try {
             .map((n) => n.className || n.tagName),
         )
       if (overflow.length) problems.push([width, name, overflow])
-      if (shot) await p.waitForLoadState('networkidle')
-      if (shot)
-        await p.screenshot({ path: 'submission/screenshots/' + name + '-' + width + '.png' })
+      if (shot) {
+        await p.waitForLoadState('networkidle')
+        // MapLibre can still be painting raster tiles after the last JSON response.
+        let frame = await p.screenshot()
+        if (name !== 'home') {
+          let matches = 0
+          for (let attempt = 0; attempt < 12 && matches < 3; attempt++) {
+            await p.waitForTimeout(400)
+            const next = await p.screenshot()
+            matches = frame.equals(next) ? matches + 1 : 0
+            frame = next
+          }
+          assert.equal(matches, 3, name + ' map did not settle at ' + width)
+        }
+        writeFileSync('submission/screenshots/' + name + '-' + width + '.png', frame)
+      }
       const { violations } = await new AxeBuilder({ page: p }).analyze()
       for (const v of violations) {
         const info = [

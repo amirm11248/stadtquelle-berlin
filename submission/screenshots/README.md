@@ -1,6 +1,6 @@
 # StadtQuelle Berlin · v2.0.0-rc.1 · Daten 9b3bd071d6ef · Schema 2
 
-Aufnahmen aus der lokalen Produktionsausgabe mit Chrome, ohne Bildbearbeitung. Alternativtexte nach Dateiname.
+Aufnahmen mit Chrome aus der lokalen Produktionsausgabe und für map-1440.png aus derselben veröffentlichten Version, ohne Bildbearbeitung. Alternativtexte nach Dateiname.
 
 - home-1440.png zeigt am Hagenower Ring die Luftlinie und den längeren Modellweg zum selben Brunnen.
 - map-1440.png zeigt den Berliner Reichweitenplan und die Standortliste.
