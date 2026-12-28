@@ -89,7 +89,7 @@ npm run dev
 
 Nach dem Stoppen des Entwicklungsservers erzeugt `npm run build` die Website in `dist/`. Anschließend mit Chrome `npm run test:browser` ausführen. Für Chromium siehe [Startanleitung](TECHNIK.md#lokal-starten).
 
-**2. Veröffentlichte Ergebnisse prüfen** · Für den exakten Stand [v2.0.0-rc.1](https://github.com/amirm11248/stadtquelle-berlin/releases/tag/v2.0.0-rc.1) in einer frischen Kopie dieses Tags arbeiten (Modell `9b3bd071d6ef`).
+**2. Veröffentlichte Ergebnisse prüfen** · Für den exakten Stand [v2.0.0](https://github.com/amirm11248/stadtquelle-berlin/releases/tag/v2.0.0) in einer frischen Kopie dieses Tags arbeiten (Modell `9b3bd071d6ef`).
 
 ```sh
 python3.13 -m venv .venv

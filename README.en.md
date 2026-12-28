@@ -89,7 +89,7 @@ npm run dev
 
 After stopping the development server, run `npm run build` to generate the site in `dist/`. Then run `npm run test:browser` with Chrome. For Chromium, see the [setup guide](TECHNIK.en.md#local-setup).
 
-**2. Check the published results** · To match the exact release, use a fresh checkout of [v2.0.0-rc.1](https://github.com/amirm11248/stadtquelle-berlin/releases/tag/v2.0.0-rc.1) (model `9b3bd071d6ef`).
+**2. Check the published results** · To match the exact release, use a fresh checkout of [v2.0.0](https://github.com/amirm11248/stadtquelle-berlin/releases/tag/v2.0.0) (model `9b3bd071d6ef`).
 
 ```sh
 python3.13 -m venv .venv

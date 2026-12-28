@@ -51,3 +51,13 @@ for (const doc of [
   assert.ok(existsSync('submission/' + doc))
 assert.ok(readFileSync('submission/kurzbeschreibung.de.txt', 'utf8').length <= 1500)
 console.log(Object.keys(web).length, 'web files and', Object.keys(source).length, 'source files')
+
+// Keep the downloadable source and the public notices in sync.
+const notices = strFromU8(web['hinweise.txt'])
+assert.equal(strFromU8(source['stadtquelle/public/hinweise.txt']), notices)
+for (const file of ['LICENSE', 'licenses/sources.txt', 'licenses/sliding-tabs.txt',
+  'licenses/magicui.txt', 'licenses/hairline.txt', 'licenses/astryx.txt']) {
+  const notice = readFileSync(file, 'utf8')
+  assert.equal(strFromU8(source['stadtquelle/' + file]), notice, file)
+  assert.ok(notices.includes(notice), file)
+}

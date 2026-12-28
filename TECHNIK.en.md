@@ -2,7 +2,7 @@
 
 # StadtQuelle Berlin · Technical guide and reproduction
 
-[Back to overview](README.en.md) · [Frozen inputs and checksums](https://github.com/amirm11248/stadtquelle-berlin/releases/tag/v2.0.0-rc.1)
+[Back to overview](README.en.md) · [Frozen inputs and checksums](https://github.com/amirm11248/stadtquelle-berlin/releases/tag/v2.0.0)
 
 The language and theme keys predate the project rename and are retained for compatibility.
 

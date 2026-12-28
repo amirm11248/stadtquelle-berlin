@@ -2,7 +2,7 @@
 
 # StadtQuelle Berlin · Technik und Nachrechnung
 
-[Zurück zur Übersicht](README.md) · [Rohdatenanhang und Prüfsummen](https://github.com/amirm11248/stadtquelle-berlin/releases/tag/v2.0.0-rc.1)
+[Zurück zur Übersicht](README.md) · [Rohdatenanhang und Prüfsummen](https://github.com/amirm11248/stadtquelle-berlin/releases/tag/v2.0.0)
 
 Die Schlüssel für Sprache und Darstellung stammen aus der Zeit vor der Umbenennung und bleiben aus Kompatibilitätsgründen erhalten.
 
