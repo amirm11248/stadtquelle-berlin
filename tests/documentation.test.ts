@@ -4,9 +4,9 @@ import { dirname, join } from 'node:path'
 import { test } from 'node:test'
 
 const read = (file: string) => readFileSync(file, 'utf8')
-const pages = ['README.md', 'TECHNIK.md', 'docs/release.md']
-const english = (file: string) => file.replace(/\.md$/, '.en.md')
-const guides = ['docs/methodology.en.md', 'docs/sources.en.md', 'docs/walkthrough.en.md']
+const pages = ['README.md', 'TECHNIK.md', 'docs/release.md', 'docs/walkthrough.de.md']
+const english = (file: string) => file.replace(/(?:\.de)?\.md$/, '.en.md')
+const guides = ['docs/methodology.en.md', 'docs/sources.en.md']
 
 test('Language switches and local documentation links resolve', () => {
   for (const file of [...pages, ...pages.map(english), ...guides]) {

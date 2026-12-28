@@ -22,7 +22,9 @@ Der lokale Server gibt seine Adresse im Terminal aus. Für eine Veröffentlichun
 
 Nach dem Build startet `npm run test:browser` eine lokale Vorschau auf einem freien Port. Die Tests verwenden Google Chrome und prüfen beide Layouts, den Sprach- und Darstellungswechsel, die 52 ursprünglichen Pläne auf Deutsch und Englisch, CSV, Teilen, Tastaturbedienung und die beiden Tabellen ohne JavaScript. Alternativ lässt sich nach `npx playwright install chromium` mit `BROWSER_CHANNEL=chromium npm run test:browser` das mit Playwright installierte Chromium verwenden.
 
-## Ein Rundgang in 90 Sekunden
+## Bedienung im Detail
+
+[Rundgang in 90 Sekunden](docs/walkthrough.de.md)
 
 1. Die **Übersicht** erklärt die Aufgabe und zeigt zwei Pläne. **Weg auf der Karte zeigen** öffnet den Hagenower Ring. Der Brunnen ist 246 m Luftlinie, im Wegenetz rund 528 m entfernt. Weitere Beispiele lassen sich auswählen. Der Bezirksvergleich ordnet die Bezirke nach dem Anteil der untersuchten Flächen mit höchstens 300 m Fußweg. Ein Bezirksname öffnet den jeweiligen Reichweitenplan. Die CSV enthält die Zählwerte für Luftlinie und Fußweg sowie den möglichen Zuwachs je eigenständigem Fünferplan.
 2. Unter **Karte** zeigt **Eigene Standorte wählen** Punkte und eine durchsuchbare Liste. Der Zuwachs berücksichtigt Überschneidungen. Die eigene Auswahl bleibt beim Wechsel zu einem Vorschlag erhalten.

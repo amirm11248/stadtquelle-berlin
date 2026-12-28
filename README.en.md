@@ -4,7 +4,7 @@
 
 **Where would additional drinking fountains help Berlin most?** Five new fountains could put **26 more play areas** within a 300 m walk of a fountain. Prioritising neighbourhoods with low social status would lead to a different choice of sites.
 
-**[Open StadtQuelle](https://amirm11248.github.io/stadtquelle-berlin/)** · [Jury walkthrough](docs/walkthrough.en.md) · [Results without JavaScript](https://amirm11248.github.io/stadtquelle-berlin/plans.html)
+**[Open StadtQuelle](https://amirm11248.github.io/stadtquelle-berlin/)** · **[90-second walkthrough](docs/walkthrough.en.md)** · [Results without JavaScript](https://amirm11248.github.io/stadtquelle-berlin/plans.html)
 
 *Select **EN** in the app for maps, tables and exports in English.*
 

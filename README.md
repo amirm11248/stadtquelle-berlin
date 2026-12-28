@@ -4,7 +4,7 @@
 
 **Wo helfen zusätzliche Trinkbrunnen in Berlin am meisten?** Mit fünf neuen Brunnen lägen **26 weitere Spielflächen** höchstens 300 m Fußweg von einem Brunnen entfernt. Wer zuerst Quartiere mit niedrigem Sozialstatus versorgen möchte, würde andere Standorte wählen.
 
-**[StadtQuelle öffnen](https://amirm11248.github.io/stadtquelle-berlin/)** · [Rundgang für die Jury](submission/jury-walkthrough.de.md) · [Ergebnisse ohne JavaScript](https://amirm11248.github.io/stadtquelle-berlin/plaene.html)
+**[StadtQuelle öffnen](https://amirm11248.github.io/stadtquelle-berlin/)** · **[Rundgang in 90 Sekunden](docs/walkthrough.de.md)** · [Ergebnisse ohne JavaScript](https://amirm11248.github.io/stadtquelle-berlin/plaene.html)
 
 *Wähle in der App **DE** für Karten, Tabellen und Exporte auf Deutsch.*
 

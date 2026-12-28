@@ -22,7 +22,9 @@ The terminal displays the server address. Run `npm run build` and serve only `di
 
 After building, `npm run test:browser` starts a preview on a free port. Chrome tests cover both layouts, language and theme changes, the original 52 plans in German and English, CSV, sharing, keyboard access and both results tables without JavaScript. Alternatively, run `npx playwright install chromium` and then `BROWSER_CHANNEL=chromium npm run test:browser`.
 
-## A 90-second tour
+## Using the app
+
+[90-second walkthrough](docs/walkthrough.en.md)
 
 1. **Overview** introduces two plans. At Hagenower Ring the fountain is 246 m away in a straight line and about 528 m by network. Open the map to inspect the route or select another example. Districts are ranked by the share of areas within a 300 m walk. Select a district to open its Reach plan. The CSV includes straight-line and walking counts and potential gains for each independent five-site plan.
 2. On the **Map**, select **Choose your own sites** for points and a searchable list. Gains account for overlap. Switching to a proposal preserves your selection.

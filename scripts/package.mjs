@@ -78,6 +78,7 @@ for (const path of [
   'docs/screenshots',
   'docs/methodology.en.md',
   'docs/sources.en.md',
+  'docs/walkthrough.de.md',
   'docs/walkthrough.en.md',
   'docs/release.md',
   'docs/release.en.md',

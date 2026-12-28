@@ -1,13 +1,23 @@
-**[Deutsch](../submission/jury-walkthrough.de.md) | [English](walkthrough.en.md)** · [Overview](../README.en.md)
+**[Deutsch](walkthrough.de.md) | [English](walkthrough.en.md)** · [Back to the README](../README.en.md)
 
-# StadtQuelle in 90 seconds
+# 90-second walkthrough
 
-**0–15 seconds** · Open the [overview](https://amirm11248.github.io/stadtquelle-berlin/) and choose **EN**. At Hagenower Ring, switch between the straight line and the route to the same fountain. The distance changes from 246 m to 528 m. Across Berlin, 341 of 1,648 play areas meet the straight-line threshold, but only 201 meet the walking threshold.
+Open [StadtQuelle](https://amirm11248.github.io/stadtquelle-berlin/) in a second tab and select **EN**.
 
-**15–35 seconds** · Open [Reach](https://amirm11248.github.io/stadtquelle-berlin/#ziel=reach). Five new fountains raise the count to 227. Ten would bring it to 247. With a fixed budget, which areas benefit?
+## 0–20 s · Why measure the walk?
 
-**35–55 seconds** · [Compare Reach and Equity](https://amirm11248.github.io/stadtquelle-berlin/#ansicht=compare&von=reach&zu=equity). Equity covers five fewer areas overall but six more in neighbourhoods with low or very low social status. These results tell us nothing about individual visitors.
+At Hagenower Ring, the fountain is **246 m away in a straight line** but **528 m on foot**. A 300 m circle would incorrectly count this play area as served. Select **Open map**.
 
-**55–75 seconds** · Open [Sewanstraße](https://amirm11248.github.io/stadtquelle-berlin/#ziel=reach&ort=00008100:0031b0fa). Three routes fall just below the threshold. In the Margin plan, all 25 newly covered areas are within 280 m. Site permissions and entrances still need checking.
+## 20–40 s · [Five fountains for Berlin](https://amirm11248.github.io/stadtquelle-berlin/#ziel=reach&k=5)
 
-**75–90 seconds** · Show [all budgets without JavaScript](https://amirm11248.github.io/stadtquelle-berlin/plans.html). The [briefing sheet](https://amirm11248.github.io/stadtquelle-berlin/briefing.pdf) gives planners coordinates and the coverage lost if each site is removed. Open **Data** to see the sources and calculation method.
+Keep **Reach** selected and **Number of new fountains** at **5**. With **+26**, the summer model puts 227 of the 1,648 play areas studied within a 300 m walk of a fountain, up from 201.
+
+## 40–70 s · [Compare Reach and Equity](https://amirm11248.github.io/stadtquelle-berlin/#ansicht=compare&von=reach&zu=equity&a=5&b=5)
+
+Open **Compare**. In the second plan, change **Balance** to **Equity**. Both plans use five fountains.
+
+The number of newly covered areas falls from 26 to 21. In neighbourhoods with low or very low social status, it rises from **5 to 11**. The rating describes the neighbourhood.
+
+## 70–90 s · [Where does coverage change?](https://amirm11248.github.io/stadtquelle-berlin/#ansicht=compare&von=reach&zu=equity&a=5&b=5&gruppe=added)
+
+Select **+ 10 Added**. Only the second plan covers the **Bärensteinstraße** play area in Marzahn-Hellersdorf. Planners could check access and water connections here. Construction would still require approval.
