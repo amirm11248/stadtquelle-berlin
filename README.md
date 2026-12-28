@@ -6,7 +6,7 @@
 
 *Where would new drinking fountains help Berlin most? Explore walking routes, compare six planning goals and test your own sites. Select EN in the app for English maps, tables and exports.*
 
-![Übersicht am Hagenower Ring mit Luftbild, direkter Verbindung und tatsächlichem Verlauf des Modellwegs](submission/screenshots/home-1440.png)
+![Übersicht am Hagenower Ring mit Luftbild, direkter Verbindung und tatsächlichem Verlauf des Modellwegs](docs/screenshots/home-1440.webp)
 
 ## Was der Fußweg verändert
 
@@ -20,9 +20,9 @@ Am **Hagenower Ring** liegen zwischen Spielfläche und Brunnen 246 m Luftlinie. 
 
 Wähle auf der **Karte** ganz Berlin oder einen Bezirk, stelle das Budget ein und öffne einen Vorschlag. Über **Eigene Standorte wählen** kannst du Punkte austauschen. Überschneidungen zählen nur einmal.
 
-![Berliner Reichweitenplan mit fünf nummerierten Standorten und dem jeweiligen Zuwachs in der Liste](submission/screenshots/map-1440.png)
+![Berliner Reichweitenplan mit fünf nummerierten Standorten und dem jeweiligen Zuwachs in der Liste](docs/screenshots/map-1440.webp)
 
-<img align="right" width="160" src="submission/screenshots/map-390.png" alt="Mobile Karte im Dunkelmodus mit fünf Vorschlägen und Auswahl des Planungsziels">
+<img align="right" width="160" src="docs/screenshots/map-390.webp" alt="Mobile Karte im Dunkelmodus mit fünf Vorschlägen und Auswahl des Planungsziels">
 
 ### Welche Flächen kommen hinzu?
 
@@ -34,7 +34,7 @@ Wähle auf der **Karte** ganz Berlin oder einen Bezirk, stelle das Budget ein un
 
 <br clear="right">
 
-![Vergleich der beiden Fünferpläne mit gemeinsamen, wegfallenden und hinzukommenden Flächen](submission/screenshots/compare-1440.png)
+![Vergleich der beiden Fünferpläne mit gemeinsamen, wegfallenden und hinzukommenden Flächen](docs/screenshots/compare-1440.webp)
 
 ## Sechs Ziele bei fünf Standorten
 
