@@ -12,6 +12,7 @@ writeFileSync(
 const credits = [
   'licenses/sources.txt',
   'LICENSE',
+  'licenses/sliding-tabs.txt',
   'licenses/magicui.txt',
   'licenses/hairline.txt',
   'licenses/astryx.txt',
@@ -73,6 +74,7 @@ for (const path of [
   'submission/methodik.de.md',
   'submission/FORM_CHECKLIST.md',
   'submission/jury-walkthrough.de.md',
+  'TECHNIK.md',
   'README.md',
   'LICENSE',
   '.gitignore',

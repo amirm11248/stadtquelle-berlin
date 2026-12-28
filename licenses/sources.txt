@@ -2,7 +2,7 @@ StadtQuelle Berlin · Hinweise zu Nutzung und Nachnutzung / Sources and licences
 
 English
 
-KiezFix Berlin contributors, 2026. Our code is available under the MIT licence.
+StadtQuelle Berlin contributors, 2026. Our code is available under the MIT licence.
 Our original text, illustrations and design are licensed under CC BY 4.0.
 Please credit StadtQuelle Berlin and link to the application.
 https://creativecommons.org/licenses/by/4.0/
@@ -23,7 +23,7 @@ Source links and licence notices, including indirect dependencies, follow below.
 
 Deutsch
 
-KiezFix Berlin contributors, 2026. Eigener Programmcode steht unter der MIT-Lizenz.
+StadtQuelle Berlin contributors, 2026. Eigener Programmcode steht unter der MIT-Lizenz.
 Eigene redaktionelle Texte, Grafiken und Gestaltung stehen unter CC BY 4.0.
 Namensnennung „StadtQuelle Berlin“ mit Verweis auf die Anwendung.
 https://creativecommons.org/licenses/by/4.0/deed.de
@@ -59,6 +59,7 @@ Die folgenden Hinweise enthalten auch Lizenzen mittelbarer Abhängigkeiten.
 Interface components
 Sliding Tabs, ShadcnStore, adapted from Transitions.dev via 21st.dev
 https://21st.dev/@shadcnstore/components/motion-sliding-tabs
+MIT License · https://shadcnstore.com/license (Free Blocks)
 Adapted for map controls, button semantics, responsive sizing and reduced motion.
 Hairline by Lucas Marques, figure engine. Berlin scene created for StadtQuelle.
 https://github.com/lucasmarkes/hairline
